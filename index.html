@@ -1,0 +1,1072 @@
+<title>Event on landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: landing de tesis, presentación del proyecto
+   IDEA cartel LED de puntos: el texto se vuelve matriz y la matriz se mueve
+   PICTURE logo Event on en matriz + círculo de partículas que gira
+   COLOUR blanco, negro, azul #1135fd, rojo #ff0004
+   TYPE Poppins 500 / 700
+   LAYOUT lienzo de 1920 px de ancho escalado al ancho de la ventana */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--blue:#1135fd;--red:#ff0004}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg)}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+#stage{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+#world,#overlay{position:absolute;left:0;top:0;width:1920px;transform-origin:0 0}
+#world{height:19600px;will-change:transform}
+#overlay{height:100%;pointer-events:none}
+.abs{position:absolute}
+#blue{left:0;top:1401px;width:1920px;height:1975px;background:var(--blue)}
+.small{font-weight:500;font-size:17.78px;letter-spacing:.09em;line-height:1.5}
+#credits{left:0;top:0;width:1920px}
+.credit{top:46px;white-space:nowrap;color:#000}
+.credit.l{left:66px}
+.credit.r{right:41px}
+.para{left:782px;width:356px;text-align:justify;text-align-last:justify}
+#pBlack{color:#000}
+#pWhite{color:#fff}
+#logo{left:594px;top:338px;width:732.25px;height:259.94px;overflow:visible}
+#logo circle{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+@keyframes pop{from{transform:scale(0)}}
+#circle{left:729px;top:1639px;width:462px;height:462px;filter:blur(7.1px)}
+.field{width:1398px;height:505px}
+#f1{left:-547px;top:2250px}
+#f2{left:717px;top:2628px}
+#pill{left:97px;top:2573px;width:105px;height:49px;border-radius:999px;background:#fff;color:#000;font:700 24px/49px Poppins,system-ui,sans-serif;text-align:center;transform-origin:left center}
+#titleWrap{left:90px;top:2626px;overflow:hidden;padding:0 20px 14px 0}
+#title{font:700 128px/1.12 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:0;white-space:nowrap;will-change:transform}
+#map{left:0;top:3376px;width:1920px;height:1081px;display:block}
+.place{left:99px;width:560px;height:190px;font-size:66.17px;line-height:99px;letter-spacing:0;white-space:nowrap}
+.place span{position:absolute;left:0;top:0;font-weight:300}
+.place b{position:absolute;left:0;top:88px;font-weight:700}
+#placeW{color:#fff}
+#placeK{color:#000}
+#glassClip{left:0;top:3376px;width:1920px;height:1081px;overflow:hidden}
+#glass{position:absolute;inset:0;background:rgba(217,217,217,.2);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75);will-change:transform}
+.card{position:absolute;top:434px;width:287px;height:341px;border-radius:30px;background:#000;color:#fff;overflow:hidden;will-change:transform,opacity}
+.card .k{position:absolute;left:32px;top:35px;width:231px;font-weight:300;font-size:35.48px;line-height:1.45}
+.card .n{position:absolute;left:32px;top:184px;font-weight:700;font-size:55.08px;line-height:1.3;font-variant-numeric:tabular-nums}
+.card .u{position:absolute;left:32px;top:245px;font-weight:300;font-size:31.93px;line-height:1.5}
+.card .blob{position:absolute;border-radius:50%;filter:blur(73.8px);opacity:.76}
+/* 02 · Escuchamos a los actores */
+#half{left:0;top:4856px;width:1920px;height:1968px;filter:blur(2.85px)}
+#gray{left:0;top:4457px;width:1920px;height:978px;background:#e6e6e6}
+#leds{left:1417px;top:4531px;width:425px;height:207px;filter:blur(6.48px)}
+.rv{will-change:transform,opacity;opacity:0}
+.h3{font-weight:700;font-size:32.42px;line-height:1.5;white-space:nowrap}
+.lt{font-weight:300;font-size:29.18px;line-height:1.5}
+.num{width:104px;height:42px;border-radius:42px;background:#000;color:#fff;font:700 29.18px/42px Poppins,system-ui,sans-serif;text-align:center}
+.who{will-change:transform}
+#why{left:678px;width:564px;font-weight:400;font-size:17.78px;letter-spacing:.09em;line-height:1.5;text-align:justify;text-align-last:justify;will-change:top}
+#ask{left:361px;top:7019px;width:1198px;font-weight:700;font-size:36.11px;letter-spacing:.09em;line-height:1.5;text-align:justify;text-align-last:justify}
+#logo2{left:594px;top:7890px;width:732.25px;height:259.94px;overflow:visible}
+#logo2 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+#logo2.on circle{animation:pop2 .8s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+#logo2 .halo{transform-box:view-box;transform-origin:565px 130px}
+#logo2.live .halo.main{animation:radar 2.6s ease-in-out infinite}
+#logo2 .halo.echo{opacity:0}
+#logo2.live .halo.echo{animation:echo 2.6s ease-out infinite}
+#logo2 .halo.echo circle{transform:none;animation:none}
+@keyframes pop2{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes radar{0%,100%{transform:scale(.965)}50%{transform:scale(1.055)}}
+@keyframes echo{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.45);opacity:0}}
+#tag{left:591px;top:8123px;width:420px;font-size:38.84px;line-height:45.3px;letter-spacing:0}
+#tag span{font-weight:300}#tag b{font-weight:700}
+@media (prefers-reduced-motion:reduce){#logo2 .halo{animation:none!important}}
+/* 03 · recorrido */
+#ruta{left:0;top:8800px;width:1920px;height:1080px;background:#eeeef1}
+#rutaBox{left:24px;top:9635px;width:552px;height:226px;border-radius:16px;background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(40,40,90,.06);opacity:0;will-change:transform,opacity}
+#rutaTxt{left:41px;top:9662px;width:560px;font-weight:400;font-size:23px;line-height:27px;letter-spacing:0;color:#000}
+#rutaTxt .ln{display:block;overflow:hidden;padding-bottom:2px}
+#rutaTxt .ln>span{display:block;white-space:nowrap;transform:translateY(110%);will-change:transform}
+#actores{left:0;top:9880px;width:1920px;height:1080px;background:#3333fb;object-fit:cover;display:block}
+/* vidrio con el logo-radar sobre el mapa */
+#rGlass{left:0;top:8800px;width:1920px;height:1080px;overflow:hidden;pointer-events:none}
+#rGlass .g{position:absolute;inset:0;background:rgba(236,236,242,.38);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transform:translateY(100%);will-change:transform}
+#ring{position:absolute;left:779px;top:359px;width:362px;height:362px;overflow:visible}
+#ring circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+#ring.on circle{animation:pop2 .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+#ring .halo{transform-origin:0 0}
+#ring.live .halo.main{animation:radar 2.6s ease-in-out infinite}
+#ring .halo.echo{opacity:0}
+#ring.live .halo.echo{animation:echo 2.6s ease-out infinite}
+#ring .halo.echo circle{transform:none;animation:none}
+/* 05 · esquema de la app */
+#s3{left:0;top:10960px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s3 h2{position:absolute;left:0;top:88px;width:1920px;text-align:center;font-weight:700;font-size:62px;line-height:66px;letter-spacing:-.01em;color:#0b0b0f}
+#s3 h2 .ln{display:block;overflow:hidden;padding-bottom:6px}
+#s3 h2 .ln>span{display:block;transform:translateY(105%);will-change:transform}
+#s3in{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translateY(34px) scale(.86);transform-origin:960px 0}
+#halo3{position:absolute;left:500px;top:250px;width:920px;height:860px;background-image:radial-gradient(circle,#b9b4f7 1.5px,transparent 1.8px);background-size:15px 15px;-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);opacity:0}
+#phone{position:absolute;left:662px;top:316px;width:589px;height:816px;will-change:transform,opacity;opacity:0}
+#lines3{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.feat{position:absolute;width:440px;opacity:0;will-change:transform,opacity}
+.feat.l{text-align:right}
+.feat .nn{font-weight:700;font-size:16px;line-height:20px}
+.feat h3{font-weight:500;font-size:31px;line-height:40px;margin-top:10px;color:#0b0b0f}
+.feat p{font-weight:400;font-size:19.5px;line-height:29px;margin-top:10px;color:#3a3a44}
+.feat.red .nn{color:#e8141c}.feat.blu .nn{color:#2b2bf0}
+/* 06 · video vertical de la app sobre un fondo que copia su color */
+#s4{left:0;top:12040px;width:1920px;height:1080px;background:#3c2df4;overflow:hidden}
+#app3d{position:absolute;left:656px;top:0;width:608px;height:1080px;display:block;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+/* 07 · el sistema desktop */
+#s5{left:0;top:13120px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+.s5t{position:absolute;left:98px;opacity:0}
+#s5 h2.s5t{top:120px;font-weight:700;font-size:34px;letter-spacing:.04em;line-height:1.2}
+#s5 p.s5t{top:178px;width:880px;font-weight:300;font-size:36px;line-height:1.42}
+.wc{position:absolute;left:0;top:0;width:1680px;border-radius:16px;background:#fff;overflow:hidden;transform-origin:0 0;box-shadow:0 18px 60px rgba(30,30,80,.14),0 2px 6px rgba(30,30,80,.06);border-top:9px solid var(--c);opacity:0;will-change:transform,opacity}
+.wch{height:78px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:1px solid #ececf2}
+.wch i{width:22px;height:22px;border-radius:50%;background:var(--c)}
+.wch b{font-weight:700;font-size:30px}
+.wch span{margin-left:auto;font-weight:300;font-size:28px;color:#8a8a96}
+.wc img{display:block;width:1680px;height:auto}
+.wl{position:absolute;font-weight:500;font-size:30px;opacity:0}
+.wt{position:absolute;left:305px;top:40px;width:1310px;opacity:0;pointer-events:none}
+.wt h3{display:flex;align-items:center;gap:16px;font-weight:700;font-size:36px;letter-spacing:.03em}
+.wt h3 i{width:24px;height:24px;border-radius:50%;background:var(--c)}
+.wt p{margin-top:8px;width:860px;font-weight:300;font-size:27px;line-height:1.4}
+.wt .io{position:absolute;right:0;top:58px;display:flex;align-items:center;gap:14px;font-weight:300;font-size:30px;color:#555}
+.wt .io em{font-style:normal;display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;font-weight:700;font-size:19px;color:#fff;margin-right:22px}
+/* 08 · afiche (web pública) */
+#s6{left:0;top:14200px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#afiche{position:absolute;left:0;top:0;width:800px;height:auto;transform-origin:0 0;opacity:0;will-change:transform,opacity}
+#afTxt{position:absolute;left:0;top:0;width:860px;opacity:0;will-change:transform,opacity}
+#afTxt h3{display:flex;align-items:center;gap:18px;font-weight:700;font-size:31px;letter-spacing:.04em}
+#afTxt h3 i{width:20px;height:20px;border-radius:50%;background:#111;flex:none}
+#afTxt p{margin:12px 0 0 38px;font-weight:400;font-size:27px;line-height:45px;color:#111}
+#afTxt .lk{margin:14px 0 0 38px;font-weight:400;font-size:27px;color:#ef2b2b}
+/* 09 · sistema físico */
+#s7{left:0;top:15280px;width:1920px;height:1080px;background:#e7e7e7;overflow:hidden}
+#fHalf{position:absolute;left:0;top:0;width:1920px;height:1225px;will-change:opacity}
+.f7i{position:absolute;opacity:0;will-change:opacity,transform}
+#f7h{left:126px;top:40px;font-weight:300;font-size:76px;line-height:73px;letter-spacing:-.01em}
+#f7h b{font-weight:700;display:block}
+#f7p{left:128px;top:220px;width:520px;font-weight:400;font-size:24px;line-height:39px;color:#222}
+.fc{position:absolute;left:0;top:0;width:400px;height:457px;transform-origin:0 0;opacity:0;will-change:transform,opacity}
+.fc .gl{position:absolute;inset:0;border-radius:36px;background:rgba(255,255,255,.4);border:1.5px solid rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(40,40,100,.07)}
+.fc h4{position:absolute;left:21px;top:22px;font-weight:300;font-size:40px;line-height:43px;color:#111}
+.fc h4 b{display:block;font-weight:700}
+.fc img,.fh{position:absolute;display:block}
+.fh{left:0;top:0;transform-origin:0 0;opacity:0;will-change:transform,opacity}
+.stt{position:absolute;left:132px;top:50px;font-weight:300;font-size:64px;line-height:64px;opacity:0;will-change:opacity,transform}
+.stt b{display:block;font-weight:700}
+.stt small{display:block;margin-top:8px;font-size:27px;line-height:34px;font-weight:300;color:#333}
+.snum{position:absolute;left:1790px;top:62px;font-weight:300;font-size:26px;opacity:0}
+.bul{position:absolute;opacity:1}
+.bul li{list-style:none;display:flex;align-items:center;gap:16px;font-weight:400;font-size:24px;line-height:44px;letter-spacing:.02em;text-transform:uppercase;opacity:0;will-change:opacity,transform}
+.bul li i{width:11px;height:11px;border-radius:50%;background:#111;flex:none}
+.bul .inst{display:grid;row-gap:6px;margin-top:22px;font-weight:300;font-size:21px;color:#444;opacity:0}
+.bul .inst b{font-weight:700;color:#111;margin-right:10px}
+.bul .note{margin-top:18px;font-weight:300;font-size:21px;color:#555;opacity:0}
+.spec{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0;will-change:opacity,transform}
+.spec img{position:absolute;display:block}
+.spec .ph{border-radius:30px;object-fit:cover;box-shadow:0 18px 50px rgba(40,40,80,.12)}
+.dim{position:absolute;background:#222}
+.dim.v{width:1.5px}.dim.h{height:1.5px}
+.dim.v::before,.dim.v::after{content:"";position:absolute;left:-8px;width:17px;height:1.5px;background:#222}
+.dim.v::before{top:0}.dim.v::after{bottom:0}
+.dim.h::before,.dim.h::after{content:"";position:absolute;top:-8px;width:1.5px;height:17px;background:#222}
+.dim.h::before{left:0}.dim.h::after{right:0}
+.dl{position:absolute;font-weight:300;font-size:28px;color:#222;white-space:nowrap}
+.dl.r{transform:translate(-50%,-50%) rotate(-90deg)}
+/* 10 · mapa con las piezas */
+#s8{left:0;top:16360px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#mapaP{position:absolute;left:370px;top:208px;width:1180px;height:664px;display:block;background:#fff}
+.m8{position:absolute;opacity:0;will-change:opacity,transform}
+.m8 h3{font-weight:700;font-size:22px;letter-spacing:.04em;color:#111}
+.m8 .sub{margin-top:4px;font-weight:300;font-size:19px;line-height:28px;color:#666}
+.m8 .it{position:relative;padding-left:62px;margin-top:22px;opacity:0;will-change:opacity,transform}
+.m8 .it b{display:block;font-weight:400;font-size:21px;line-height:28px;color:#111}
+.m8 .it span{display:block;font-weight:300;font-size:17.5px;line-height:25px;color:#777}
+.m8 .it .dots{position:absolute;left:0;top:10px;display:flex;gap:3px}
+.m8 .dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.m8 .dots.o i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
+.m8 .it em{position:absolute;left:0;top:0;font-style:normal;font-weight:700;font-size:19px;line-height:28px;color:#2b2bf0}
+.m8 .it.n{padding-left:38px}
+.m8 .bl{margin-top:26px;display:flex;gap:4px;opacity:0}
+.m8 .bl i{width:8px;height:8px;border-radius:50%;background:#2b2bf0}
+.m8 .foot{margin-top:12px;font-weight:300;font-size:18.5px;line-height:27px;color:#666;opacity:0}
+/* 11 · cierre */
+#s9{left:0;top:17440px;width:1920px;height:1080px;background:#1135fd;overflow:hidden}
+#ring2{position:absolute;left:779px;top:359px;width:362px;height:362px;overflow:visible;filter:blur(.8px) drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 14px rgba(190,205,255,.5))}
+#ring2 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+#ring2.on circle{animation:pop2 .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+#ring2 .halo{transform-origin:0 0}
+#ring2.live .halo.main{animation:radar 2.6s ease-in-out infinite}
+#ring2 .halo.echo{opacity:0}
+#ring2.live .halo.echo{animation:echo 2.6s ease-out infinite}
+#ring2 .halo.echo circle{transform:none;animation:none}
+#s10{left:0;top:18520px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#logo3{position:absolute;left:594px;top:370px;width:732.25px;height:259.94px;overflow:visible}
+#logo3 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+#logo3.on circle{animation:pop2 .8s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+#logo3 .halo{transform-box:view-box;transform-origin:565px 130px}
+#logo3.live .halo.main{animation:radar 2.6s ease-in-out infinite}
+#logo3 .halo.echo{opacity:0}
+#logo3.live .halo.echo{animation:echo 2.6s ease-out infinite}
+#logo3 .halo.echo circle{transform:none;animation:none}
+#tag3{position:absolute;left:591px;top:603px;width:460px;font-size:38.84px;line-height:45.3px;opacity:0;transform:translateY(24px);transition:opacity .9s ease .9s,transform .9s cubic-bezier(.2,.8,.2,1) .9s}
+#tag3 span{font-weight:300}#tag3 b{font-weight:700}
+#s10.on #tag3{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#ring2 .halo,#logo3 .halo{animation:none!important}}
+.gut{position:fixed;top:0;bottom:0;width:0;pointer-events:none}
+#gutL{left:0}#gutR{right:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#spacer{width:1px}
+@media (prefers-reduced-motion:reduce){#logo circle{animation:none}}
+</style>
+
+<div id="stage">
+  <div id="world">
+    <div id="blue" class="abs"></div>
+    <svg id="logo" class="abs" viewBox="0 0 732.25 259.94" aria-label="Event on"></svg>
+    <canvas id="circle" class="abs"></canvas>
+    <canvas id="f1" class="abs field"></canvas>
+    <canvas id="f2" class="abs field"></canvas>
+    <div id="pill" class="abs">01</div>
+    <div id="titleWrap" class="abs"><h2 id="title">Territorio testigo</h2></div>
+    <img id="map" class="abs" src="assets/mapa.jpg" alt="Mapa de Belgrano y Núñez con el Estadio Monumental marcado en azul">
+    <div id="placeW" class="abs place"><span>Belgrano y</span><b>Núñez</b></div>
+    <div id="placeK" class="abs place" aria-hidden="true"><span>Belgrano y</span><b>Núñez</b></div>
+    <div id="glassClip" class="abs">
+      <div id="glass"></div>
+      <div class="card" style="left:457px"><div class="k">Población de Núñez</div><div class="n" data-v="53000">53.000</div><div class="u">personas</div></div>
+      <div class="card" style="left:816px"><div class="k">Capacidad total</div><div class="n" data-v="85018">85.018</div><div class="u">personas</div></div>
+      <div class="card" style="left:1175px">
+        <div class="blob" style="left:0;top:-156px;width:397px;height:266px;background:#5151ff"></div>
+        <div class="blob" style="left:-100px;top:170px;width:287px;height:287px;background:#3434ff"></div>
+        <div class="k">Capacidad proyectada</div><div class="n" data-v="101000">101.000</div><div class="u">personas</div>
+      </div>
+    </div>
+    <canvas id="half" class="abs"></canvas>
+    <div id="gray" class="abs"></div>
+    <canvas id="leds" class="abs"></canvas>
+    <h2 class="abs h3 rv" data-y="4564" data-d="0" style="left:98px;top:4564px">ESCUCHAMOS A LOS ACTORES</h2>
+    <p class="abs lt rv" data-y="4613" data-d="60" style="left:98px;top:4613px;width:616px">Para conocer cómo se vive la convivencia con los eventos masivos, realizamos</p>
+    <div class="abs num rv" data-y="5034" data-d="0" style="left:98px;top:5034px">01</div>
+    <div class="abs h3 rv" data-y="5089" data-d="40" style="left:98px;top:5089px">ENTREVISTAS</div>
+    <p class="abs lt rv" data-y="5151" data-d="80" style="left:98px;top:5151px;width:447px">para comprender cómo impactan los eventos masivos en su vida cotidiana</p>
+    <div class="abs num rv" data-y="5034" data-d="90" style="left:730px;top:5034px">02</div>
+    <div class="abs h3 rv" data-y="5089" data-d="130" style="left:730px;top:5089px">ENCUESTAS</div>
+    <p class="abs lt rv" data-y="5151" data-d="170" style="left:730px;top:5151px;width:447px">Para ampliar el alcance y conocer la experiencia de más personas además de las entrevistadas</p>
+    <div class="abs num rv" data-y="5034" data-d="180" style="left:1359px;top:5034px">03</div>
+    <div class="abs h3 rv" data-y="5089" data-d="220" style="left:1359px;top:5089px">CHARLA CON EXPERTOS</div>
+    <p class="abs lt rv" data-y="5151" data-d="260" style="left:1363px;top:5151px;width:447px">Para entender mejor el problema y no quedarnos solo con nuestras observaciones</p>
+    <img id="who1" class="abs who" src="assets/persona1.svg" width="54" height="127" alt="" style="left:514px;top:5822px">
+    <img id="who2" class="abs who" src="assets/persona2.svg" width="78" height="132" alt="" style="left:1285px;top:5986px">
+    <p id="why" class="abs" style="top:5920px">La superposición de flujos durante eventos masivos genera conflictos de circulación que afectan de manera desigual a los distintos actores del territorio.</p>
+    <h2 id="ask" class="abs rv" data-y="7019" data-d="0">¿Cómo podemos anticipar, organizar y redistribuir los flujos para garantizar la convivencia entre los eventos masivos y la dinámica cotidiana del territorio?</h2>
+    <svg id="logo2" class="abs" viewBox="0 0 732.25 259.94" aria-label="Event on"></svg>
+    <p id="tag" class="abs rv" data-y="8123" data-d="0"><span>Adaptó tu camino,</span><br><b>no tus planes</b></p>
+    <canvas id="ruta" class="abs" role="img" aria-label="Recorrido de la línea 130 por Av. del Libertador hasta Libertador y Monroe, y luego 9 minutos caminando hasta la Universidad Torcuato Di Tella"></canvas>
+    <div id="rutaBox" class="abs"></div>
+    <p id="rutaTxt" class="abs"><span class="ln"><span>Eventon cruza el operativo de cada evento</span></span><span class="ln"><span>con el recorrido de quienes viven, trabajan o</span></span><span class="ln"><span>estudian en Núñez. Indica qué línea tomar,</span></span><span class="ln"><span>en qué parada bajar y por qué calles</span></span><span class="ln"><span>caminar hasta tu destino, para que el evento</span></span><span class="ln"><span>no interrumpa la vida cotidiana del barrio.</span></span></p>
+    <video id="actores" class="abs" muted playsinline preload="none" aria-label="Eventon conecta a la empresa organizadora, el Gobierno de la Ciudad, las instituciones y cada usuario: cruza datos del evento, cortes y desvíos, horarios y flujos, recorridos habituales, y devuelve alertas anticipadas y recorridos alternativos"></video>
+    <div id="rGlass" class="abs"><div class="g"></div><svg id="ring" viewBox="-181 -181 362 362" aria-hidden="true"></svg></div>
+    <section id="s3" class="abs" aria-label="La app">
+      <div id="s3in">
+      <h2><span class="ln"><span>Todo lo que cambia en el barrio, en</span></span><span class="ln"><span>una sola pantalla</span></span></h2>
+      <div id="halo3"></div>
+      <img id="phone" src="assets/phone.webp" alt="Pantalla de inicio de Eventon: mapa con el Monumental y la UTDT, evento de hoy, mis líneas y alertas del día">
+      <canvas id="lines3"></canvas>
+    <div class="feat l red" style="left:103px;top:452px"><div class="nn">01</div><h3>Estado del territorio</h3><p>Congestión, calles cortadas y paradas activas, en vivo sobre el mapa.</p></div>
+    <div class="feat l red" style="left:103px;top:652px"><div class="nn">02</div><h3>Planificación inteligente</h3><p>Sabés qué evento hay hoy y cómo afecta tu rutina antes de salir.</p></div>
+    <div class="feat l blu" style="left:103px;top:852px"><div class="nn">03</div><h3>Alertas personalizadas</h3><p>Cortes, desvíos y cambios de parada: solo los que tocan tu recorrido.</p></div>
+    <div class="feat r blu" style="left:1372px;top:545px"><div class="nn">04</div><h3>Recorridos optimizados</h3><p>Cuándo salir, por dónde ir y dónde bajarte, con el tiempo extra ya calculado.</p></div>
+    <div class="feat r blu" style="left:1372px;top:760px"><div class="nn">05</div><h3>Personalización</h3><p>Tu institución, tus líneas y los eventos que seguís. Lo configurás una vez.</p></div>
+      </div>
+    </section>
+    <section id="s4" class="abs" aria-label="La app en uso"><video id="app3d" muted playsinline preload="none" aria-label="Recorrido por la app: tu mapa, tus horarios habituales, recorridos que se adaptan y tus tickets para cada evento. Eventon: llegá y volvé sin sorpresas."></video></section>
+    <section id="s5" class="abs" aria-label="El sistema desktop">
+      <h2 class="s5t">EL SISTEMA DESKTOP</h2>
+      <p class="s5t">Además de la app, una web para cada actor, alimentadas por la misma información.</p>
+      <div class="wl">01</div>
+      <div class="wl">02</div>
+      <div class="wl">03</div>
+      <div class="wc" style="--c:#f5b316"><div class="wch"><i></i><b>Empresa organizadora</b><span>eventon · productora</span></div><img src="assets/web15.webp" alt="Web de la productora: datos del evento, ingreso por sector, mapa 3D con los accesos numerados y checklist antes de abrir" loading="lazy"></div>
+      <div class="wc" style="--c:#ef2b2b"><div class="wch"><i></i><b>Gobierno de la Ciudad</b><span>eventon · gobierno</span></div><img src="assets/web16.webp" alt="Web del Gobierno de la Ciudad: personas en la zona, mapa con calles cortadas, desvíos y paradas trasladadas, y avisos a operadores de transporte" loading="lazy"></div>
+      <div class="wc" style="--c:#9d97f5"><div class="wch"><i></i><b>Institución</b><span>eventon · instituciones</span></div><img src="assets/web17.webp" alt="Web de instituciones: personas dentro del campus, entradas y salidas por molinete cada 15 minutos y avisos del día" loading="lazy"></div>
+      <div class="wt" style="--c:#f5b316"><h3><i></i>WEB PRODUCTORA</h3><p>Recomienda dónde poner las vallas y muestra la fila de cada acceso con los datos de sus sensores.</p><div class="io">envía <em style="background:#f5b316;color:#000">01</em>recibe <em style="background:#ef2b2b;color:#fff">02</em></div></div>
+      <div class="wt" style="--c:#ef2b2b"><h3><i></i>WEB GOBIERNO DE LA CIUDAD</h3><p>Organiza el transporte público: cortes, desvíos y avisos a colectivos, subte y trenes.</p><div class="io">envía <em style="background:#ef2b2b;color:#fff">02</em>recibe <em style="background:#f5b316;color:#000">01</em></div></div>
+      <div class="wt" style="--c:#9d97f5"><h3><i></i>WEB INSTITUCIONES</h3><p>Contratan el servicio: reciben la info del operativo y manejan su pantalla institucional.</p><div class="io">recibe <em style="background:#2b2bf0;color:#fff">03</em>envía <em style="background:#9d97f5;color:#000">04</em></div></div>
+    </section>
+    <section id="s6" class="abs" aria-label="Web pública: la huella del evento">
+      <img id="afiche" src="assets/afiche.webp" alt="Afiche impreso del recital de Coldplay en el Estadio Mâs Monumental, 08 NOV 2026, 23:40: un anillo rojo de puntos que representa a las 85.018 personas del evento" loading="lazy">
+      <div id="afTxt"><h3><i></i>WEB PÚBLICA · LA HUELLA DEL EVENTO</h3><p>Event On transforma los datos urbanos en piezas gráficas coleccionables. Cualquier persona puede elegir un instante de un evento masivo y descargar su representación gráfica, ya sea como recuerdo de una experiencia vivida o por su valor visual e informativo.</p><div class="lk">acceso libre · descargar · imprimir</div></div>
+    </section>
+    <section id="s7" class="abs" aria-label="Sistema físico">
+      <img id="fHalf" src="assets/fis-half.webp" alt="" loading="lazy">
+      <h2 id="f7h" class="f7i">Sistema<b>físico</b></h2>
+      <p id="f7p" class="f7i">Pantallas distribuidas estratégicamente para brindar información relevante en cada punto del recorrido.</p>
+      <div class="stt">Pantalla<b>informativa</b><small>Instituciones</small></div><div class="snum">01</div>
+      <div class="stt">Pantalla<b>de vallas</b><small>Filas en eventos masivos</small></div><div class="snum">02</div>
+      <div class="stt">Pantalla<b>informativa</b><small>Paradas de colectivo</small></div><div class="snum">03</div>
+      <div class="stt">Pantalla<b>vehicular</b><small>Semáforos</small></div><div class="snum">04</div>
+      <img class="fh" src="assets/fis-kiosco.webp" alt="Pantalla informativa para instituciones: tótem vertical con pantalla y luces azules" loading="lazy">
+      <img class="fh" src="assets/fis-vallas3d.webp" alt="Pantalla de vallas: arco sobre dos vallas con el cartel LED «SIVORI 5’»" loading="lazy">
+      <img class="fh" src="assets/fis-poste.webp" alt="Pantalla informativa para paradas de colectivo, montada en un poste" loading="lazy">
+      <img class="fh" src="assets/fis-vehic.webp" alt="Pantalla vehicular colgada del semáforo con el cartel LED «MONROE CORTADA →»" loading="lazy">
+      <div class="bul" style="left:1190px;top:300px"><ul><li><i></i>Aviso del evento</li><li><i></i>Cortes de calles</li><li><i></i>Recorridos alternativos</li></ul>
+        <div class="inst" style="grid-template-columns:270px 270px"><span><b>I</b>Di Tella</span><span><b>III</b>Liceo Francés</span><span><b>II</b>Cristóforo Colombo</span><span><b>IV</b>Escuela ORT</span></div></div>
+      <div class="bul" style="left:1365px;top:230px"><ul><li><i></i>Identificación del acceso</li><li><i></i>Tiempo hasta la apertura</li><li><i></i>Tiempo de espera estimado</li><li><i></i>Cambios de acceso</li></ul>
+        <div class="note">En los 14 accesos al estadio</div></div>
+      <div class="bul" style="left:1150px;top:220px"><ul><li><i></i>Aviso del evento</li><li><i></i>Horarios de congestión</li><li><i></i>Cambios en esta parada</li><li><i></i>Parada alternativa</li></ul>
+        <div class="inst" style="grid-template-columns:370px 330px"><span><b>1</b>Monroe y F. Alcorta</span><span><b>4</b>Libertador y Monroe</span><span><b>2</b>V. de la Plaza y F. Alcorta</span><span><b>5</b>Libertador 6783</span><span><b>3</b>Monroe 1077</span><span><b>6</b>Udaondo 1365</span></div></div>
+      <div class="bul" style="left:1540px;top:300px"><ul><li><i></i>Cortes</li><li><i></i>Congestión</li><li><i></i>Restricciones</li><li><i></i>Desvíos</li><li><i></i>Eventos masivos</li><li><i></i>Horarios de corte</li></ul></div>
+      <div class="fc"><div class="gl"></div><h4>Pantalla<b>informativa</b></h4><img src="assets/fis-kiosco.webp" alt="" style="left:230px;top:107px;width:146px;height:322px"></div>
+      <div class="fc"><div class="gl"></div><h4>Pantalla<b>de vallas</b></h4><img src="assets/fis-vallas.webp" alt="" style="left:8px;top:192px;width:355px;height:196px"></div>
+      <div class="fc"><div class="gl"></div><h4>Pantalla<b>informativa</b></h4><img src="assets/fis-poste.webp" alt="" style="left:176px;top:129px;width:156px;height:281px"></div>
+      <div class="fc"><div class="gl"></div><h4>Pantalla<b>vehicular</b></h4><img src="assets/fis-vehic.webp" alt="" style="left:40px;top:200px;width:330px;height:161px"></div>
+      <div class="spec" aria-label="Medidas de la pantalla informativa y foto frente a la Universidad Di Tella">
+        <div class="dim v" style="left:236px;top:236px;height:710px"></div><div class="dl r" style="left:200px;top:591px">2,60 m</div>
+        <img src="assets/fis-kiosco.webp" alt="" style="left:270px;top:236px;width:323px;height:710px">
+        <div class="dim h" style="left:270px;top:978px;width:323px"></div><div class="dl" style="left:432px;top:988px;transform:translateX(-50%)">1,05 m</div>
+        <img class="ph" src="assets/fis-utdt.webp" alt="Pantalla informativa frente a la Universidad Torcuato Di Tella" style="left:730px;top:300px;width:1000px;height:616px">
+      </div>
+      <div class="spec" aria-label="Medidas de la pantalla de vallas y foto en una calle de Núñez">
+        <div class="dim v" style="left:170px;top:300px;height:500px"></div><div class="dl r" style="left:134px;top:550px">2 m</div>
+        <img src="assets/fis-vallas.webp" alt="" style="left:200px;top:300px;width:907px;height:500px">
+        <div class="dim h" style="left:200px;top:835px;width:270px"></div><div class="dl" style="left:335px;top:845px;transform:translateX(-50%)">1 m</div>
+        <img class="ph" src="assets/fis-calle.webp" alt="Pantalla de vallas instalada en una calle de Núñez" style="left:1180px;top:290px;width:640px;height:432px">
+      </div>
+      <div class="spec" aria-label="Medidas de la pantalla de paradas y foto en una parada de colectivo">
+        <div class="dim v" style="left:200px;top:300px;height:560px"></div><div class="dl r" style="left:164px;top:580px">0,95 m</div>
+        <img src="assets/fis-poste.webp" alt="" style="left:234px;top:300px;width:311px;height:560px">
+        <div class="dim h" style="left:234px;top:892px;width:243px"></div><div class="dl" style="left:356px;top:902px;transform:translateX(-50%)">0,60 m</div>
+        <img class="ph" src="assets/fis-parada.webp" alt="Pantalla informativa en una parada de colectivo anunciando el recital en el Monumental" style="left:640px;top:330px;width:1170px;height:482px">
+      </div>
+      <div class="spec" aria-label="Medidas de la pantalla vehicular y foto colgada de un semáforo">
+        <div class="dim v" style="left:196px;top:602px;height:250px"></div><div class="dl r" style="left:160px;top:727px">0,40 m</div>
+        <img src="assets/fis-vehic.webp" alt="" style="left:230px;top:500px;width:700px;height:342px">
+        <div class="dim h" style="left:230px;top:880px;width:700px"></div><div class="dl" style="left:580px;top:890px;transform:translateX(-50%)">1,20 m</div>
+        <img class="ph" src="assets/fis-semaforo.webp" alt="Pantalla vehicular «MONROE CORTADA» colgada de un semáforo en un bulevar arbolado" style="left:1010px;top:430px;width:810px;height:333px">
+      </div>
+    </section>
+    <section id="s8" class="abs" aria-label="Las piezas en el barrio">
+      <video id="mapaP" muted playsinline preload="none" aria-label="Mapa de Núñez donde aparecen las piezas: tótems institucionales I a IV, pantallas peatonales 1 a 6 y pantallas vehiculares A, B y C"></video>
+      <div class="m8" style="left:60px;top:250px;width:300px"><h3>CÓDIGO DE COLOR</h3><div class="sub">Luz LED de las pantallas</div>
+        <div class="it"><span class="dots" style="--c:#2b2bf0"><i></i><i></i><i></i><i></i><i></i></span><b>Normalidad</b><span>Circulación habitual, sin alteraciones.</span></div>
+        <div class="it"><span class="dots o" style="--c:#f3d81b"><i></i><i></i><i></i><i></i><i></i></span><b>Pre-evento</b><span>Próximas modificaciones en el entorno.</span></div>
+        <div class="it"><span class="dots" style="--c:#f5b316"><i></i><i></i><i></i><i></i><i></i></span><b>Alteración</b><span>Modificaciones activas en la circulación.</span></div>
+        <div class="it"><span class="dots" style="--c:#ef2b2b"><i></i><i></i><i></i><i></i><i></i></span><b>Restricción crítica</b><span>Cortes o restricciones de acceso.</span></div></div>
+      <div class="m8" style="left:1575px;top:250px;width:320px"><h3>SIN EVENTO CERCANO</h3><div class="sub">continúan brindando información útil para la movilidad cotidiana.</div>
+        <div class="it n"><em>01</em><b>Transporte público</b><span>Líneas, próximos arribos y destinos.</span></div>
+        <div class="it n"><em>02</em><b>Estado de la movilidad</b><span>Obras, desvíos y demoras.</span></div>
+        <div class="it n"><em>03</em><b>Próximos eventos</b><span>Fechas, horarios y afectaciones previstas.</span></div>
+        <div class="bl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="foot">LED en azul: funcionamiento habitual de la ciudad.</div></div>
+    </section>
+    <section id="s9" class="abs" aria-label="Eventon"><svg id="ring2" viewBox="-181 -181 362 362" aria-hidden="true"></svg></section>
+    <section id="s10" class="abs" aria-label="Cierre"><svg id="logo3" viewBox="0 0 732.25 259.94" aria-label="Event on"></svg><p id="tag3"><span>Adaptó tu camino,</span><br><b>no tus planes</b></p></section>
+  </div>
+  <div id="overlay">
+    <div id="credits" class="abs">
+      <span class="abs small credit l">G// 52</span>
+      <span class="abs small credit r">MENDILAHARZU, ZOLTOWSKI</span>
+    </div>
+    <p id="pBlack" class="abs small para"></p>
+    <p id="pWhite" class="abs small para" aria-hidden="true"></p>
+  </div>
+</div>
+<div id="gutL" class="gut"></div><div id="gutR" class="gut"></div>
+<canvas id="fx"></canvas>
+<div id="spacer"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const parse = s => s.split(';').map(r => r.split(',').map(Number));
+
+/* ---- Geometría exportada de Figma (frame "landing") ---- */
+const LOGO_K = parse("4.2,67.6,8;4.2,78.1,8.4;4.2,88.5,8.4;4.2,98.9,8.4;4.2,109.3,8.4;4.2,119.7,8.4;4.2,130.1,8.4;4.2,140.6,8.4;4.2,151,8.4;4.2,161.4,8.4;4.2,171.8,8.4;4.2,182.2,8.4;4.2,192.6,5.9;14.6,67.6,8.7;14.6,78.1,8.7;14.6,88.5,8.7;14.6,98.9,8.7;14.6,109.3,8.7;14.6,119.7,8.7;14.6,130.1,8.7;14.6,140.6,8.7;14.6,151,8.7;14.6,161.4,8.7;14.6,171.8,8.7;14.6,182.2,8.7;14.6,192.6,6.5;25,67.6,8.7;25,78.1,8.7;25,88.5,8.4;25,98.9,8.4;25,109.3,8.4;25,119.7,8.7;25,130.1,8.7;25,140.6,8.4;25,151,8.4;25,161.4,8.4;25,171.8,8.7;25,182.2,8.7;25,192.6,6.5;35.4,67.6,8.7;35.4,78.1,8.7;35.4,88.5,4.3;35.4,119.7,8.7;35.4,130.1,8.7;35.4,140.6,4.3;35.4,171.8,7.5;35.4,182.2,8.7;35.4,192.6,6.5;45.8,67.6,8.7;45.8,78.1,8.7;45.8,88.5,4.3;45.8,119.7,8.7;45.8,130.1,8.7;45.8,140.6,4.3;45.8,171.8,7.5;45.8,182.2,8.7;45.8,192.6,6.5;56.3,67.6,8.7;56.3,78.1,8.7;56.3,88.5,4.3;56.3,119.7,8.7;56.3,130.1,8.7;56.3,140.6,4.3;56.3,171.8,7.5;56.3,182.2,8.7;56.3,192.6,6.5;66.7,67.6,8.7;66.7,78.1,8.7;66.7,88.5,4.3;66.7,119.7,8;66.7,130.1,8.4;66.7,171.8,7.5;66.7,182.2,8.7;66.7,192.6,6.5;77.1,67.6,5.9;77.1,78.1,5.9;77.1,171.8,5.2;77.1,182.2,5.9;87.5,88.5,5.2;87.5,98.9,5.9;97.9,88.5,6.5;97.9,98.9,8.7;97.9,109.3,8.7;97.9,119.7,7.1;97.9,130.1,5.2;108.3,88.5,6.5;108.3,98.9,8.7;108.3,109.3,8.7;108.3,119.7,8.7;108.3,130.1,8.7;108.3,140.6,8.4;108.3,151,6.5;118.8,98.9,5.9;118.8,109.3,8;118.8,119.7,8.7;118.8,130.1,8.7;118.8,140.6,8.7;118.8,151,8.7;118.8,161.4,8.7;118.8,171.8,8;118.8,182.2,5.9;129.2,130.1,5.9;129.2,140.6,8;129.2,151,8.7;129.2,161.4,8.7;129.2,171.8,8.7;129.2,182.2,8.7;129.2,192.6,6.5;139.6,161.4,7.5;139.6,171.8,8.7;139.6,182.2,8.7;139.6,192.6,6.5;150,130.1,5.9;150,140.6,8;150,151,8.7;150,161.4,8.7;150,171.8,8.7;150,182.2,8.7;150,192.6,6.5;160.4,98.9,6.5;160.4,109.3,8;160.4,119.7,8.7;160.4,130.1,8.7;160.4,140.6,8.7;160.4,151,8.7;160.4,161.4,8.7;160.4,171.8,8;160.4,182.2,5.9;170.8,88.5,6.5;170.8,98.9,8.7;170.8,109.3,8.7;170.8,119.7,8.7;170.8,130.1,8.7;170.8,140.6,8.4;170.8,151,6.5;181.2,88.5,6.5;181.2,98.9,8.7;181.2,109.3,8.7;181.2,119.7,7.1;181.2,130.1,4.3;191.7,88.5,5.2;191.7,98.9,5.2;202.1,119.7,6.5;202.1,130.1,7.5;202.1,140.6,8;202.1,151,7.5;202.1,161.4,6.5;212.5,109.3,8.7;212.5,119.7,8.7;212.5,130.1,8.7;212.5,140.6,8.7;212.5,151,8.7;212.5,161.4,8.7;212.5,171.8,8.4;222.9,98.9,8.4;222.9,109.3,8.7;222.9,119.7,8.7;222.9,130.1,8.7;222.9,140.6,8.7;222.9,151,8.7;222.9,161.4,8.7;222.9,171.8,8.7;222.9,182.2,8.4;233.3,88.5,5.9;233.3,98.9,8.7;233.3,109.3,8.7;233.3,119.7,5.2;233.3,130.1,6.5;233.3,140.6,8.7;233.3,151,5.9;233.3,161.4,5.2;233.3,171.8,8.7;233.3,182.2,8.7;233.3,192.6,5.2;243.7,88.5,7.1;243.7,98.9,8.7;243.7,109.3,7.5;243.7,130.1,6.5;243.7,140.6,8.7;243.7,151,5.9;243.7,171.8,7.5;243.7,182.2,8.7;243.7,192.6,7.1;254.2,88.5,7.1;254.2,98.9,8.7;254.2,109.3,7.5;254.2,130.1,6.5;254.2,140.6,8.7;254.2,151,5.9;254.2,171.8,7.5;254.2,182.2,8.7;254.2,192.6,7.1;264.6,88.5,5.9;264.6,98.9,8.7;264.6,109.3,8.7;264.6,130.1,6.5;264.6,140.6,8.7;264.6,151,5.9;264.6,161.4,4.3;264.6,171.8,8.7;264.6,182.2,8.7;264.6,192.6,5.9;275,98.9,8.7;275,109.3,8.7;275,119.7,8.7;275,130.1,8.4;275,140.6,8.7;275,151,5.9;275,161.4,8;275,171.8,8.7;275,182.2,8.7;285.4,98.9,5.9;285.4,109.3,8.7;285.4,119.7,8.7;285.4,130.1,8.7;285.4,140.6,8.7;285.4,151,5.9;285.4,161.4,8;285.4,171.8,8.7;285.4,182.2,5.2;295.8,109.3,4.3;295.8,119.7,7.5;295.8,130.1,8.4;295.8,140.6,8.7;295.8,151,5.2;295.8,161.4,6.5;295.8,171.8,4.3;316.7,98.9,4.3;316.7,109.3,4.3;316.7,119.7,4.3;316.7,130.1,4.3;316.7,140.6,4.3;316.7,151,4.3;316.7,161.4,4.3;316.7,171.8,4.3;316.7,182.2,4.3;327.1,88.5,6.5;327.1,98.9,8.7;327.1,109.3,8.7;327.1,119.7,8.7;327.1,130.1,8.7;327.1,140.6,8.7;327.1,151,8.7;327.1,161.4,8.7;327.1,171.8,8.7;327.1,182.2,8.7;327.1,192.6,6.5;337.5,88.5,6.5;337.5,98.9,8.7;337.5,109.3,8.7;337.5,119.7,8.7;337.5,130.1,8.7;337.5,140.6,8.7;337.5,151,8.7;337.5,161.4,8.7;337.5,171.8,8.7;337.5,182.2,8.7;337.5,192.6,6.5;347.9,88.5,4.3;347.9,98.9,8;347.9,109.3,8.7;347.9,119.7,8.4;347.9,130.1,6.5;347.9,140.6,6.5;347.9,151,6.5;347.9,161.4,6.5;347.9,171.8,6.5;347.9,182.2,6.5;347.9,192.6,4.3;358.3,98.9,8.7;358.3,109.3,8.7;368.7,88.5,6.5;368.7,98.9,8.7;368.7,109.3,8;379.1,88.5,7.1;379.1,98.9,8.7;379.1,109.3,8.7;389.6,88.5,6.5;389.6,98.9,8.7;389.6,109.3,8.7;389.6,119.7,8.4;389.6,130.1,6.5;389.6,140.6,6.5;389.6,151,6.5;389.6,161.4,6.5;389.6,171.8,6.5;389.6,182.2,6.5;389.6,192.6,4.3;400,98.9,8.7;400,109.3,8.7;400,119.7,8.7;400,130.1,8.7;400,140.6,8.7;400,151,8.7;400,161.4,8.7;400,171.8,8.7;400,182.2,8.7;400,192.6,6.5;410.4,109.3,8;410.4,119.7,8.7;410.4,130.1,8.7;410.4,140.6,8.7;410.4,151,8.7;410.4,161.4,8.7;410.4,171.8,8.7;410.4,182.2,8.7;410.4,192.6,6.5;420.8,140.6,4.3;420.8,151,4.3;420.8,161.4,4.3;420.8,171.8,4.3;420.8,182.2,4.3;431.2,88.5,5.2;431.2,98.9,7.1;431.2,109.3,5.9;441.6,67.6,5.9;441.6,78.1,6.5;441.6,88.5,7.5;441.6,98.9,8.7;441.6,109.3,8.4;441.6,119.7,6.5;441.6,130.1,6.5;441.6,140.6,6.5;441.6,151,6.5;441.6,161.4,6.5;441.6,171.8,5.2;452.1,67.6,8.4;452.1,78.1,8.7;452.1,88.5,8.7;452.1,98.9,8.7;452.1,109.3,8.7;452.1,119.7,8.7;452.1,130.1,8.7;452.1,140.6,8.7;452.1,151,8.7;452.1,161.4,8.7;452.1,171.8,8.7;452.1,182.2,8;462.5,67.6,8.4;462.5,78.1,8.7;462.5,88.5,8.7;462.5,98.9,8.7;462.5,109.3,8.7;462.5,119.7,8.7;462.5,130.1,8.7;462.5,140.6,8.7;462.5,151,8.7;462.5,161.4,8.7;462.5,171.8,8.7;462.5,182.2,8.7;462.5,192.6,5.2;472.9,78.1,4.3;472.9,88.5,7.1;472.9,98.9,8.7;472.9,109.3,8;472.9,119.7,4.3;472.9,130.1,4.3;472.9,140.6,4.3;472.9,151,4.3;472.9,161.4,5.2;472.9,171.8,8.7;472.9,182.2,8.7;472.9,192.6,6.5;483.3,88.5,6.5;483.3,98.9,8.7;483.3,109.3,7.5;483.3,171.8,8.4;483.3,182.2,8.7;483.3,192.6,6.5;493.7,98.9,5.9;493.7,109.3,5.2;493.7,171.8,5.2;493.7,182.2,5.9;634.3,88.5,5.2;634.3,98.9,7.1;634.3,109.3,7.1;634.3,119.7,7.1;634.3,130.1,7.1;634.3,140.6,7.1;634.3,151,7.1;634.3,161.4,7.1;634.3,171.8,7.1;634.3,182.2,7.1;634.3,192.6,5.2;644.7,88.5,6.5;644.7,98.9,8.7;644.7,109.3,8.7;644.7,119.7,8.7;644.7,130.1,8.7;644.7,140.6,8.7;644.7,151,8.7;644.7,161.4,8.7;644.7,171.8,8.7;644.7,182.2,8.7;644.7,192.6,6.5;655.2,88.5,6.5;655.2,98.9,8.7;655.2,109.3,8.7;655.2,119.7,8.7;655.2,130.1,8.7;655.2,140.6,8.7;655.2,151,8.7;655.2,161.4,8.7;655.2,171.8,8.7;655.2,182.2,8.7;655.2,192.6,6.5;665.6,98.9,7.5;665.6,109.3,8.7;665.6,119.7,6.5;676,88.5,5.2;676,98.9,8.7;676,109.3,8;686.4,88.5,7.1;686.4,98.9,8.7;686.4,109.3,8;696.8,88.5,7.1;696.8,98.9,8.7;696.8,109.3,8.7;696.8,119.7,5.2;707.2,88.5,5.2;707.2,98.9,8.7;707.2,109.3,8.7;707.2,119.7,8.7;707.2,130.1,8.4;707.2,140.6,8.4;707.2,151,8.4;707.2,161.4,8.4;707.2,171.8,8.4;707.2,182.2,8.4;707.2,192.6,5.9;717.7,98.9,7.5;717.7,109.3,8.7;717.7,119.7,8.7;717.7,130.1,8.7;717.7,140.6,8.7;717.7,151,8.7;717.7,161.4,8.7;717.7,171.8,8.7;717.7,182.2,8.7;717.7,192.6,6.5;728.1,109.3,5.9;728.1,119.7,8;728.1,130.1,8.4;728.1,140.6,8.4;728.1,151,8.4;728.1,161.4,8.4;728.1,171.8,8.4;728.1,182.2,8.4;728.1,192.6,5.9");
+const LOGO_R = parse("509.3,130.1,5.2;509.3,140.6,5.9;509.3,151,5.2;519.8,109.3,6.5;519.8,119.7,8.7;519.8,130.1,8.7;519.8,140.6,8.7;519.8,151,8.7;519.8,161.4,8.7;519.8,171.8,6.5;530.2,98.9,6.5;530.2,109.3,8.7;530.2,119.7,8.7;530.2,130.1,8.7;530.2,140.6,8.7;530.2,151,8.7;530.2,161.4,8.7;530.2,171.8,8.7;530.2,182.2,6.5;540.6,98.9,8.7;540.6,109.3,8.7;540.6,119.7,8.7;540.6,130.1,6.5;540.6,140.6,5.9;540.6,151,6.5;540.6,161.4,8.7;540.6,171.8,8.7;540.6,182.2,8.7;551,88.5,6.5;551,98.9,8.7;551,109.3,8.7;551,171.8,8.7;551,182.2,8.7;551,192.6,6.5;561.4,88.5,7.1;561.4,98.9,8.7;561.4,109.3,8;561.4,171.8,8;561.4,182.2,8.7;561.4,192.6,7.1;571.8,88.5,7.1;571.8,98.9,8.7;571.8,109.3,8.4;571.8,171.8,8.4;571.8,182.2,8.7;571.8,192.6,7.1;582.3,88.5,5.2;582.3,98.9,8.7;582.3,109.3,8.7;582.3,119.7,6.5;582.3,161.4,7.1;582.3,171.8,8.7;582.3,182.2,8.7;582.3,192.6,5.2;592.7,98.9,8.4;592.7,109.3,8.7;592.7,119.7,8.7;592.7,130.1,8.7;592.7,140.6,8.4;592.7,151,8.7;592.7,161.4,8.7;592.7,171.8,8.7;592.7,182.2,8;603.1,109.3,8.4;603.1,119.7,8.7;603.1,130.1,8.7;603.1,140.6,8.7;603.1,151,8.7;603.1,161.4,8.7;603.1,171.8,8.4;613.5,119.7,6.5;613.5,130.1,8;613.5,140.6,8.4;613.5,151,8;613.5,161.4,6.5;514.2,8.1,1.7;524.4,8.1,3;534.5,8.1,4.3;544.7,8.1,5.2;554.9,8.1,5.7;565,8.1,5.8;575.2,8.1,5.4;585.3,8.1,4.6;595.5,8.1,3.5;605.6,8.1,2.1;493.9,18.3,1.6;504.1,18.3,3.7;514.2,18.3,6;524.4,18.3,6.6;534.5,18.3,5.1;544.7,18.3,4.1;554.9,18.3,3.6;565,18.3,3.5;575.2,18.3,3.9;585.3,18.3,4.7;595.5,18.3,6.1;605.6,18.3,6.7;615.8,18.3,4.5;625.9,18.3,2.2;483.8,28.4,2.5;493.9,28.4,5.4;504.1,28.4,6.2;514.2,28.4,3.8;524.4,28.4,2;595.5,28.4,1.6;605.6,28.4,3.1;615.8,28.4,5.3;625.9,28.4,6.4;636.1,28.4,3.5;473.6,38.6,2.9;483.8,38.6,6.4;493.9,38.6,4.8;504.1,38.6,2.1;625.9,38.6,3.8;636.1,38.6,7;646.2,38.6,4;463.5,48.7,2.5;473.6,48.7,6.4;483.8,48.7,4.3;636.1,48.7,3.2;646.2,48.7,6.9;656.4,48.7,3.7;453.3,58.9,1.6;463.5,58.9,5.4;473.6,58.9,4.8;646.2,58.9,3.5;656.4,58.9,6.9;666.5,58.9,2.7;453.3,69,3.7;463.5,69,6.2;473.6,69,2.1;656.4,69,4.7;666.5,69,5.2;443.2,79.2,1.7;453.3,79.2,6;463.5,79.2,3.8;656.4,79.2,2.4;666.5,79.2,7;676.7,79.2,2.9;443.2,89.4,3;453.3,89.4,6.6;463.5,89.4,2;666.5,89.4,5;676.7,89.4,4.5;443.2,99.5,4.3;453.3,99.5,5.1;666.5,99.5,3.5;676.7,99.5,6;443.2,109.7,5.2;453.3,109.7,4.1;666.5,109.7,2.5;676.7,109.7,7;686.9,109.7,2.1;443.2,119.8,5.7;453.3,119.8,3.6;666.5,119.8,2.1;676.7,119.8,7;686.9,119.8,2.5;443.2,130,5.8;453.3,130,3.5;666.5,130,2;676.7,130,7;686.9,130,2.5;443.2,140.1,5.4;453.3,140.1,3.9;666.5,140.1,2.4;676.7,140.1,7.3;686.9,140.1,2.2;443.2,150.3,4.6;453.3,150.3,4.7;666.5,150.3,3.1;676.7,150.3,6.4;686.9,150.3,1.7;443.2,160.4,3.5;453.3,160.4,6.1;463.5,160.4,1.6;666.5,160.4,4.4;676.7,160.4,5.1;443.2,170.6,2.1;453.3,170.6,6.7;463.5,170.6,3.1;656.4,170.6,1.8;666.5,170.6,6.2;676.7,170.6,3.5;453.3,180.7,4.5;463.5,180.7,5.3;656.4,180.7,3.9;666.5,180.7,6;676.7,180.7,1.8;453.3,190.9,2.2;463.5,190.9,6.4;473.6,190.9,3.8;646.2,190.9,2.5;656.4,190.9,6.6;666.5,190.9,3.5;463.5,201,3.5;473.6,201,7;483.8,201,3.2;636.1,201,2.2;646.2,201,5.7;656.4,201,4.8;473.6,211.2,4;483.8,211.2,6.9;493.9,211.2,3.5;625.9,211.2,2.5;636.1,211.2,5.7;646.2,211.2,5.2;656.4,211.2,1.8;483.8,221.4,3.7;493.9,221.4,6.9;504.1,221.4,4.7;514.2,221.4,2.4;605.6,221.4,1.8;615.8,221.4,3.9;625.9,221.4,6.6;636.1,221.4,4.8;646.2,221.4,1.8;493.9,231.5,2.7;504.1,231.5,5.2;514.2,231.5,7;524.4,231.5,5;534.5,231.5,3.5;544.7,231.5,2.5;554.9,231.5,2.1;565,231.5,2;575.2,231.5,2.4;585.3,231.5,3.1;595.5,231.5,4.4;605.6,231.5,6.2;615.8,231.5,6;625.9,231.5,3.5;514.2,241.7,2.9;524.4,241.7,4.5;534.5,241.7,6;544.7,241.7,7;554.9,241.7,7;565,241.7,7;575.2,241.7,7.3;585.3,241.7,6.4;595.5,241.7,5.1;605.6,241.7,3.5;615.8,241.7,1.8;544.7,251.8,2.1;554.9,251.8,2.5;565,251.8,2.5;575.2,251.8,2.2;585.3,251.8,1.7");
+/* círculo de partículas: x,y,w,h dentro de un cuadro de 362 */
+const CIRCLE = parse("133.4,62.5,23.3,23.3;62.4,133.3,23.4,23.2;86.4,108.7,22.8,24.2;94.4,108.7,7.2,2;86.3,86.3,24.1,22.9;108.9,95.2,1.4,4.5;110.1,86.5,22.8,22.8;63,110.3,22.3,22.3;110.2,63,22.3,22.3;63.2,156.4,21.8,23.2;70.8,156.4,5.9,1.8;157.9,63.3,21.7,21.7;158.1,39.9,21.2,21.2;39.9,158.1,21.2,21.2;40,181.9,21,21;181.8,40,21,21;64,182.3,20.2,20.2;182.3,64.1,20.2,20.2;40.5,206,20,20;206,40.6,19.9,19.9;40.7,135.4,19.5,19.5;135.4,40.8,19.4,19.4;135.5,88.2,19.1,19.1;206.4,64.6,19.1,19.1;88.2,135.5,19.1,19.1;64.6,206.5,19.1,19.1;64.8,230.4,18.6,18.6;230.3,64.9,18.6,18.6;65,88.7,18.4,18.4;88.6,65,18.3,18.3;230.5,41.4,18.3,18.3;41.4,230.5,18.2,18.2;65.2,254.4,17.9,17.9;254.4,65.2,17.8,17.8;112.5,112.6,17.7,17.7;279,66.2,15.9,15.9;113.5,42.6,15.9,15.9;42.6,113.5,15.9,15.9;66.2,279,15.9,15.9;255.5,42.7,15.6,15.6;42.7,255.5,15.6,15.6;90.1,279.3,15.4,15.4;279.3,90.1,15.4,15.4;90.2,161.1,15.2,15.2;161.1,90.2,15.2,15.2;90.5,256.1,14.5,14.5;19.6,185.2,14.5,14.5;185.1,19.7,14.4,14.4;256.1,90.6,14.4,14.4;303.4,90.7,14.3,14.3;90.7,303.5,14.2,14.2;209.1,20,13.8,13.8;19.9,209.1,13.8,13.8;20.1,162,13.5,13.5;162,20.1,13.5,13.5;303.9,114.8,13.3,13.3;114.8,304,13.3,13.3;91.3,233.2,12.9,12.9;233.2,91.4,12.9,12.9;91.4,186,12.8,12.8;186,91.4,12.8,12.8;68,68,12.3,12.3;68,304.5,12.2,12.2;304.5,68.1,12.2,12.2;91.7,210,12.1,12.1;210,91.8,12.1,12.1;20.8,233.7,12,12;44.5,281,12,12;281,44.5,12,12;233.6,20.9,12,12;328.3,115.6,11.8,11.8;115.5,328.4,11.8,11.8;115.6,281.1,11.6,11.6;281.2,115.6,11.6,11.6;139.3,115.7,11.6,11.6;115.7,139.3,11.6,11.6;139.3,328.6,11.4,11.4;328.5,139.4,11.4,11.4;44.9,92.3,11.2,11.2;139.5,21.3,11.1,11.1;92.2,45,11.1,11.1;21.3,139.5,11.1,11.1;305.2,139.7,10.8,10.8;139.7,305.2,10.8,10.8;92.5,329,10.5,10.5;329,92.5,10.5,10.5;329.2,163.6,10.2,10.2;163.7,329.2,10.2,10.2;22.1,258.6,9.5,9.5;258.6,22.1,9.5,9.5;187.9,329.8,8.9,8.9;329.8,188,8.9,8.9;117.1,259,8.7,8.7;259,117.1,8.7,8.7;353.6,140.8,8.5,8.5;140.8,353.7,8.5,8.5;353.7,164.5,8.4,8.4;164.5,353.7,8.4,8.4;306.5,164.7,8.2,8.2;164.6,306.5,8.2,8.2;117.4,22.8,8.1,8.1;22.8,117.4,8.1,8.1;306.6,46.5,7.9,7.9;46.6,306.6,7.9,7.9;212.1,330.4,7.8,7.8;330.3,212.1,7.8,7.8;188.5,354,7.8,7.8;354,188.5,7.8,7.8;70.3,330.4,7.7,7.7;354,117.6,7.7,7.7;117.6,354.1,7.7,7.7;330.4,70.3,7.6,7.6;283.2,141.3,7.5,7.5;141.3,283.2,7.5,7.5;165,117.8,7.4,7.4;117.8,165.1,7.3,7.3;330.7,259.8,7.1,7.1;307.1,283.5,7,7;259.8,330.8,7,7;236.2,330.8,7,7;283.4,307.1,7,7;330.8,236.2,7,7;307.1,307.1,6.9,6.9;212.6,354.5,6.8,6.8;330.9,283.6,6.7,6.7;354.5,212.7,6.7,6.7;307.3,189.1,6.7,6.7;283.6,330.9,6.7,6.7;189,307.3,6.6,6.6;70.9,47.3,6.5,6.5;23.6,283.7,6.5,6.5;189.1,0,6.5,6.5;236.4,354.7,6.5,6.5;0,189.2,6.5,6.5;354.6,236.5,6.5,6.5;283.7,23.6,6.4,6.5;47.2,70.9,6.4,6.4;0.1,212.9,6.3,6.3;212.8,0.1,6.3,6.3;118.3,236.5,6.3,6.3;236.5,118.3,6.3,6.3;260.2,307.5,6.2,6.2;307.5,260.3,6.1,6.1;236.7,307.7,5.9,5.9;307.6,213.1,5.9,5.9;213,307.7,5.9,5.9;354.9,94.9,5.9,5.9;354.9,260.4,5.9,5.9;307.7,236.7,5.9,5.9;94.9,355,5.8,5.8;260.4,355,5.8,5.8;284.1,284.2,5.6,5.6;165.9,0.4,5.6,5.6;142.3,142.3,5.6,5.6;0.4,165.9,5.6,5.6;331.5,307.9,5.5,5.5;307.8,331.5,5.4,5.4;189.6,118.8,5.4,5.4;118.7,189.7,5.4,5.4;0.5,237.1,5.2,5.2;236.9,0.6,5.2,5.2;118.9,213.5,5.1,5.1;213.5,118.9,5,5;95.3,24.4,4.9,4.9;24.4,95.4,4.9,4.9;355.4,284.6,4.8,4.8;284.6,355.6,4.7,4.7")
+  .filter(d => Math.abs(d[2] - d[3]) < 3)
+  .map(d => ({ x: d[0] + d[2] / 2 - 181.06, y: d[1] + d[3] / 2 - 181.07, d: (d[2] + d[3]) / 2, arr: 0 }));
+/* campo de puntos de "Territorio testigo": cx,cy,diámetro en un cuadro de 1378×485 */
+const FIELD = parse("367,221,13;40,242,13;628,222,13;1242,236,13;649,157,12;1220,300,12;61,176,12;496,244,11.5;1373,213,11.5;17,176,11.5;605,157,11.5;1264,299,11.5;365,200,11.5;670,200,11;1198,256,11;82,220,11;408,134,11;342,309,10.5;407,156,10;516,178,10;1351,277,10;712,310,10;1155,145,10;124,329,10;451,200,10;407,222,10;363,156,10;712,331,9.5;1155,123,9.5;930,201,9.5;937,253,9.5;342,221,9.5;124,351,9.5;385,112,9.5;37,198,9.5;80,242,9.5;37,176,9.5;625,178,9.5;1242,276,9.5;625,157,9.5;1242,298,9.5;668,222,9.5;1198,232,9.5;668,135,9;1198,319,9;80,155,9;36,264,9;624,244,9;1242,210,9;80,264,9;667,244,9;1198,210,9;340,352,9;558,266,9;1307,188,9;580,178,9;1285,275,9;14,264,9;602,244,9;1264,210,9;362,265,9;145,242,8.5;733,222,8.5;1133,231,8.5;427,309,8.5;493,156,8.5;1373,297,8.5;166,264,8.5;449,222,8.5;493,113,8.5;1372,341,8.5;515,156,8.5;1351,297,8.5;754,244,8.5;1111,209,8.5;645,266,8.5;1220,187,8.5;14,242,8.5;57,286,8.5;602,222,8.5;1264,231,8.5;57,242,8.5;645,222,8.5;1220,231,8.5;470,375,8;231,351,8;819,332,8;1046,121,8;340,90,8;36,133,8;361,309,8;710,353,8;1155,99,8;623,113,8;1242,340,8;79,198,8;427,178,8;667,179,8;1198,274,8;122,373,8;209,308,8;405,287,8;797,288,8;1068,165,8;339,396,8;57,111,8;645,91,8;1220,361,8;601,135,8;1263,318,8;405,112,8;907,92,8;958,361,8;361,134,8;667,113,8;1198,339,8;426,331,7.5;319,112,7.5;470,222,7.5;13,154,7.5;79,133,7.5;841,201,7.5;1024,252,7.5;253,221,7.5;448,353,7.5;101,155,7.5;688,135,7.5;1176,317,7.5;601,113,7.5;1263,339,7.5;13,133,7.5;100,133,7.5;688,113,7.5;1176,339,7.5;13,198,7.5;601,178,7.5;1264,274,7.5;622,266,7.5;1242,186,7.5;187,220,7.5;361,243,7.5;448,244,7.5;34,285,7.5;775,201,7.5;1089,251,7.5;644,179,7;1220,273,7;56,198,7;557,178,7;1307,274,7;426,134,7;666,157,7;1198,295,7;78,176,7;296,199,7;513,353,7;1351,99,7;578,200,7;1285,251,7;884,179,7;980,273,7;56,329,7;643,310,7;1220,142,7;644,113,7;1220,339,7;56,133,7;491,69,6.5;1372,382,6.5;513,200,6.5;1351,251,6.5;600,69,6.5;1263,382,6.5;12,89,6.5;731,179,6.5;1133,273,6.5;447,374,6.5;143,198,6.5;513,69,6.5;1351,382,6.5;360,287,6.5;708,288,6.5;1155,163,6.5;403,331,6.5;731,113,6.5;1133,338,6.5;143,133,6.5;121,308,6.5;468,396,6;512,331,6;1351,120,6;447,178,6;491,134,6;1372,316,6;164,351,6;533,375,6;1330,76,6;229,373,6;643,244,6;1220,207,6;34,155,6;621,135,6;1242,316,6;773,397,6;1090,54,6;926,288,6;937,162,6;752,332,6;1111,119,6;34,111,6;665,48,6;1198,403,6;621,91,6;1242,360,6;273,308,6;817,354,6;1046,97,6;55,264,6;185,417,6;77,67,6;861,288,6;1002,163,6;861,223,6;1002,228,6;273,242,6;317,133,6;905,114,6;958,337,6;490,47,6;1372,403,6;578,113,6;1285,338,6;55,373,6;642,353,6;1220,97,6;164,220,5.5;904,157,5.5;958,293,5.5;555,418,5.5;1308,32,5.5;599,266,5.5;1264,185,5.5;555,309,5.5;1308,141,5.5;317,177,5.5;752,201,5.5;1111,250,5.5;99,111,5.5;664,353,5.5;1199,97,5.5;425,91,5.5;76,373,5.5;11,285,5.5;686,91,5.5;1176,359,5.5;468,244,5.5;730,135,5.5;1133,315,5.5;142,155,5.5;337,134,5.5;926,179,5.5;937,271,5.5;338,199,5.5;643,26,5.5;1220,425,5.5;55,45,5.5;337,112,5.5;229,330,5.5;816,310,5.5;1046,140,5.5;576,375,5.5;1286,75,5.5;730,201,5.5;1133,250,5.5;621,69,5.5;1242,381,5.5;142,220,5.5;33,89,5.5;839,157,5.5;1024,293,5.5;446,91,5.5;381,178,5.5;468,69,5.5;98,67,5.5;54,460,5.5;97,460,5.5;358,374,5.5;642,440,5.5;1221,10,5.5;251,177,5.5;686,48,5.5;1176,402,5.5;685,441,5.5;1177,9,5.5;533,113,5;1329,337,5;642,135,5;1220,315,5;402,178,5;490,25,5;1372,425,5;358,331,5;272,286,5;54,155,5;468,113,5;860,266,5;1002,184,5;620,200,5;1242,250,5;358,418,5;32,220,5;402,243,5;402,418,5;533,47,5;1329,403,5;467,353,5;467,265,5;97,438,5;163,286,5;424,69,5;577,91,5;1285,359,5;445,418,5;751,266,5;1111,184,5;685,419,5;1177,31,5;467,200,5;98,177,5;686,157,5;1176,293,5;598,353,5;1264,97,5;685,397,5;1177,53,5;533,91,5;1329,359,5;620,48,5;1241,402,5;97,417,5;33,67,5;10,373,5;424,47,5;336,418,5;337,156,5;729,310,5;1133,140,5;119,264,4.5;141,329,4.5;707,244,4.5;1155,205,4.5;445,287,4.5;228,199,4.5;794,92,4.5;1067,358,4.5;816,179,4.5;1046,270,4.5;207,111,4.5;815,397,4.5;1046,52,4.5;228,417,4.5;510,309,4.5;1351,140,4.5;576,157,4.5;1285,293,4.5;510,396,4.5;1351,53,4.5;379,462,4.5;54,67,4.5;642,48,4.5;1220,402,4.5;380,243,4.5;141,264,4.5;729,26,4.5;1132,423,4.5;728,244,4.5;1133,205,4.5;141,46,4.5;250,199,4.5;184,373,4.5;707,201,4.5;1155,249,4.5;553,440,4.5;1308,9,4.5;98,46,4.5;837,179,4.5;1024,270,4.5;467,134,4.5;838,4,4.5;1023,445,4.5;620,26,4.5;1241,423,4.5;32,45,4.5;772,354,4.5;1090,96,4.5;685,26,4.5;1176,423,4.5;488,375,4.5;1373,75,4.5;119,220,4.5;250,24,4.5;379,440,4.5;489,91,4.5;1372,358,4.5;336,287,4.5;358,91,4;357,462,4;250,133,4;53,220,4;598,91,4;1263,358,4;10,111,4;641,200,4;1220,249,4;663,331,4;1199,118,4;553,397,4;1308,52,4;837,114,4;1024,335,4;75,351,4;772,223,4;1089,226,4;379,309,4;794,223,4;1068,226,4;445,156,4;206,242,4;575,309,4;1286,140,4;184,242,4;335,462,4;53,89,4;423,200,4;335,483,4;641,69,4;1220,379,4;97,286,4;684,266,4;1177,183,4;489,4,4;1372,445,4;249,286,4;837,332,4;1024,117,4;357,352,4;400,462,4;837,266,4;1024,182,4;444,396,4;727,375,4;1133,74,4;315,199,4;249,352,4;510,47,4;1350,401,4;271,112,4;859,92,4;1002,357,4;902,179,4;958,269,4;554,135,4;1307,314,4;488,287,4;1373,161,4;837,26,4;1023,422,4;467,91,4;140,395,4;184,330,4;793,310,4;1068,139,4;771,310,4;1090,139,4;422,396,4;205,330,4;379,265,4;336,178,4;597,375,4;1264,74,4;96,329,3.5;335,265,3.5;140,67,3.5;575,266,3.5;1286,183,3.5;9,395,3.5;532,178,3.5;1329,270,3.5;379,156,3.5;684,310,3.5;1177,139,3.5;53,2,3.5;880,332,3.5;981,116,3.5;379,47,3.5;793,201,3.5;1067,248,3.5;74,438,3.5;249,46,3.5");
+
+/* 02 · campo halftone (1920×1968, origen y 4856) y luces rojas (385×167) */
+const HALF = parse("1731,551,31.4;1679,551,37.1;1635,551,36.3;1624,596,28.4;1734,596,27.9;867,910,29.0;1679,595,22.7;1729,505,31.6;38,1320,35.8;32,1366,29.8;1725,641,35.6;1679,505,35.3;1588,550,22.4;39,1410,23.3;1777,551,29.6;1777,596,28.8;1686,641,28.6;853,956,29.0;859,865,34.4;807,911,27.9;1639,505,28.1;1588,595,35.4;906,911,35.4;1633,641,34.1;1776,505,28.1;814,866,22.4;38,1274,34.3;1594,640,28.7;89,1320,27.4;900,865,27.6;39,1456,21.7;819,956,28.2;1679,460,33.7;1771,641,21.1;1582,506,26.9;1816,595,18.4;1816,551,20.5;1724,460,32.7;813,1002,33.7;1725,686,33.2;769,911,31.9;84,1366,21.5;129,1320,22.1;859,1001,33.0;900,821,27.3;1543,596,32.8;776,1002,26.1;859,821,32.6;1628,460,26.6;1679,686,32.9;123,1366,26.3;1589,460,31.5;1725,415,33.0;1550,551,25.7;905,956,32.8;1821,505,27.7;1776,460,26.4;760,957,25.7;1542,505,22.7;773,1047,27.1;1679,415,22.0;84,1410,21.0;78,1275,26.2;944,821,26.0;813,821,32.5;775,867,25.8;1634,686,22.2;813,1046,21.9;44,1502,26.5;1584,686,27.3;952,865,32.0;1547,641,26.8;35,1230,26.1;1775,687,27.2;718,1092,25.6;905,775,32.0;1634,415,31.9;79,1456,26.4;722,1046,21.3;859,1047,21.2;722,1002,21.6;1809,641,26.0;764,1092,25.3;1679,731,21.0;130,1274,31.2;809,1092,26.9;722,957,31.3;89,1230,26.1;1776,415,25.6;861,775,30.4;905,1002,31.3;1543,685,31.1;952,775,20.7;1634,731,20.8;718,912,25.8;1491,551,24.5;1594,415,25.8;1685,370,24.8;1730,731,25.4;769,1137,20.8;677,1047,20.4;1815,686,20.0;126,1410,26.7;1725,370,30.9;951,911,20.4;1594,731,25.4;1503,595,24.3;820,775,24.2;1634,370,30.6;1547,460,25.0;769,821,31.1;1000,820,25.8;1816,460,20.9;905,731,20.0;1860,596,20.8;677,1002,20.9;905,1046,18.7;677,1093,17.1;723,1138,20.3;952,956,19.8;124,1229,23.3;859,1092,30.2;991,866,25.2;1732,326,23.3;1777,731,24.0;33,1184,24.6;728,866,24.2;1501,640,24.8;1866,641,24.0;860,731,19.7;1860,552,20.4;85,1502,19.9;1775,370,24.6;996,775,20.0;951,730,28.8;1809,416,23.2;90,1184,23.8;173,1321,19.5;819,1138,24.4;1492,505,24.0;1588,370,19.1;820,731,23.8;169,1275,23.4;175,1366,18.1;34,1548,23.1;948,1001,23.4;1537,415,23.2;1497,460,18.3;672,1138,24.0;130,1456,17.9;1546,731,22.5;1679,325,19.7;1724,777,19.2;1679,776,20.0;996,730,17.4;1861,505,19.1;997,911,15.9;1497,685,18.6;1635,325,20.2;1640,776,22.4;905,685,28.9;1453,596,16.9;681,957,22.7;996,956,17.7;1815,731,18.2;854,1138,22.5;856,686,22.4;952,685,28.6;1776,325,22.6;174,1229,17.6;636,1092,22.5;175,1411,18.3;1588,325,17.6;769,776,16.7;905,1092,18.8;129,1184,18.9;1860,686,18.3;763,1183,22.4;129,1502,18.5;626,1047,22.8;723,1183,17.0;718,821,22.6;88,1548,23.0;1771,776,17.8;955,1046,21.9;1042,776,19.2;1589,776,18.6;1042,730,17.6;997,685,18.0;1855,460,21.3;32,1139,21.0;1454,551,16.5;1901,596,21.7;1539,370,21.4;631,1138,16.4;1815,370,15.7;1453,640,17.0;1497,415,17.7;1908,551,21.7;1635,281,16.9;1456,505,22.6;811,686,21.1;1042,820,16.7;1497,731,17.3;677,912,16.7;814,1183,18.3;911,640,20.7;993,1001,21.0;220,1320,17.1;682,867,21.4;84,1139,18.0;1543,776,18.6;178,1184,20.8;35,1594,20.6;1039,866,21.0;1910,641,22.0;1730,281,21.8;672,1183,21.9;1865,732,21.1;636,1002,21.2;175,1457,17.4;1674,821,21.3;1815,776,17.7;129,1138,17.1;1720,822,21.3;1452,686,16.9;764,731,20.7;860,640,15.2;1909,686,20.6;1861,416,16.5;906,1137,17.4;1684,281,21.5;129,1548,17.0;723,776,17.6;1047,911,21.2;727,1229,21.7;1911,506,21.0;1634,821,17.1;946,641,20.7;1544,325,18.6;1000,640,20.9;863,1183,21.3;225,1365,21.2;1407,595,17.4;769,1229,15.9;1492,371,20.2;220,1275,16.4;677,822,14.4;952,1091,16.0;170,1502,20.4;585,1092,15.7;1589,280,16.8;225,1230,20.9;1041,685,16.3;677,1229,16.0;1771,281,16.6;632,957,15.5;1042,956,17.2;1770,822,17.1;1457,460,20.1;1411,640,20.3;996,1046,14.9;85,1593,16.7;632,1184,16.3;1498,775,16.9;84,1094,16.9;175,1139,15.1;1906,461,16.5;1815,326,14.8;1592,821,19.2;220,1411,17.1;38,1093,16.6;814,1229,16.9;586,1138,14.4;769,686,16.1;814,640,14.9;39,1639,14.9;1635,236,16.2;1456,730,18.9;1679,236,16.5;1407,686,16.9;1861,370,16.0;1406,550,14.3;129,1093,15.7;1087,776,16.5;727,731,19.9;1728,867,20.2;1903,732,19.3;1680,866,16.1;1543,821,16.2;1042,640,15.2;860,596,15.0;905,596,15.7;636,1229,19.4;1860,777,16.4;1452,415,15.7;1725,236,16.2;631,912,15.7;1088,820,15.8;586,1047,16.6;216,1184,18.8;1088,730,15.8;1634,866,16.0;948,595,19.9;129,1593,16.3;727,1274,19.4;996,595,15.6;1816,821,12.7;1543,280,15.8;1501,325,19.5;1906,416,16.3;1910,777,19.3;1589,866,15.0;860,1228,16.1;1090,685,18.4;88,1639,19.2;174,1093,14.5;677,1274,16.1;172,1548,19.2;1815,281,15.8;906,1183,15.4;221,1456,14.6;1771,236,14.7;1589,236,14.8;586,1002,15.3;1770,866,14.6;1042,1001,15.0;536,1139,18.8;1454,370,14.9;996,1091,15.8;768,1274,13.4;1406,505,14.5;1041,595,14.9;1088,866,12.9;677,777,14.8;540,1093,15.4;1860,326,12.2;1357,641,18.8;1406,460,15.0;1084,911,19.1;952,1137,14.7;1860,822,14.1;1679,912,15.2;43,1684,18.6;85,1048,14.9;1547,866,18.2;1406,731,15.4;1498,281,15.2;769,641,13.8;632,867,14.8;587,1183,14.3;221,1139,15.4;813,1274,15.5;1453,776,13.8;1497,821,14.9;39,1048,14.2;1727,912,17.5;1679,191,14.4;1815,867,14.9;1906,371,15.2;906,550,14.6;1406,415,14.3;225,1502,17.5;1639,911,16.6;266,1230,15.1;586,1229,13.8;1726,190,14.2;587,957,15.0;1083,640,16.9;267,1320,14.4;129,1639,14.5;263,1275,18.0;677,1320,14.2;1360,551,15.4;947,550,17.8;632,1274,12.8;221,1094,12.9;723,686,15.1;996,550,14.8;1361,596,14.0;266,1365,14.7;266,1184,14.5;723,1320,14.2;1042,550,12.3;812,596,13.2;860,550,15.3;129,1048,14.7;1087,595,13.7;1771,912,14.0;1361,685,14.5;859,1274,14.2;1543,236,14.7;172,1594,18.1;1133,775,13.7;1132,730,14.5;1407,776,14.7;1589,912,13.5;905,1228,14.6;266,1412,13.9;540,1184,13.8;1631,191,17.6;1452,326,13.8;84,1684,14.1;1860,281,12.9;632,822,13.3;1544,911,12.9;175,1048,13.2;764,1320,16.0;39,1729,12.8;1453,821,14.0;1861,867,13.1;540,1229,13.4;1314,640,12.6;1905,822,13.7;539,1048,13.6;1500,866,16.4;1133,685,13.1;677,732,13.8;1815,912,13.6;1042,1046,13.5;540,1002,12.9;1906,326,13.7;1725,956,12.7;220,1548,14.4;1361,730,12.2;951,1183,12.1;311,1230,11.9;1679,957,13.5;1815,236,14.4;632,1319,13.1;586,1274,12.7;270,1138,16.1;1087,956,13.2;311,1275,14.0;1771,190,13.3;1589,190,13.6;1361,505,12.8;84,1003,13.5;1318,685,16.6;1133,640,11.8;586,913,13.4;1315,595,13.7;677,1365,13.9;39,1003,13.3;1177,685,11.3;1133,820,13.3;129,1004,13.5;220,1048,14.1;1406,371,11.7;540,1275,13.0;1133,595,13.2;1087,550,13.0;1178,730,12.6;129,1684,13.2;1178,640,12.2;1316,730,13.3;951,505,13.0;266,1093,12.9;266,1458,13.9;814,1319,13.4;85,1729,12.3;814,550,13.4;633,1365,12.8;996,505,12.8;1087,1001,13.7;1633,957,12.5;1042,505,13.2;266,1503,12.2;724,641,11.7;1906,281,13.4;586,1320,12.1;1406,821,12.9;1453,281,13.3;859,505,11.6;632,777,12.9;996,1137,11.2;494,1184,12.9;1905,867,11.9;1589,956,13.0;1453,866,12.5;1498,912,11.4;311,1320,12.5;175,1639,12.3;1682,146,15.6;494,1093,13.4;906,505,12.9;1178,595,12.1;1635,146,13.0;723,1365,12.8;1224,640,13.0;769,597,11.6;1224,685,13.0;175,1003,12.2;1498,236,13.2;1269,640,10.4;1770,958,12.6;1546,191,15.5;1726,145,11.8;1360,460,13.0;494,1230,12.6;1543,957,11.4;1361,776,10.9;223,1593,15.2;267,1048,12.3;448,1230,11.9;1270,685,12.8;905,1273,13.0;1861,236,11.8;769,1365,12.4;1132,866,12.5;493,1048,12.5;540,958,10.7;1589,145,12.0;403,1230,12.1;308,1365,14.6;494,1138,13.3;311,1184,13.0;859,1319,11.9;1042,1092,11.2;1223,730,12.2;39,958,12.5;996,460,12.4;587,868,11.9;357,1230,11.9;1178,821,11.8;1177,775,12.8;1815,191,12.2;1314,550,9.8;678,687,11.3;1223,595,12.3;1861,912,12.9;1815,957,11.8;357,1275,11.6;1407,866,12.8;1771,145,11.9;1267,730,15.1;494,1003,12.4;494,1275,11.8;952,1228,12.1;1088,504,11.9;1407,325,12.9;267,1548,12.9;1085,1047,14.9;723,1410,12.2;1270,595,11.1;1453,912,12.6;951,460,12.1;1360,415,12.3;85,958,11.7;38,1774,10.5;130,1729,10.5;678,1410,12.0;587,1365,11.5;358,1184,10.7;220,1003,10.5;311,1138,11.4;1132,550,12.3;311,1411,12.0;541,1320,12.0;632,1411,11.9;1315,505,12.1;723,596,10.6;1497,956,12.0;357,1321,12.0;587,822,12.1;1043,460,11.8;814,505,11.3;1270,550,12.0;130,958,12.2;1224,775,12.4;38,914,11.6;448,1184,12.1;311,1093,11.6;860,461,11.5;1133,911,9.7;175,1684,11.7;1406,281,12.2;540,912,11.7;1178,550,10.9;541,1365,11.0;1453,236,11.3;997,1183,11.9;357,1139,11.9;1360,821,11.5;587,1410,11.4;810,1365,13.4;1315,776,11.3;769,551,9.7;403,1275,12.1;358,1366,9.6;1906,236,10.9;1546,145,13.3;448,1093,10.6;175,958,11.2;1498,190,11.9;84,1775,10.6;1725,1002,11.7;1360,371,12.0;1860,957,11.1;906,460,11.3;448,1048,11.6;1224,550,11.4;448,1138,11.9;1269,775,10.7;1311,460,13.2;403,1184,10.5;1634,1002,11.4;540,868,10.2;402,1139,11.4;449,1275,11.9;221,958,11.3;355,1094,13.9;405,1320,13.7;1679,101,11.4;1088,460,11.1;635,732,13.2;1634,101,11.9;1816,145,10.6;1589,1002,11.4;493,1320,11.5;1905,912,11.1;1132,505,10.2;1727,101,13.2;677,641,10.9;1360,866,10.7;1407,911,10.6;1315,821,11.4;1181,865,13.0;1042,1137,15.9;1224,820,10.8;1543,1002,11.4;1313,415,13.3;224,1639,13.4;1268,505,13.7;1589,101,10.5;449,1320,12.0;1676,1002,13.3;494,958,11.0;1176,505,13.7;177,1730,13.3;403,1366,11.1;264,1003,13.1;1358,326,13.2;313,1457,13.1;1176,911,13.2;401,1093,13.3;131,913,12.8;767,1410,13.4;446,1003,13.4;39,1821,14.8;361,1411,12.4;359,1049,13.4;1860,191,11.5;997,416,10.1;491,1366,12.7;403,1049,11.0;860,1365,10.7;1452,957,11.5;490,913,12.2;1227,505,12.3;1270,820,10.4;996,1229,15.1;314,1048,13.1;1044,415,12.4;177,914,12.7;1771,101,14.1;1224,866,10.2;1410,237,12.4;448,1365,14.7;265,1593,12.8;583,777,12.4;542,1411,12.7;1132,956,14.5;540,823,14.7;1039,1183,11.6;905,416,14.4;1088,415,15.2;84,914,14.7;1361,911,14.9;723,1456,14.7;1269,460,10.9;1494,1002,12.3;1906,957,11.2;725,551,12.5;1226,460,12.3;355,1457,12.5;1815,1002,14.5;1908,191,12.7;951,416,13.8;1361,281,14.2;1770,1002,14.5;949,1273,12.2;1130,460,12.3;903,1319,12.1;405,1411,11.8;677,597,14.2;630,1457,12.2;311,1502,13.7;1313,866,12.1;1860,146,14.1;1725,1048,13.6;1087,1092,14.5;1541,101,11.8;221,1684,14.1;1175,460,12.2;585,1457,13.7;1497,146,14.5;129,1775,13.7;448,957,14.5;1679,1047,13.6;496,1411,11.3;1132,1001,14.0;1632,1048,12.0;1267,866,11.6;677,1457,13.9;1314,370,14.4;1224,911,13.9;38,1866,14.1;1450,191,11.8;355,1003,11.8;38,869,13.9;813,1411,13.8;769,506,14.1;814,461,14.1;1407,956,14.0;312,1548,13.8;631,687,13.3;860,416,13.9;84,1821,14.1;1270,415,14.1;221,913,14.0;1178,957,13.9;1860,1002,14.0;446,1411,12.2;1589,1047,12.5;357,1502,13.5;311,1003,13.6;266,959,14.1;448,913,13.6;1543,1048,13.6;1815,100,13.5;1042,370,13.6;403,1003,13.6;1361,957,13.1;1132,415,13.3;540,1457,13.9;1087,1137,13.2;1725,56,13.5;1589,56,13.3;1452,1001,13.0;403,1457,13.6;859,1411,13.9;1679,56,12.1;1224,415,12.1;906,1365,12.4;586,732,12.1;1906,1002,11.7;586,1502,11.8;1314,911,11.5;1406,1002,12.0;1224,956,12.4;1634,55,11.5;1088,370,12.0;174,1775,11.7;494,868,11.9;1131,1047,11.4;540,778,11.4;1771,56,11.6;1270,370,11.9;1770,1047,11.7;1041,1229,11.1;83,869,11.2;357,959,11.4;769,1456,11.6;906,371,11.2;1406,191,11.2;1497,1047,11.7;997,371,11.9;1178,415,11.4;266,1639,11.6;357,1548,12.1;174,869,11.3;951,371,11.9;220,1730,11.8;312,959,11.5;1452,1047,11.6;1315,325,11.7;1360,1001,11.3;1406,1047,11.2;1178,1001,11.4;266,913,11.0;1269,911,11.0;723,1502,11.6;403,1502,11.5;402,959,11.4;677,551,10.9;129,869,11.4;723,506,11.6;1088,1183,11.5;814,416,11.3;220,869,11.1;1270,956,11.2;448,1457,10.2;1815,1048,10.7;493,1457,10.6;311,914,10.4;1224,1001,11.0;1498,101,10.6;1361,236,10.5;540,1503,10.4;632,1502,11.2;677,1502,11.3;1314,956,10.9;1544,56,10.8;632,642,10.9;84,1866,10.9;1132,370,11.0;769,461,11.0;1907,146,10.4;1224,370,11.2;1453,146,9.4;1315,281,10.9;128,1821,10.4;996,1274,10.3;586,687,11.0;1178,1047,10.7;266,1684,10.6;403,913,10.7;540,733,10.2;951,1319,10.2;494,823,9.6;1860,1048,10.6;1042,326,10.1;1314,1002,10.0;1178,370,10.8;1361,1047,10.0;860,371,10.6;494,1502,10.1;1906,1048,10.2;1860,100,10.2;448,868,10.5;357,914,10.1;1270,1001,10.0;1133,1092,10.5;311,1594,9.5;449,1502,9.7;813,1456,10.0;586,1548,9.9;403,869,10.0;266,869,9.6;1224,326,10.1;1816,56,9.5;1087,326,10.3;632,597,10.4;403,1548,9.9;495,778,9.4;1678,1093,9.4;1724,1093,8.7;1087,1229,10.3;38,1912,9.0;540,1548,9.9;905,1411,9.9;1588,1092,9.8;1042,1274,9.2;38,824,9.8;1224,1047,9.3;1270,281,9.8;586,642,9.9;129,824,9.8;769,1502,9.6;997,326,10.1;84,824,10.0;1544,1093,9.1;357,869,9.1;1453,101,9.3;1269,326,9.8;220,1775,9.4;175,1821,9.7;448,1548,9.6;677,1548,9.7;951,326,10.0;1725,11,9.8;1043,281,9.0;1906,101,9.0;129,1866,9.2;494,1548,9.5;175,824,9.7;220,824,9.7;357,1594,9.4;769,416,9.4;1270,1047,9.0;632,1548,9.5;1634,1093,9.2;84,1912,9.6;906,326,9.1;311,869,9.0;312,1639,8.9;1315,1047,9.0;1361,191,9.0;1679,10,9.2;1497,1093,8.7;724,1549,9.1;1498,56,8.9;448,824,8.7;859,1456,9.4;541,688,9.3;1178,326,9.5;586,598,9.1;266,1729,9.1;1589,11,8.9;1224,281,8.8;952,1365,8.7;1133,326,9.3;997,1319,8.9;1770,1093,8.9;1815,1093,9.0;1407,146,8.4;814,371,8.9;1860,1093,9.1;1452,1093,8.9;266,824,9.2;677,507,8.7;1771,11,8.5;1634,10,8.9;1315,236,7.9;1087,281,8.4;357,1639,8.6;540,1594,8.3;814,1502,7.3;220,1821,8.2;494,733,8.8;1087,1274,8.4;1861,56,8.5;1406,1093,8.8;860,326,8.5;312,1684,8.1;403,824,8.2;1178,1092,8.3;175,780,8.0;1270,236,8.3;1132,1137,8.3;1589,1138,7.9;402,1594,8.1;1680,1138,7.9;906,1456,8.0;1133,1183,8.5;1178,281,8.4;357,1684,8.6;1725,1138,8.0;586,1594,8.0;357,824,7.9;1543,1138,7.8;997,281,8.4;1042,1319,8.1;1360,1092,8.1;540,643,7.7;311,824,7.8;1906,1093,8.0;951,1410,7.9;39,1957,7.7;1906,1138,7.2;175,1866,7.5;768,1548,7.5;129,1912,8.0;1452,1138,7.3;997,1365,8.2;1770,1138,7.3;311,1730,8.0;1133,281,7.9;84,780,8.0;266,1775,7.9;952,281,6.5;1815,1138,7.9;677,1594,7.9;1269,1092,7.6;1497,1138,7.4;494,1594,7.7;586,1639,7.3;1860,1138,7.3;220,779,7.4;448,1594,7.6;403,1640,6.5;1633,1138,7.3;449,779,7.2;129,779,7.5;1406,1137,7.1;860,1502,7.2;265,779,7.4;723,1594,7.5;39,779,7.6;1133,1228,7.0;541,1639,6.8;1178,1137,7.5;1815,11,7.6;632,1594,7.4;1223,1092,7.5;1315,1092,6.6;0,1411,17.8;0,1455,16.9;0,1320,16.8;0,1275,16.2;0,1365,16.2;0,1503,15.7;0,1230,15.1;1,1185,14.6;0,1547,13.5;0,1139,12.5");
+const LEDS = parse("82,53,18.4;177,84,16.5;177,21,15.9;114,116,15.2;146,53,12.9;178,53,12.9;82,116,12.9;209,116,12.9;51,53,12.1;50,116,12.6;51,21,12.4;19,84,11.7;83,21,11.0;83,84,11.5;241,53,11.2;146,116,10.9;272,85,10.8;209,21,10.6;241,116,10.5;209,148,10.3;241,21,10.3;240,148,10.1;146,21,9.8;19,52,9.9;146,84,10.1;177,116,9.5;241,85,9.5;304,22,8.6;51,84,8.0;209,53,8.5;335,116,8.0;272,53,8.4;19,21,7.7;272,148,7.5;367,85,7.3;304,53,7.4;336,148,7.0;209,84,7.2;114,53,6.9;177,148,6.7;336,53,6.7;336,85,6.3;367,53,5.7;367,148,6.1;272,21,5.6;114,84,5.9;304,85,5.4;19,147,4.5");
+
+/* ---- Constantes de la escena (unidades de diseño, lienzo de 1920) ---- */
+const CX = 960, CY = 1870;      // centro del círculo en el lienzo
+const BLUE_TOP = 1401;          // donde empieza el azul
+const MAP_TOP = 3376, MAP_H = 1081;
+const CONTENT = 19600;           // alto total del lienzo
+const MORPH = 1100;             // scroll que dura la transformación en partículas
+const SPIN = 1000;              // scroll que dura el giro (media vuelta)
+const SPIN_DEG = 180;           // grados que gira con el scroll
+const IDLE_DEG = 3;             // giro lento automático, grados por segundo
+const GLASS = 1400;             // scroll que dura el vidrio + tarjetas
+const VID_TOP = 8800, VID = 4000, VID_PLAY = 2800; // recorrido del 130: arranque y scroll que dura
+const V2_TOP = 9880, V2 = 6500;     // video de actores: arranque y scroll que dura
+const S3_TOP = 10960, S3 = 2600;     // esquema de la app: arranque y scroll que dura
+const S4_TOP = 12040;                // video vertical de la app (se reproduce solo al llegar)
+const S5_TOP = 13120, S5 = 7000;     // el sistema desktop: arranque y scroll que dura
+const S6_TOP = 14200, S6 = 1800;     // afiche: arranque y scroll que dura
+const S7_TOP = 15280, S7 = 14000;
+const S8_TOP = 16360, S8 = 3800;     // mapa con las piezas: arranque y scroll que dura
+const S9_TOP = 17440, S9 = 900;      // cierre azul con la O
+const S10_TOP = 18520;               // cierre con el logo y la frase     // sistema físico: arranque y scroll que dura
+const PLACE_A = 2768, PLACE_B = 3454, PLACE_TOP = 310, PLACE_H = 190;
+
+const TEXT = 'No se trata de evitar que distintas actividades coincidan, sino de organizar cómo conviven.';
+
+let seed = 7;
+const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const eio = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const eout = t => 1 - (1 - t) ** 3;
+const back = t => { const c = 1.9; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const world = $('world'), overlay = $('overlay'), fx = $('fx'), fctx = fx.getContext('2d');
+const circle = $('circle'), cctx = circle.getContext('2d');
+const pBlack = $('pBlack'), pWhite = $('pWhite'), logo = $('logo'), credits = $('credits');
+const f1 = $('f1'), f2 = $('f2'), pill = $('pill'), title = $('title');
+const placeW = $('placeW'), placeK = $('placeK'), glass = $('glass');
+const cards = [...document.querySelectorAll('.card')];
+const nums = cards.map(c => c.querySelector('.n'));
+let PINS = [];
+
+/* logo en matriz: cada punto aparece de izquierda a derecha al cargar */
+logo.innerHTML =
+  LOGO_K.map(([x, y, d]) => `<circle cx="${x}" cy="${y}" r="${d / 2}" fill="#000" style="--d:${(x / 732 * .9).toFixed(3)}s"/>`).join('') +
+  LOGO_R.map(([x, y, d]) => `<circle cx="${x}" cy="${y}" r="${d / 2}" fill="#ff0004" style="--d:${(.35 + x / 732 * .9).toFixed(3)}s"/>`).join('');
+
+/* párrafo: copia negra (sobre blanco) y copia blanca letra por letra (sobre azul) */
+pBlack.textContent = TEXT;
+pWhite.innerHTML = TEXT.split(' ').map(w => [...w].map(ch => `<span class="c">${ch}</span>`).join('')).join(' ');
+const chars = [...pWhite.querySelectorAll('.c')];
+const nC = chars.length;
+const charDelay = chars.map((_, i) => .45 * i / nC);
+
+/* partículas: 2 por cada punto del círculo, salen de las letras en orden de lectura */
+const order = CIRCLE.map((_, i) => i).sort((a, b) => Math.atan2(CIRCLE[a].y, CIRCLE[a].x) - Math.atan2(CIRCLE[b].y, CIRCLE[b].x));
+const parts = [];
+order.forEach((ti, k) => {
+  for (let j = 0; j < 2; j++) {
+    const ci = Math.round(clamp((k + j * .5) / order.length + (rand() - .5) * .04) * (nC - 1));
+    parts.push({ t: ti, ci, ox: rand(), oy: rand(), bend: (rand() - .5) * 2, lift: rand(), d: charDelay[ci] + rand() * .07 });
+  }
+});
+
+/* campo de puntos: umbral de aparición de izquierda a derecha + titileo */
+const FD = FIELD.map(([x, y, d]) => ({ x, y, r: d / 2, th: x / 1378 * .7 + rand() * .3, ph: rand() * 6.28, tw: rand() < .35 }));
+
+
+/* ---- 02 · actores ---- */
+const half = $('half'), leds = $('leds'), why = $('why'), logo2 = $('logo2'), who1 = $('who1'), who2 = $('who2');
+const HALF_TOP = 4856, ASK_TOP = 7019, WHY_GAP = 90;
+const rvs = [...document.querySelectorAll('.rv')].map(el => ({ el, y: +el.dataset.y, d: +el.dataset.d, last: -1 }));
+const HD = HALF.map(([x, y, d]) => ({ x, y, r: d / 2, j: rand() * 140 }));
+const LD = LEDS.map(([x, y, d]) => ({ x, y, r: d / 2, ph: rand() * 6.28, sp: .6 + rand() * 1.2 }));
+const isO = ([x, y]) => x >= 505 && x <= 618 && y >= 85 && y <= 196;
+const dot2 = (arr, fill, dl) => arr.map(([x, y, d]) => `<circle cx="${x}" cy="${y}" r="${d / 2}" fill="${fill}" style="--d:${(dl + x / 732 * .9).toFixed(3)}s"/>`).join('');
+const haloDots = LOGO_R.filter(p => !isO(p));
+logo2.innerHTML = dot2(LOGO_K, '#000', 0) + dot2(LOGO_R.filter(isO), '#ff0004', .35) +
+  `<g class="halo echo">${haloDots.map(([x, y, d]) => `<circle cx="${x}" cy="${y}" r="${d / 2}" fill="#ff0004"/>`).join('')}</g>` +
+  `<g class="halo main">${dot2(haloDots, '#ff0004', .35)}</g>`;
+let whyH = 135, logoOn = false, liveT = 0;
+
+ /* ---- 03 · recorrido: el video convertido en cuadros que avanzan con el scroll ---- */
+const ruta = $('ruta'), rutaTxt = $('rutaTxt'), rutaBox = $('rutaBox'), rw = [...rutaTxt.querySelectorAll('.ln>span')];
+const NF = 180, frames = new Array(NF);
+let lastF = -1, rwOn = -1, framesAsked = false;
+const askFrames = () => {
+  if (framesAsked) return; framesAsked = true;
+  const load = i => { const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; if (i === 0 || Math.abs(i - lastF) < 3) lastF = -1; }; im.src = `assets/ruta/f${String(i + 1).padStart(3, '0')}.webp`; frames[i] = im; };
+  load(0); for (let i = 1; i < NF; i++) load(i);
+};
+
+/* ---- 04 · video de actores: se baja entero una vez y el scroll mueve el tiempo ---- */
+const actV = $('actores');
+let actAsked = false, actReady = false, actWant = 0;
+const askAct = () => {
+  if (actAsked) return; actAsked = true;
+  const go = src => { actV.src = src; actV.load(); };
+  actV.addEventListener('loadeddata', () => { actReady = true; }, { once: true });
+  fetch('assets/actores.mp4').then(r => r.blob()).then(b => go(URL.createObjectURL(b))).catch(() => go('assets/actores.mp4'));
+};
+actV.addEventListener('seeked', () => { if (Math.abs(actV.currentTime - actWant) > .03) actV.currentTime = actWant; });
+
+/* ---- vidrio + logo radar al final del recorrido ---- */
+const rGlassG = document.querySelector('#rGlass .g'), ringSvg = $('ring');
+{
+  const dots = (fill, anim) => CIRCLE.map(t => `<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${(t.d / 2).toFixed(1)}" fill="${fill}"${anim ? ` style="--d:${((t.x + 181) / 362 * .5).toFixed(3)}s"` : ''}/>`).join('');
+  ringSvg.innerHTML = `<g class="halo echo">${dots('#303fff', false)}</g><g class="halo main">${dots('#303fff', true)}</g>`;
+}
+let ringOn = false, ringT = 0;
+
+/* ---- 05 · esquema: líneas punteadas hasta el teléfono ---- */
+const s3h = [...document.querySelectorAll('#s3 h2 .ln>span')], phone = $('phone'), halo3 = $('halo3'), lines3 = $('lines3');
+const feats = [...document.querySelectorAll('.feat')];
+const LINKS = [
+  { sx: 560, sy: 517, ex: 857, ey: 543, c: '#e8141c' },
+  { sx: 560, sy: 717, ex: 852, ey: 711, c: '#e8141c' },
+  { sx: 560, sy: 917, ex: 782, ey: 890, c: '#2b2bf0' },
+  { sx: 1355, sy: 610, ex: 1078, ey: 632, c: '#2b2bf0' },
+  { sx: 1355, sy: 825, ex: 1018, ey: 794, c: '#2b2bf0' },
+].map(L => {
+  const p = [], n = 400;
+  const P = [[L.sx, L.sy], [L.sx + .62 * (L.ex - L.sx), L.sy], [L.ex - .22 * (L.ex - L.sx), L.ey], [L.ex, L.ey]];
+  let len = 0, prev = null;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, u = 1 - t;
+    const x = u*u*u*P[0][0] + 3*u*u*t*P[1][0] + 3*u*t*t*P[2][0] + t*t*t*P[3][0];
+    const y = u*u*u*P[0][1] + 3*u*u*t*P[1][1] + 3*u*t*t*P[2][1] + t*t*t*P[3][1];
+    if (prev) len += Math.hypot(x - prev[0], y - prev[1]);
+    if (!prev || len >= 10 * p.length) p.push([x, y]);
+    prev = [x, y];
+  }
+  return { ...L, pts: p };
+});
+
+/* ---- 06 · video vertical: el fondo de la sección sigue el color del video ---- */
+const APP_COLS = "3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3e30f4,4333f5,4d40f6,6457f9,8a7ff9,b4affc,d2cffb,e4e2fe,ebeaff,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ecebfe,ebeafd,e5e4f7,d7d6e9,bab9cc,8b8b9b,555562,2f2f3d,1a1a28,11111f,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,10101e,151522,24242f,42414a,71717a,abaab1,d0d0d4,e5e5e7,eeedf0,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f3,f1f1f1,f1f0ec,f3efe3,f7eed3,fbecbf,fceab2,fce9ab,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fee9a7,fde8a6,f8e3a3,e9d49b,cbba89,978a6a,5a5348,332e30,1c1a24,11111d,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,0f0f1c,100f22,12112f,19144c,221c79,2f23b2,3628d5,3b2ce9,3d2ff3,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5,3d2ff5".split(','), APP_FPS = 30;
+const s4 = $('s4'), appV = $('app3d');
+let appAsked = false, appReady = false, appWantPlay = false, appIn = false, appCol = '';
+const askApp = () => {
+  if (appAsked) return; appAsked = true;
+  const go = src => { appV.src = src; appV.load(); };
+  appV.addEventListener('loadeddata', () => { appReady = true; if (appWantPlay) appV.play().catch(() => {}); }, { once: true });
+  fetch('assets/app3d.mp4').then(r => r.blob()).then(b => go(URL.createObjectURL(b))).catch(() => go('assets/app3d.mp4'));
+};
+const paintApp = () => {
+  const c = '#' + APP_COLS[Math.min(APP_COLS.length - 1, Math.round(appV.currentTime * APP_FPS))];
+  if (c !== appCol) { appCol = c; s4.style.background = c; }
+};
+
+/* ---- 07 · el sistema desktop ---- */
+const s5t = [...document.querySelectorAll('.s5t')], WC = [...document.querySelectorAll('.wc')], WT = [...document.querySelectorAll('.wt')], WL = [...document.querySelectorAll('.wl')];
+const WS = [{ x: 965, y: 120, k: .333 }, { x: 1162, y: 222, k: .333 }, { x: 1358, y: 326, k: .333 }];   // chicas, arriba a la derecha
+const WB = [{ x: 264, y: 330, k: .489 }, { x: 552, y: 475, k: .489 }, { x: 842, y: 620, k: .489 }];   // grandes, escalonadas
+const WI = { x: 305, y: 214, k: .78 };                                                           // cada una sola
+const OUT = [[.20, .40], [.48, .68], [.76, 2]];
+const outOf = (i, P) => clamp((P - OUT[i][0]) / .08) * (1 - clamp((P - OUT[i][1]) / .06));
+const outMax = P => Math.max(outOf(0, P), outOf(1, P), outOf(2, P));
+WL.forEach((l, i) => { l.style.left = (WB[i].x + 1680 * WB[i].k - 50) + 'px'; l.style.top = (WB[i].y - 46) + 'px'; });
+
+/* ---- 08 · afiche ---- */
+const afiche = $('afiche'), afTxt = $('afTxt');
+const AF_A = { x: 1350, y: 90, w: 420 }, AF_B = { x: 150, y: 80, w: 830 };
+const AT_A = { x: 98, y: 110 }, AT_B = { x: 1060, y: 380 };
+
+/* ---- 09 · sistema físico ---- */
+const FC = [...document.querySelectorAll('.fc')], STT = [...document.querySelectorAll('.stt')], SNUM = [...document.querySelectorAll('.snum')], SPEC = [...document.querySelectorAll('.spec')];
+const f7i = [...document.querySelectorAll('.f7i')], fHalf = $('fHalf'), FH = [...document.querySelectorAll('.fh')], BUL = [...document.querySelectorAll('.bul')];
+const FCI = FC.map(c => c.querySelector('img')), FCG = FC.map(c => c.querySelector('.gl'));
+const ROW = [0, 1, 2, 3].map(i => ({ x: 132 + 423 * i, y: 558 }));
+const SMALL = [0, 1, 2, 3].map(i => ({ x: 530 + 220 * i, y: 650 }));
+const PIECE = [{ x: 230, y: 107, w: 146, h: 322 }, { x: 8, y: 192, w: 355, h: 196 }, { x: 176, y: 129, w: 156, h: 281 }, { x: 40, y: 200, w: 330, h: 161 }];
+const NATW = [698, 1266, 658, 1461];
+const MK = .62;
+/* cada escena: la pieza protagonista, dónde queda y dónde se ubican las otras tres */
+const SC = [
+  { hero: { x: 600, y: 150, w: 400, h: 880 }, slot: { 1: { x: 370, y: 290 }, 2: { x: 370, y: 610 }, 3: { x: 880, y: 690 } } },
+  { hero: { x: 400, y: 290, w: 920, h: 669 }, slot: { 3: { x: 150, y: 240 }, 0: { x: 150, y: 600 }, 2: { x: 1440, y: 560 } } },
+  { hero: { x: 600, y: 160, w: 477, h: 860 }, slot: { 0: { x: 360, y: 250 }, 1: { x: 360, y: 640 }, 3: { x: 960, y: 530 } } },
+  { hero: { x: 470, y: 330, w: 1000, h: 489 }, slot: { 0: { x: 250, y: 210 }, 1: { x: 250, y: 610 }, 2: { x: 1330, y: 600 } } },
+];
+const A_AT = [.12, .34, .56, .78], A_LEN = .085, B_GAP = .115, B_LEN = .072, SCR = 1000;   // SCR: cuánto baja la página hasta las medidas
+FH.forEach((h, i) => h.style.width = NATW[i] + 'px');
+const lerp = (a, b, t) => a + (b - a) * t;
+const eback = t => { const c = 1.35; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };   // un pequeño rebote al llegar
+const place = (el, x, y, k, o, r = 0) => { el.style.transform = `translate(${x}px, ${y}px) scale(${k})` + (r ? ` rotate(${r}deg)` : ''); el.style.opacity = o; };
+
+/* ---- 10 · mapa con las piezas (avanza con el scroll) ---- */
+const mapV = $('mapaP'), M8 = [...document.querySelectorAll('.m8')];
+let mapAsked = false, mapReady = false, mapWant = 0;
+const askMap = () => {
+  if (mapAsked) return; mapAsked = true;
+  const go = src => { mapV.src = src; mapV.load(); };
+  mapV.addEventListener('loadeddata', () => { mapReady = true; }, { once: true });
+  fetch('assets/mapa-piezas.mp4').then(r => r.blob()).then(b => go(URL.createObjectURL(b))).catch(() => go('assets/mapa-piezas.mp4'));
+};
+mapV.addEventListener('seeked', () => { if (Math.abs(mapV.currentTime - mapWant) > .03) mapV.currentTime = mapWant; });
+
+/* ---- 11 · cierre: la O blanca y el logo, los dos laten como un radar ---- */
+const ring2 = $('ring2'), logo3 = $('logo3'), s10 = $('s10');
+{
+  const dots = (fill, anim) => CIRCLE.map(t => `<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${(t.d / 2).toFixed(1)}" fill="${fill}"${anim ? ` style="--d:${((t.x + 181) / 362 * .5).toFixed(3)}s"` : ''}/>`).join('');
+  ring2.innerHTML = `<g class="halo echo">${dots('#fff', false)}</g><g class="halo main">${dots('#fff', true)}</g>`;
+}
+const radarOn = (el, on, st, delay, extra) => {
+  if (on === st.on) return; st.on = on; el.classList.toggle('on', on); clearTimeout(st.t);
+  if (extra) extra.classList.toggle('on', on);
+  if (on) st.t = setTimeout(() => el.classList.add('live'), delay); else el.classList.remove('live');
+};
+const r2st = { on: false, t: 0 }, l3st = { on: false, t: 0 };
+logo3.innerHTML = logo2.innerHTML;
+
+/* costados: si la ventana es más baja que 16:9, la página se achica para entrar entera y los costados toman el color del borde */
+const GUT = "0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:fefeff.1010:1236fe|0:fefeff.1010:1236fe,0:fdfeff.910:1236fe|0:fdfeff.910:1236fe,0:fdfeff.810:1236fe|0:fdfeff.810:1236fe,0:fdfdff.710:1236fe|0:fdfdff.710:1236fe,0:fdfdff.610:1236fe|0:fdfdff.610:1236fe,0:fcfdff.510:1236fe|0:fcfdff.510:1236fe,0:fcfcff.410:1236fe|0:fcfcff.410:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fafbff.310:1236fe|0:fafbff.310:1236fe,0:f8f9fe.210:1236fe|0:f8f9fe.210:1236fe,0:f2f4fe.110:1236fe|0:f2f4fe.110:1236fe,0:7186f7.10:1236fe|0:7186f7.10:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fd,0:1236fe|0:1236fe,0:1236fe.980:e4e6ec.1030:dcdfe3|0:1236fd.980:e5e8ee,0:1236fe.880:e4e7eb.930:dbdee3.990:e6e9ed.1010:dcdfe3.1050:e2e5e9|0:1236fd.880:e6e9ee,0:1236fe.780:e4e6ec.830:dbdee3.890:e6e8ec.910:dcdfe2.950:e2e4e8.1040:dee0e4|0:1236fd.780:e6e9ee,0:1336fe.680:e5e7eb.730:dbdee3.790:e7e9ed.810:dcdfe4.850:e2e4e8.940:dcdde2.970:e0e3e8.1000:ecedf2.1040:e1e3e8|0:1337fd.680:e5e8ed,0:1337fe.580:e4e6eb.630:dbdee3.690:e7e9ed.710:dcdfe3.750:e1e4e8.840:dbdde2.870:e0e3e8.900:ecedf1.940:dfe0e5.970:e6e6eb.1000:e4e5eb.1040:e1e4e8|0:1337fe.580:e5e8ed,0:1236fe.480:e4e7ec.530:dde0e5.600:dde0e4.650:e2e4e8.740:dadce1.770:e0e3e8.800:edeef1.840:dde0e4.870:e6e7eb.900:e5e6eb.940:e1e3e8.1010:dde0e5|0:1236fd.480:e5e8ed,0:1236fe.380:e4e6ec.430:dbdee3.490:e6e8ec.510:dcdfe2.550:e2e4e8.640:dbdce1.670:e1e4e8.700:ecedf2.740:dddfe4.770:e6e7ea.800:e5e6ec.840:e1e3e8.910:dfe2e7.990:e3e4e8.1010:e5e7ec|0:1236fd.380:e5e8ed.980:f2f3f7.1000:dcdfe4,0:1236fd.280:e4e7ec.330:dbdee3.390:e6e8ec.410:dcdfe4.450:e2e4e8.540:dbdce1.570:e1e3e8.600:ecedf2.640:dee0e4.670:e6e7eb.700:e5e5eb.740:e2e3e8.810:dfe2e7.890:e3e4e8.910:e7e9ee.970:dfe1e6.1020:dbdde2|0:1236fd.280:e5e8ed.880:f1f2f7.900:e0e3e7,0:1236fd.180:e4e6ec.230:dcdee3.290:e5e8ec.310:dcdee3.350:e1e4e8.440:dbdce1.470:e1e4e8.500:ecedf1.540:e2e3e9.580:e2e3e6.600:e5e6ec.640:e2e3e8.710:dfe2e7.790:e3e4e8.810:e8e9ee.870:dfe1e6.920:e0e1e6.1030:e3e6eb.1050:dfe2e6|0:1236fd.180:e5e8ed.780:f2f3f7.800:e0e3e7.980:dde0e5,0:1236fc.80:e4e7ec.130:dde0e5.200:dde0e4.250:e2e4e8.340:dadce1.370:e0e3e8.400:edeef1.440:dde0e4.470:e6e7eb.500:e5e6eb.540:e1e3e8.610:dfe2e7.690:e2e4e7.710:e6e9ee.770:dfe1e6.820:dfe1e5.930:e2e5ea.950:dfe1e6.1000:dcdfe4.1050:e0e3e8|0:1236fc.80:e5e8ed.680:f1f2f7.700:e0e3e7.880:dde0e5.970:dfe1e6,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dee0e4.490:e3e6ea.540:e0e2e7.620:eff2f5.650:d1d5db.670:f3f5f7.690:dadee2.730:e7eaed.750:d9dbe0.790:e2e4e8.840:e6e9ec.870:dee0e5.930:e0e3e7.980:e0e3e8.1010:e0e3e7|0:e5e8ed.600:edeef3.630:e0e3e7.810:dde0e4.890:dfe2e6.990:dcdfe4,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dee0e4.490:e3e6ea.540:e0e2e7.620:eff2f5.650:d1d5db.670:f3f5f7.690:dadee2.730:e7eaed.750:d9dbe0.790:e2e4e8.840:e6e9ec.870:dee0e5.930:e0e3e7.980:e0e3e8.1010:e0e2e6|0:e5e8ed.600:edeef3.630:e0e3e7.810:dde0e4.890:dfe2e6.990:dee0e5,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dee0e4.490:e3e6ea.540:e0e2e7.620:eff2f5.650:d1d5db.670:f3f5f7.690:dadee2.730:e7eaed.750:d9dbe0.790:e2e4e8.840:e6e9ec.870:dee0e5.930:e1e4e8.980:dfe0e5|0:e5e8ed.600:edeef3.630:e0e3e7.810:dde0e4.890:dee0e5,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dee0e4.490:e3e6ea.540:e0e2e7.620:eff2f5.650:d1d5db.670:f3f5f7.690:dadee2.730:e7eaed.750:dfe0e5|0:e5e8ed.600:edeef3.630:dfe2e7.780:dddfe4,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dfe0e5|0:e2e4e9,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:dfe0e5|0:e1e3e8,0:dee1e6.30:edeef2.50:d9dce1.70:dfe0e5|0:e1e3e8,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:e0e1e5|0:e1e2e7,0:e1e2e5|0:e2e3e6,0:e1e2e5|0:e2e3e6,0:e2e3e5|0:e2e3e6,0:e3e4e6|0:e3e4e6,0:e4e4e6|0:e4e4e6,0:e5e5e6|0:e4e5e6,0:e5e6e7|0:e5e6e6,0:e6e6e7.1060:fefefe|0:e6e6e7.1060:fefefe,0:e7e7e7.960:ffffff|0:e7e7e7.960:ffffff,0:e7e7e7.860:ffffff|0:e7e7e7.860:fefeff,0:e7e7e7.770:ffffff|0:e7e7e7.770:fafafe.840:fefeff,0:e7e7e7.660:ffffff|0:e7e7e7.660:fcfcfd.720:fdfdff,0:e7e7e7.580:ffffff|0:e7e7e7.580:fdfefe.630:edeefe.650:fdfdfe,0:e7e7e7.480:ffffff|0:e7e7e7.480:fefefe.530:fdfdfe,0:e7e7e7.380:ffffff|0:e7e7e7.380:fcfcfd.440:fefefe,0:e7e7e7.280:fefeff|0:e7e7e7.280:fefefe,0:e8e8e8.180:fefeff|0:e8e8e8.180:fefffe.230:fefeff,0:e7e7e7.70:fefeff.720:fcfcfe|0:e7e7e7.70:fefeff,0:fefeff.580:fcfcfe|0:fefeff,0:fffeff.470:fbfbfe|0:ffffff,0:fefeff.370:fcfbfe|0:ffffff,0:fefeff.270:fcfcfe|0:ffffff,0:fcfbfe.320:fefefe.350:fdfdff|0:ffffff,0:fdfdff|0:ffffff,0:fefdfe|0:ffffff,0:fefeff|0:ffffff,0:fffeff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff.1010:e6e6e7|0:ffffff.1000:eaebeb,0:ffffff.910:e7e8e9.1000:f2f2f4.1020:e6e7e9|0:ffffff.900:ececed.1020:edefee,0:ffffff.810:e7e7e9.900:f2f2f4.920:e9e8ec|0:ffffff.800:eaebec.900:f5f5f7.920:edefee.1050:eaecec,0:ffffff.710:e7e7e9.800:f3f3f5.820:e8e8eb.1010:eae9eb.1040:e2e0e3|0:ffffff.700:eaeaeb.800:f5f6f7.820:edefee.950:ebebee,0:ffffff.610:e7e7e8.700:f2f2f4.720:e8e8ec.910:eae9eb.940:ececee.970:cacbcd.1020:ebebef|0:ffffff.600:eaebec.700:f5f5f7.720:edefee.850:eaeaec.990:f4f4f6.1030:e9e8eb,0:ffffff.500:e6e6e7.560:ededef.610:e9e9ec.810:e9e8eb.840:eaeaec.870:c3c4c6.910:ebebee|0:ffffff.500:eaeaeb.600:f5f5f6.620:edeeee.750:eaeaec.890:f4f4f6.930:e9e8ec,0:ffffff.410:e7e7e9.500:f2f2f4.520:e9e8eb.740:ededef.770:c9cbcd.820:ebebee|0:ffffff.400:eaebec.500:f5f5f7.520:eceeed.640:f4f6f5.660:eaeaec.790:f4f4f6.830:e8e8ec,0:ffffff.300:e6e6e7.360:ebebed.400:f1f1f3.420:e9e9ec.610:e8e9eb.640:edebed.670:cacccd.720:ebeaee|0:ffffff.300:eaeaeb.400:f5f5f6.420:edefef.550:eaeaed.690:f4f3f6.730:e8e7ed,0:fefefe.210:e6e6e7.250:e2e2e4.270:ececee.300:f2f2f4.320:e8e8ec.510:e9e9eb.540:ededef.570:cacacd.620:ebeaee.960:ebeaef|0:ffffff.200:ececee.320:eceeed.440:f4f6f5.460:eaeaec.590:f4f4f6.630:e8e7ed,0:fefefe.110:e7e8e9.200:f3f3f5.220:e8e8eb.410:e9e9eb.440:ececee.470:cacacd.520:ebeaee.870:ebeaee|0:ffffff.100:eaeaeb.200:f5f5f6.220:edeeee.350:eaeaed.490:f4f4f6.530:e8e7ed,0:f3f3f3.10:e7e7e9.100:f2f2f4.120:e9e8ec.310:eae8eb.340:ecebee.370:c9cccd.420:ebeaee.760:ebeaef.980:f8f8f8.1010:e8e7ec|0:eaebec.100:f5f5f7.120:edefee.250:eaeaed.390:f4f4f7.430:e8e7ed,0:e5e6e6.60:eeeef0.110:e9e9eb.340:e7e8ea.370:c2c5c6.410:ebebee.770:ebeaef.910:e9e9ed.980:f6f6f6.1010:e8e7ed|0:eaeaec.100:f5f5f7.120:edefee.250:eaeaed.390:f3f2f5.430:e8e7ed,0:e6e6e8.60:ebebee.80:ebeaed.340:e4e4e6.370:c4c7c8.410:ebebee.770:ebeaef.910:e9e9ee.980:f6f6f5.1010:e8e7ed|0:ebecee.90:f6f8f9.140:e9ebeb.240:f6f8f7.260:ebebee.400:efeef3.440:e8e7ed,0:e8e8e9.80:f5f4f8.110:e8e7eb.220:e9e9eb.300:ebebee.360:c7c6c9.410:ecebef.1000:e9e8ed|0:ededee.50:f6f6f7.80:eaebed.120:eaecec.270:e7e9e8.290:ebebef.430:e8e7ed,0:eaeaeb.90:e9e9eb.290:f1f1f2.350:c4c4c6.400:ebebef.760:ececf0.800:e9e8ee.880:f4f4f5.900:e8e7ec.970:f8f8fa.1000:e9e8ec|0:ebecec.60:f4f4f7.140:e6e9eb.290:e8e8ea.310:e9e8ed,0:ecebed.70:e5e5e7.120:eaeaed.300:e9e9eb.330:e6e6e8.360:d6d0d3.430:ebeaee.750:eaeaec.880:e8e8ec.970:f3f4f6.1010:f7f7f9.1030:e6e6e8.1060:f2f3f5|0:e7e9ec.310:f5f5f5.350:eaeaed.470:e1e1e3.490:e8e7ed,0:eaeaec.270:f4f4f6.290:dfdfe1.370:e6e6e8.400:e9d9de.430:ebeaef.740:eae9ee.860:f2f2f4.880:e9e8ed.970:f6f6f6.1020:e7e7ea.1050:eae9ef|0:e7e8ec.370:f4f4f6.400:e6e7e7.480:eae9ed.520:e8e7ed,0:e9e9ea.100:f2f2f4.120:e8e8eb.260:d2d2d5.290:dedee0.340:e6e6e8.370:e7dfe5.420:ebe9ee.690:eeeef0.720:eaeaee.840:eeedf3.870:ebeaf0.930:bebdc3.960:f1f1f1.1000:e6e6eb|0:e6e8e7.20:ececef.230:e5e6e9.440:f4f4f5.470:eae9ed.540:e8e7ed,0:eae9ef.110:e9e8ee.170:e8e7ea.240:d0d0d5.320:edecef.480:eaeaee.700:ebeaef.810:ecebf0.860:e6e5ea.890:d9d8de.960:f4f3f5.1050:e7e8e9|0:e8e9ea.60:eeeef3.110:eae9ee.230:e5e7e8.540:f5f5f7.700:e8e7ed,0:ebebee.90:f0f0f2.120:f0f0f2.140:e5dee4.200:ebebed.240:cbcace.270:eae9ec.490:eae9ee.540:eae9ee.650:f4f4f6.670:eaeaec.750:e8e8ec.830:eeeef0.880:e3e3e8.950:f1f0f5.970:f9f9fb.1040:e7e6ec|0:e9e9eb.110:f0f0f3.220:e5e7e8.670:e6e8e8.740:e8e8ed,0:e4e5e7.60:eceaed.200:ececee.230:ecebee.460:eaeaef.510:edecf0.540:eae9ee.640:eaeaee.750:e9e9ed.840:eeeef1.870:e7e6ec.930:e7e7e9.960:dddce1.990:f6f6f6.1030:cdcdce|0:e8eae9.160:e9e9ed.520:e4e6e5.800:e9eaeb.910:e8e7ed,0:e4e4e6.140:e8e7ec.210:ececee.330:f4f3f5.350:e9e9eb.460:eae9ed.610:ebebef.760:eaeaee.880:e9e9eb.950:eaeaee.1000:e8e7ec.1040:f5f5f7|0:eaeaed.240:ececef.320:e7e9ec.580:e3e5e4.970:ededed.1000:e8e9ea,0:eae9eb.110:e9e9ed.190:ededf0.260:eae1e7.350:ebebef.480:ebebee.560:e8e7ec.620:f8f8f8.640:e9e9ec.840:e9e8ee.1030:fcfcfd.1050:e9e9eb|0:eae9ef.80:f3f3f5.100:eceeee.120:f4f5f6.150:e5e7e6.310:f2f2f3.340:e7e7e9.490:eceeed.520:e4e6e5.580:eef0f1.600:ededf0.640:e3e5e4,0:edecf0.50:fafafc.70:ebebef.400:e9e8ed.450:f5f5f7.470:e9eaeb.730:fafafb.760:e9e9ec|0:eae9ee.100:e5e7e6.290:d4d4d5.310:e6e7e8.330:efeff1.380:ecefef.410:f0f0f1.440:e7e8e8.600:edecef.680:e8e9e9.720:e9ebea.770:e3e5e5,0:e9e8ec.30:cecdd3.50:eaeaec.210:e9e4e7.300:eae9ee.370:fbfbfc.390:eae9ee.550:f9f9fa.630:e8e7eb.850:eae8ed.910:e9e8ed|0:e7e7eb.170:e4e6e5.390:edefef.410:edecee.440:f4f4f4.490:ececee.510:f8f9f9.530:e4e6e5.590:eaeceb.680:e4e6e5.740:ececf0.890:e7e9e8.1000:e4e6e5,0:e9e9eb.70:eaeaec.180:eaeaee.670:e9e9ed.750:dedde3.770:eae9ee.880:e9e8ed.990:e9e8ee|0:e8e8eb.220:f4f4f5.240:e7e9e8.400:f2f3f4.460:e7e9e8.540:fbfbfc.570:e8e8ea.590:f5f5f7.610:e3e5e5.680:fafcfb.730:f1f2f3.760:e6e8e8.920:ebebef,0:e9e9ee.50:f3f3f5.80:efeef1.100:e9e9eb.140:d5d5d7.160:ededef.200:fbfbfd.220:ebeaee.440:eaeaee.520:fafafc.550:e9e9eb.680:e9e8ec.860:e8e8ea.960:e4e4e6.990:e8e7ea|0:e7e7eb.280:eeedef.350:e6e9e7.520:e8e9ea.550:f7f7f8.580:f7f7f8.620:f8f8f9.640:e8e8ea.660:f7f7f9.680:e5e6e6.740:edeeee.830:f0f0f2.940:e5e7e6,0:ecebec.40:e7e8ea.130:e2e2e4.160:ebebed.210:f7f7f9.230:eae9ed.410:edecf0.500:d8d7dd.520:e2e1e5.570:eaeaed.720:fbfbfb.740:e7e7ec.870:f9f8fb.940:ebebed.990:f2f1f6.1020:e7e6ec|0:e7e6eb.330:e9e9eb.370:ececee.460:f9fafa.580:f6f7f7.620:f5f7f8.650:e9e9eb.710:f1f0f3.750:e5e6e5.910:f9f9f9.940:e8e7eb.970:f8f8fa.1000:e2e2e4.1020:e5e5e7.1050:ececed,0:edecf0.110:ebebed.140:f2f2f4.170:e9e9ed.210:f5f4f6.230:e8e7ec.410:e5e1e6.560:f7f7f9.580:eaeaee.840:ebebec.870:f9f8fb.890:eae9ee.960:e4e3e8.1000:e8e7ed|0:e8e7ec.260:e9e9ec.340:eaeaec.380:e9e8ee.430:f7f7f9.490:ceced0.510:ebebed.540:ebeaef.690:f3f3f5.760:dbdbdf.780:f0f0f2.830:e4e5e5.1010:f8f8fa.1050:eeeef0,0:ebebee.140:eeeef0.170:efeff0.220:e8e7eb.400:ebebee.510:e9e8eb.650:e4e4e8.710:eeeef0.740:ececed.790:eaeaee.840:e8e7ec.920:dad9de.960:eaeaee|0:e9e9eb.400:f6f6f8.420:e9e9ed.480:efeff2.550:eeeef0.590:e7e6ec.720:f4f4f6.760:ebeaf0.790:fdfdfe.810:ebeaef.830:e0e0e4.860:fcfcfe.880:e3e5e4,0:dadadb.10:ecebef.130:ededef.170:eeeef1.210:e8e8ea.270:e5e5e9.390:ebebef.470:e9e8ec.640:e4e4e6.660:f9f9f8.680:e9e9ec.780:e9e9ed.840:e9e9ed.960:f3f3f5.990:e9e8ed|0:e8e9eb.430:e2e2e4.460:e8e8ea.520:ededf0.580:ecebf0.790:e9e9ec.830:fcfdfa.850:e4e4e7.900:fafafa.930:e4e6e5,0:ebebed.170:efeef0.210:e6e5e9.270:e4e4e8.390:ececef.450:eae9ee.610:f6f6f8.640:e1e0e2.680:f7f7f9.700:dcdcde.720:eaeaec.750:e4e4e6.790:ebebed.840:ead8de.920:eae9ee|0:e7e7e9.330:f3f5f4.360:edeeee.400:e7e9e9.430:edecf1.470:eeeef0.550:e9e9ed.580:d4d3d8.600:ebeaee.790:f4f4f6.820:eaeaee.860:fdfdfe.880:e3e2e8.930:fafafa.960:e5e6e6,0:ececee.120:ececef.250:dad9de.270:ebeaef.360:cbcad0.390:ececef.440:e9e7ec.540:dddcdf.570:e8e8ec.600:fafafa.620:e3e3e6.680:f8f8fa.700:dcdcdd.720:e3e2e7.770:eae9ee.840:edcbd1.880:e9e8ed|0:e6e7e9.390:f2f2f4.420:ebebed.480:f7f7f9.530:e7e6e9.570:dddce2.610:ebeaef.800:f5f5f7.840:eae9ee.880:fefefe.900:e6e5ea.960:f9f9f9.990:e4e6e5,0:ededef.80:e7e6ea.150:eeeef1.250:dddce2.270:e3e3e7.390:e7e7e8.430:e7dfe5.570:e8e7ea.590:f7f7f9.620:e2e2e6.690:cecdd2.710:eae1e6.860:e9e8ed.970:e3e2e7.1010:e8e7ed|0:e7e8e9.400:eeedf0.480:f9f9fb.520:ececee.580:e6e5eb.620:ebebef.820:ededf0.890:fefeff.910:e5e4ea.970:fcfcfd.1000:e4e5e5,0:edecef.80:e9e8ee.110:dbdbde.130:e9e8ed.150:f3f3f5.170:e8e8ea.190:e9e8ec.270:edecf1.320:dcdbe1.390:dcdbdf.410:e8e4e8.570:f1f0f2.620:e1e0e5.710:edecf0.740:d9d9db.760:e9dce2.850:e9e9ee.970:efeff1.1000:bdbdbe.1030:e5e4e8|0:e6e7e9.390:eeeef0.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ebebef.640:ecebef.850:e8e8ec.890:fbfbfc.920:e5e5e8.980:fefffe.1000:e5e7e6,0:ededef.80:e9e9ed.110:dbdbde.130:e9e8ed.150:ebebed.260:e7e6e8.300:e0e0e3.390:dbdbdd.410:ebebed.520:eedfe2.550:d8dadc.570:f1f0f2.620:e2e1e6.710:e4e4e7.760:eae0e4.850:e9e8ee.970:efeef4.1000:c1c0c6.1040:e3e2e6|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e9e8eb.890:fbfbfb.920:e5e4e8.980:fafbf9.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e2e1e5|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e2e1e5|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e2e1e5|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e2e1e5|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e3e2e7|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e5e7e6,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:e7e6eb.1010:d7d6dc|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e2e1e6.960:eaeaec,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e1e1e6.700:e6e5ea.1010:d7d6dc|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ecebef,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dbdade.380:e9e7ec.1000:d8d7dd|0:eaeaed,0:ededef.80:e9e9ec.110:dbdbde.130:eae9ee.790:e6e4e9.1010:d7d6dc|0:ebebee,0:ebeaef.790:e6e4e9.1010:d7d6dc|0:ebebee,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.760:e6e4e9.980:c7c7df.1060:323fff|0:eaeaee.1060:323fff,0:e9e8ed.870:c9cae0.960:323fff|0:eaeaee.960:323fff,0:e9e7ed.780:cfcfdf.860:323fff|0:ebeaef.860:323fff,0:e8e7ec.680:d0cfdd.760:323fff|0:ebebef.760:323fff,0:e9e7ec.590:d0cfdd.670:323fff|0:ebebf0.670:323fff,0:e8e6eb.460:cfcfdd.540:323fff|0:eaeaef.540:323fff,0:e7e5eb.360:d7d6dd.430:323fff|0:ececf0.430:323fff,0:e6e4e9.250:d7d6dc.320:323fff|0:ececf0.320:323fff,0:e7e6ec.130:c7c7de.210:323fff|0:e4e5ee.210:323fff,0:cbcbdc.90:323fff|0:dbddea.90:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:3542ff|0:3542ff,0:3441ff.970:ffffff|0:3441ff.970:ffffff,0:3340ff.870:ffffff|0:3340ff.870:ffffff,0:3441ff.770:ffffff|0:3441ff.770:ffffff,0:3441ff.670:ffffff|0:3441ff.670:ffffff,0:3441ff.570:ffffff|0:3441ff.570:ffffff,0:323fff.470:ffffff|0:323fff.470:ffffff,0:3340ff.370:ffffff|0:3340ff.370:ffffff,0:323ffe.270:ffffff|0:323ffe.270:ffffff,0:3643ff.180:ffffff|0:3643ff.180:ffffff,0:3c49ff.80:ffffff|0:3c49ff.80:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:fefeff.1050:3d2ff8|0:fefeff.1050:3d2ff8,0:fefeff.950:3d2ff8|0:fefeff.950:3d2ff8,0:fefeff.850:3d2ff8|0:fefeff.850:3d2ff8,0:fefeff.750:3d2ff8|0:fefeff.750:3d2ff8,0:fefeff.650:3d2ff8|0:fefeff.650:3d2ff8,0:fefeff.550:3d2ff8|0:fefeff.550:3d2ff8,0:fefeff.450:3d2ff8|0:fefeff.450:3d2ff8,0:fdfdff.350:3d2ff8|0:fdfdff.350:3d2ff8,0:f9f9ff.250:3d2ff8|0:f9f9ff.250:3d2ff8,0:fafafe.150:3d2ff8|0:fafafe.150:3d2ff8,0:e8e6fc.50:3f31f6|0:e8e6fc.50:3f31f6,0:ecebfd.1030:ffffff|0:ecebfd.1030:ffffff,0:ecebfd.930:ffffff|0:ecebfd.930:ffffff,0:ecebfd.830:ffffff|0:ecebfd.830:ffffff,0:ecebfd.720:ffffff|0:ecebfd.720:ffffff,0:ecebfd.630:ffffff|0:ecebfd.630:ffffff,0:ecebfd.530:ffffff|0:ecebfd.530:ffffff,0:ecebfd.430:ffffff|0:ecebfd.430:ffffff,0:ecebfd.330:ffffff|0:ecebfd.330:fefefe,0:13131f.230:ffffff|0:13131f.230:fdfdfd,0:1a1a25.130:ffffff|0:1a1a25.130:ffffff.450:fbfbfb,0:403f48.30:ffffff|0:403f48.30:fcfcfd,0:ffffff|0:ffffff.330:fbfbfc,0:ffffff|0:ffffff.330:fbfbfc,0:ffffff|0:ffffff.330:fbfbfc,0:ffffff|0:ffffff.330:fbfbfc,0:ffffff|0:ffffff.330:fbfbfb,0:ffffff|0:fdfdfd,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff.500:d5d5d5.520:f9f9f9.560:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff.980:e8e8e8|0:ffffff.980:e7e7e7,0:ffffff.880:e7e7e7|0:ffffff.880:e6e6e7,0:ffffff.780:e7e7e7|0:ffffff.780:e3e4e7,0:ffffff.680:e7e7e7|0:ffffff.680:e3e3e7.930:dedde7.1020:d4d6e8.1040:e3e3e6.1060:d1d0e9,0:ffffff.580:e7e7e7|0:ffffff.580:e3e3e7.780:dddde8.870:d0d0e8.890:e5e5e6.910:d2d2e8.940:e1e2e6.960:cacae9.980:e2e2e5.1000:cdcde9.1030:e0e0e6.1050:cfcfe8,0:ffffff.480:e7e7e7|0:ffffff.480:e4e3e7.640:dbdbe7.740:e1e0e8.770:cbcbe9.790:e3e4e6.810:cccee8.840:e1e1e6.860:c4c4e9.880:d2d2e9.930:dedfe6.950:bfc0e9.970:d2d3e8.1020:e0e0e6.1040:c2c2eb.1060:e2e2e8,0:ffffff.380:e7e7e7|0:ffffff.380:e3e3e7.540:d6d6e7.560:e5e5e8.580:cfd0e8.600:d8d9e8.650:e2e3e9.670:c5c6e8.690:d3d3e8.740:dfdfe8.760:bebeea.780:cecee7.830:dddee8.850:b8b9ea.870:cecee9.920:e0e0e5.940:bbbcec.960:d4d4e8.1010:e4e4e7.1030:c6c6e9.1050:e1e0e7,0:ffffff.290:e7e7e7|0:ffffff.290:e3e2e7.440:d3d4e6.460:e5e5e4.480:d0d0e9.500:dfe1e7.530:cbcceb.550:e4e4e5.570:c6c7e8.590:d3d3e8.640:e2e1e7.660:cfcfe8.710:bbbbec.730:dfdfe8.750:c7c8e9.820:e0e0e6.840:c4c4e9.870:dfdfe9.890:c6c6e9.910:e4e3e6.930:cdcce8.960:e3e3e7.980:d3d4e8.1000:dedee7.1040:e1e2e5,0:ffffff.190:e7e7e7|0:ffffff.190:e3e3e7.340:d4d3e7.360:e6e5e5.380:d4d5e7.410:e2e3e9.430:c9cbe8.450:d6d6e8.500:e1e2e5.520:c1c1e9.540:d1d1e8.590:dedfe6.610:b9baea.630:cccde9.680:dfdee7.700:bcbaeb.720:cfcfe7.770:e2e1e6.790:c5c5e9.810:d6d5e8.860:e5e4e7.880:d2d3e9.900:e2e4e8.930:d7d8e7.950:e3e2e7,0:ffffff.90:e7e7e7|0:ffffff.90:e1e1e7.260:e0e2e6.290:d1d2e8.310:e5e4e7.330:cacaeb.350:d6d6e7.400:e2e2e6.420:c0c1e8.440:d0d0e8.490:e0e0e5.510:c7c7ea.580:dfe0e6.600:bbbbea.620:cecfe9.670:e2e1e7.690:c4c6e8.710:dedee6.740:c7c8e9.760:e4e4e8.780:d5d7e8.810:e3e4e6.830:d6d8ea.850:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cfcfe7.1030:d6d6e6|0:e1e1e7.170:e2e2e7.200:d1d3e7.220:e5e4e5.240:cacce9.260:dedfe7.290:c8c9ea.310:e4e3e8.330:c2c2eb.350:d0d1e8.400:e0e1e8.420:c7c7ea.490:e0e1e8.510:c8cae9.580:e2e2e7.600:c6c7e8.620:dfdfe7.650:c7c7e9.670:e5e4e6.690:d7d7e8.720:e5e5e6.740:d5d8e7.760:e5e5e7,0:e7e7e7.1010:cfcfe7.1030:d6d6e6|0:e1e1e7.170:e2e2e7.200:d1d3e7.220:e5e4e5.240:cacce9.260:dedfe7.290:c8c9ea.310:e4e3e8.330:c2c2eb.350:d0d1e8.400:e0e1e8.420:c7c7ea.490:e0e1e8.510:c8cae9.580:e2e2e7.600:c6c7e8.620:dfdfe7.650:c7c7e9.670:e5e4e6.690:d7d7e8.720:e5e5e6.740:d5d8e7.760:e5e5e7,0:e7e7e7.1010:cfcfe7.1030:d6d6e6|0:e1e1e7.170:e2e2e8.200:d1d2e7.220:e5e4e5.240:cbccea.260:dedfe7.290:c8c9e9.310:e4e4e6.330:c3c3ec.350:dbdce6.380:c1c1eb.400:e0e1e7.420:c8c8e9.490:e0e1e8.510:c9cae9.580:e2e2e7.600:c5c6e8.620:dfdfe7.650:c7c7e9.670:e5e4e5.690:d7d8e8.720:e5e5e6.740:d5d8e5.760:e5e5e7,0:e7e7e7.1010:d2d0e8.1030:d6d7e7|0:e2e1e7.170:e3e2e9.200:d3d4e7.220:e5e5e6.240:cccce9.260:dfe0e7.290:cacaeb.310:e4e4e6.330:c4c4ea.350:dbdde6.380:c2c3ea.400:e2e1e8.420:cac9e9.490:e1e1e6.510:cfd0e8.560:c0c0e9.580:e2e2e6.600:c7c8e8.620:e0dfe7.650:c9c9e8.670:dcdce7.710:e4e3e7.740:e4e4e7,0:e7e7e7.1010:d4d1ea.1030:e0dfe6.1060:cdcce7|0:e2e2e7.200:d5d4e9.220:e6e4e6.240:cecee9.260:dfe0e7.290:cccce9.310:e4e4e5.330:c7c7e9.350:dddde8.380:c6c5eb.400:e2e1e7.420:cccce8.490:e1e1e6.510:d1d1e7.560:c3c3ea.580:e3e3e5.600:cacae9.620:e0dfe6.650:cbcce8.670:e5e5e5.690:e4e3e7,0:e7e7e7.1010:dddce7.1060:d2d0e7|0:e3e3e6.200:d7d9e8.220:e6e5e6.240:d6d8e6.270:e0e2e9.290:d0d1e7.310:e4e4e9.330:cccde9.350:dfdfe8.380:cccce9.400:e3e2e6.420:c8c8e7.440:dcdce7.470:c9c7ea.490:e2e2e6.510:c8c7e9.530:dddde7.560:cac9ea.580:e3e4e7.600:ced0e6.620:e2e1e6.650:d1d0e7.670:e4e4e7,0:e7e7e7.1060:d9d8e7|0:e2e2e7.380:d5d6e8.400:e4e4e4.420:d5d8e7.450:e0e1e5.470:d3d4e7.490:e3e3e7,0:e7e7e7|0:e4e4e7,0:e7e7e7|0:e6e6e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7.1060:fcfcfc|0:e7e7e7.1060:fcfcfc,0:e7e7e7.960:fefefe|0:e7e7e7.960:fefefe,0:e7e7e7.860:ffffff|0:e7e7e7.860:ffffff,0:e7e7e7.760:ffffff|0:e7e7e7.760:ffffff,0:e7e7e7.660:ffffff|0:e7e7e7.660:ffffff,0:e7e7e7.560:ffffff|0:e7e7e7.560:ffffff,0:e7e7e7.460:ffffff|0:e7e7e7.460:ffffff,0:e7e7e7.360:ffffff|0:e7e7e7.360:ffffff,0:e7e7e7.260:ffffff|0:e7e7e7.260:ffffff,0:e7e7e7.160:ffffff|0:e7e7e7.160:ffffff,0:e7e7e7.60:ffffff|0:e7e7e7.60:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:fefefe.310:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:fdfeff.1050:1236fe|0:fdfeff.1050:1236fe,0:fdfeff.950:1236fe|0:fdfeff.950:1236fe,0:fdfdff.850:1236fe|0:fdfdff.850:1236fe,0:fdfdff.750:1236fe|0:fdfdff.750:1236fe,0:fcfdff.650:1236fe|0:fcfdff.650:1236fe,0:fcfcff.550:1236fe|0:fcfcff.550:1236fe,0:fdfdff.450:1236fe|0:fdfdff.450:1236fe,0:fefeff.360:1236fe|0:fefeff.360:1236fe,0:f8f9ff.260:1236fe|0:f8f9ff.260:1236fe,0:fefeff.160:1236fe|0:fefeff.160:1236fe,0:eceffe.80:1236fe|0:eceffe.80:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1337fe.1040:ffffff|0:1337fe.1040:ffffff,0:1437fe.950:ffffff|0:1437fe.950:ffffff,0:1437fe.850:ffffff|0:1437fe.850:ffffff,0:1236fe.730:ffffff|0:1236fe.730:ffffff,0:1438fe.640:ffffff|0:1438fe.640:ffffff,0:1539fe.540:ffffff|0:1539fe.540:ffffff,0:1337fe.430:ffffff|0:1337fe.430:ffffff,0:163afe.340:ffffff|0:163afe.340:ffffff,0:1236fe.230:ffffff|0:1236fe.230:ffffff,0:1d3ffe.130:ffffff|0:1d3ffe.130:ffffff,0:4c67fe.30:ffffff|0:4c67fe.30:ffffff,0:e6e7f2.10:ffffff|0:e6e7f2.10:ffffff".split(','), GUT_STEP = 100, gutL = $('gutL'), gutR = $('gutR');
+const GUTR = GUT.map(r => r.split('|').map(side => side.split('.').map(t => { const [a, b] = t.split(':'); return [+a, '#' + b]; })));
+let ox = 0, gutKey = '';
+/* yc que corresponde a un scroll dado (las pausas de cada sección) */
+const ycAt = v => {
+  let off = 0;
+  for (const pin of PINS) { const l = v - off; if (l < pin.at) return clamp(l, 0, CONTENT - H); if (l < pin.at + pin.len) return clamp(pin.at, 0, CONTENT - H); off += pin.len; }
+  return clamp(v - off, 0, CONTENT - H);
+};
+const paintGut = (y, yc) => {
+  if (ox < .5) return;
+  const i = Math.round(clamp(y / GUT_STEP, 0, GUTR.length - 1)), sh = yc - ycAt(i * GUT_STEP);
+  const grad = runs => {
+    const st = runs.map((r, k) => { const a = Math.max(0, (r[0] - sh)) * s, b = k + 1 < runs.length ? Math.max(0, (runs[k + 1][0] - sh)) * s : 99999; return `${r[1]} ${a.toFixed(1)}px ${b.toFixed(1)}px`; });
+    return `linear-gradient(${st.join(',')})`;
+  };
+  const L = grad(GUTR[i][0]), R = grad(GUTR[i][1]);
+  if (L + R === gutKey) return; gutKey = L + R;
+  gutL.style.background = L; gutR.style.background = R;
+};
+let s = 1, H = 1080, dpr = 1, Ptop = 807, PH = 80, Pc = 847, y1 = 1023, cr = [];
+const sizeCanvas = (cv, w, h) => { cv.width = Math.round(w * s * dpr); cv.height = Math.round(h * s * dpr); cv._k = cv.width / w; };
+
+function layout() {
+  s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  ox = Math.max(0, (innerWidth - 1920 * s) / 2);
+  H = innerHeight / s;
+  gutL.style.width = gutR.style.width = Math.ceil(ox) + 'px'; gutKey = '';
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  overlay.style.transform = `translateX(${ox}px) scale(${s})`;
+  overlay.style.height = H + 'px';
+  Ptop = Math.round(Math.min(807, H - 200));
+  pBlack.style.top = pWhite.style.top = Ptop + 'px';
+  PH = pWhite.offsetHeight;
+  Pc = Ptop + PH / 2;
+  y1 = CY - Pc;
+  PINS = [
+    { at: y1, len: MORPH + SPIN },
+    { at: Math.min(MAP_TOP, CONTENT - H), len: GLASS },
+    { at: Math.min(VID_TOP, CONTENT - H), len: VID },
+    { at: Math.min(V2_TOP, CONTENT - H), len: V2 },
+    { at: Math.min(S3_TOP, CONTENT - H), len: S3 },
+    { at: Math.min(S5_TOP, CONTENT - H), len: S5 },
+    { at: Math.min(S6_TOP, CONTENT - H), len: S6 },
+    { at: Math.min(S7_TOP, CONTENT - H), len: S7 },
+    { at: Math.min(S8_TOP, CONTENT - H), len: S8 },
+    { at: Math.min(S9_TOP, CONTENT - H), len: S9 },
+  ];
+  $('spacer').style.height = ((CONTENT - H) + PINS.reduce((a, b) => a + b.len, 0)) * s + innerHeight + 'px';
+  fx.width = Math.round(innerWidth * dpr); fx.height = Math.round(innerHeight * dpr);
+  sizeCanvas(circle, 462, 462);
+  sizeCanvas(f1, 1398, 505); sizeCanvas(f2, 1398, 505);
+  half.width = Math.round(1920 * s); half.height = Math.round(1968 * s); half._k = half.width / 1920;
+  sizeCanvas(leds, 425, 207);
+  sizeCanvas(lines3, 1920, 1080);
+  ruta.width = Math.round(1920 * Math.min(s * dpr, 1.5)); ruta.height = Math.round(ruta.width * 1080 / 1920); lastF = -1;
+  whyH = why.offsetHeight;
+  const o = overlay.getBoundingClientRect();
+  cr = chars.map(c => { const r = c.getBoundingClientRect(); return { x: (r.left - o.left) / s, y: (r.top - o.top) / s, w: r.width / s, h: r.height / s }; });
+}
+
+function drawField(cv, top, yc, now) {
+  if (top - yc > H || top + 505 - yc < 0) return;
+  const q = clamp((H - (top - yc)) / 900);
+  const c = cv.getContext('2d'), k = cv._k;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
+  c.setTransform(k, 0, 0, k, 10 * k, 10 * k);
+  c.fillStyle = '#fff';
+  for (const p of FD) {
+    const a = clamp((q - p.th * .85) / .15);
+    if (a <= 0) continue;
+    c.globalAlpha = p.tw && !reduce ? .55 + .45 * (.5 + .5 * Math.sin(now * .0016 + p.ph)) : 1;
+    c.beginPath(); c.arc(p.x, p.y, p.r * Math.max(0, back(a)), 0, 6.2832); c.fill();
+  }
+  c.globalAlpha = 1;
+}
+
+let ys = scrollY / s, idle = 0, last = performance.now();
+const prevOp = new Float32Array(nC).fill(1);
+
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const target = scrollY / s;
+  ys += (target - ys) * .16; if (Math.abs(target - ys) < .05) ys = target;
+
+  /* pausas: el contenido se detiene mientras corre cada animación */
+  let off = 0, ycRaw = null;
+  const prog = [];
+  for (const pin of PINS) {
+    if (ycRaw !== null) { prog.push(0); continue; }
+    const local = ys - off;
+    if (local < pin.at) { ycRaw = local; prog.push(0); }
+    else if (local < pin.at + pin.len) { ycRaw = pin.at; prog.push((local - pin.at) / pin.len); }
+    else { prog.push(1); off += pin.len; }
+  }
+  if (ycRaw === null) ycRaw = ys - off;
+  const yc = clamp(ycRaw, 0, CONTENT - H);
+  world.style.transform = `translateX(${ox}px) scale(${s}) translateY(${-yc}px)`;
+  paintGut(ys, yc);
+  credits.style.transform = `translateY(${-Math.max(0, yc - y1)}px)`;
+  logo.style.opacity = 1 - clamp(yc / 650);
+
+  /* el azul pasa por debajo del párrafo: negro arriba del borde, blanco abajo */
+  const cut = clamp(BLUE_TOP - yc - Ptop, 0, PH);
+  pBlack.style.clipPath = `inset(0 0 ${PH - cut}px 0)`;
+  pWhite.style.clipPath = `inset(${cut}px 0 0 0)`;
+
+  const p = clamp(prog[0] * (MORPH + SPIN) / MORPH);
+  const spin = clamp((prog[0] * (MORPH + SPIN) - MORPH) / SPIN);
+  if (p >= 1 && !reduce) idle += dt * IDLE_DEG;
+  const ang = -(eio(spin) * SPIN_DEG) - idle;
+  circle.style.transform = `rotate(${ang}deg)`;
+
+  for (let i = 0; i < nC; i++) {
+    const o = 1 - clamp((p - charDelay[i]) / .06);
+    if (o !== prevOp[i]) { chars[i].style.opacity = o; prevOp[i] = o; }
+  }
+
+  /* partículas: de cada letra a su punto en el círculo */
+  const cyS = CY - yc, rad = ang * Math.PI / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+  for (const t of CIRCLE) t.arr = 0;
+  fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.clearRect(0, 0, fx.width, fx.height);
+  if (p > 0 && p < 1) {
+    fctx.setTransform(s * dpr, 0, 0, s * dpr, ox * dpr, 0);
+    fctx.fillStyle = '#fff';
+    for (const q of parts) {
+      const lp = clamp((p - q.d) / .47);
+      if (lp <= 0) continue;
+      const t = CIRCLE[q.t];
+      const land = clamp((lp - .82) / .18);
+      t.arr += land / 2;
+      if (lp >= 1) continue;
+      const c = cr[q.ci]; if (!c) continue;
+      const sx = c.x + q.ox * c.w, sy = c.y + c.h * (.3 + .45 * q.oy);
+      const ex = CX + t.x * cos - t.y * sin, ey = cyS + t.x * sin + t.y * cos;
+      const mx = (sx + ex) / 2 + q.bend * 240, my = (sy + ey) / 2 - 140 * q.lift;
+      const e = eio(lp), u = 1 - e;
+      const x = u * u * sx + 2 * u * e * mx + e * e * ex;
+      const y = u * u * sy + 2 * u * e * my + e * e * ey;
+      fctx.globalAlpha = 1 - land;
+      fctx.beginPath(); fctx.arc(x, y, (2.4 + (t.d * .45 - 2.4) * e), 0, 6.2832); fctx.fill();
+    }
+    fctx.globalAlpha = 1;
+  }
+
+  /* círculo: se apaga al acercarse (0.7 → 0.22) y se enciende con cada partícula que llega */
+  const pre = .22 + .48 * clamp((cyS - Pc) / 600);
+  const k = circle._k;
+  cctx.setTransform(1, 0, 0, 1, 0, 0); cctx.clearRect(0, 0, circle.width, circle.height);
+  cctx.setTransform(k, 0, 0, k, 231 * k, 231 * k);
+  cctx.fillStyle = '#fff';
+  for (const t of CIRCLE) {
+    cctx.globalAlpha = p <= 0 ? pre : p >= 1 ? 1 : .22 + .78 * t.arr;
+    cctx.beginPath(); cctx.arc(t.x, t.y, t.d / 2, 0, 6.2832); cctx.fill();
+  }
+  cctx.globalAlpha = 1;
+
+  /* 01 · Territorio testigo */
+  drawField(f1, 2250, yc, now);
+  drawField(f2, 2628, yc, now);
+  const pt = clamp((H - (2573 - yc) - 40) / 300);
+  pill.style.opacity = pt;
+  pill.style.transform = `scale(${.6 + .4 * eout(pt)})`;
+  const tt = clamp((H - (2674 - yc) - 60) / 380);
+  title.style.transform = `translateY(${(1 - eout(tt)) * 115}%)`;
+
+  /* "Belgrano y Núñez" queda pegado arriba; el mapa pasa por debajo y lo vuelve negro */
+  const pl = clamp(yc + PLACE_TOP, PLACE_A, PLACE_B);
+  placeW.style.top = placeK.style.top = pl + 'px';
+  const pcut = clamp(MAP_TOP - pl, 0, PLACE_H);
+  placeW.style.clipPath = `inset(0 0 ${PLACE_H - pcut}px 0)`;
+  placeK.style.clipPath = `inset(${pcut}px 0 0 0)`;
+
+  /* el vidrio sube tapando el mapa y aparecen los datos */
+  const g = prog[1];
+  glass.style.transform = `translateY(${(1 - eio(clamp(g / .55))) * 100}%)`;
+  cards.forEach((c, i) => {
+    const ci = clamp((g - .45 - i * .1) / .3), e = eout(ci);
+    c.style.opacity = ci;
+    c.style.transform = `translateY(${(1 - e) * 90}px)`;
+    const v = Math.round(+nums[i].dataset.v * e).toLocaleString('es-AR');
+    if (nums[i].textContent !== v) nums[i].textContent = v;
+  });
+
+  /* 02 · textos que suben escalonados al entrar en pantalla */
+  for (const r of rvs) {
+    const t = clamp((yc + H - r.y - 70 - r.d) / 260);
+    if (t === r.last) continue; r.last = t;
+    r.el.style.opacity = t;
+    r.el.style.transform = `translateY(${(1 - eout(t)) * 46}px)`;
+  }
+
+  /* luces rojas: titilan como un cartel LED */
+  if (4531 - yc < H && 4738 - yc > 0) {
+    const c = leds.getContext('2d'), k = leds._k;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, leds.width, leds.height);
+    c.setTransform(k, 0, 0, k, 20 * k, 20 * k);
+    c.fillStyle = '#ff0000';
+    const on = clamp((yc + H - 4551 - 60) / 300);
+    for (const p of LD) {
+      const a = clamp((on - p.x / 385 * .6) / .4);
+      if (a <= 0) continue;
+      c.globalAlpha = reduce ? 1 : .35 + .65 * (.5 + .5 * Math.sin(now * .001 * p.sp * 3 + p.ph)) ** 2;
+      c.beginPath(); c.arc(p.x, p.y, p.r * back(a), 0, 6.2832); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+
+  /* halftone lavanda: aparece con el scroll y respira en ola */
+  if (HALF_TOP - yc < H && HALF_TOP + 1968 - yc > 0) {
+    const c = half.getContext('2d'), k = half._k;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, half.width, half.height);
+    c.setTransform(k, 0, 0, k, 0, 0);
+    c.fillStyle = '#9e9efe';
+    const edge = yc + H - HALF_TOP;
+    const tw = reduce ? 0 : now * .0014;
+    for (const p of HD) {
+      const a = clamp((edge - p.y - p.j) / 220);
+      if (a <= 0) continue;
+      const w = 1 + .14 * Math.sin(tw + p.x * .005 - p.y * .004);
+      c.globalAlpha = .24 * Math.min(1, a * 1.4);
+      c.beginPath(); c.arc(p.x, p.y, p.r * eout(a) * w, 0, 6.2832); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+
+  /* personas que caminan con el scroll */
+  const v = yc + H / 2 - 5960;
+  const bob = st => -Math.abs(Math.sin(st)) * 6;
+  who1.style.transform = `translate(${clamp(v, -700, 700) * .22}px, ${bob(v * .045)}px)`;
+  who2.style.transform = `translate(${-clamp(v, -700, 700) * .2}px, ${bob(v * .045 + 1.3)}px)`;
+
+  /* la frase queda centrada y la pregunta la empuja hacia arriba */
+  why.style.top = clamp(yc + (H - whyH) / 2, 5920, ASK_TOP - WHY_GAP - whyH) + 'px';
+
+  /* logo final: aparece y luego el aura de la O late como un radar */
+  const lv = yc + H - 7890 > 260;
+  if (lv !== logoOn) {
+    logoOn = lv; logo2.classList.toggle('on', lv);
+    clearTimeout(liveT);
+    if (lv) liveT = setTimeout(() => logo2.classList.add('live'), 1500); else logo2.classList.remove('live');
+  }
+
+  /* recorrido: el colectivo avanza con el scroll y el texto se va leyendo */
+  if (yc > 6500) askFrames();
+  if (VID_TOP - yc < H * 1.2 && framesAsked) {
+    const r = clamp(prog[2] * VID / VID_PLAY);
+    const want = Math.round(clamp(r / .9) * (NF - 1));
+    let i = want; while (i > 0 && !(frames[i] && frames[i].ok)) i--;
+    if (i !== lastF && frames[i] && frames[i].ok) {
+      lastF = i;
+      const c = ruta.getContext('2d');
+      c.drawImage(frames[i], 0, 0, ruta.width, ruta.height);
+    }
+    const bt = eout(clamp((r - .01) / .07));
+    rutaBox.style.opacity = bt;
+    rutaBox.style.transform = `translateY(${(1 - bt) * 30}px)`;
+    rw.forEach((w, j) => {
+      const t = eout(clamp((r - .07 - j * .1) / .12));
+      w.style.transform = `translateY(${(1 - t) * 110}%)`;
+    });
+  }
+
+  /* actores: el video avanza con el scroll */
+  if (yc > 8200) askAct();
+  if (actReady && V2_TOP - yc < H * 1.2) {
+    actWant = clamp(prog[3] / .95) * Math.max(0, (actV.duration || 23.5) - .05);
+    if (!actV.seeking && Math.abs(actV.currentTime - actWant) > .03) actV.currentTime = actWant;
+  }
+
+  /* el vidrio sube sobre el mapa y el logo late como un radar */
+  {
+    const gp = clamp((prog[2] * VID - VID_PLAY - 100) / 650);
+    rGlassG.style.transform = `translateY(${(1 - eio(gp)) * 100}%)`;
+    const on = gp > .75;
+    if (on !== ringOn) {
+      ringOn = on; ringSvg.classList.toggle('on', on); clearTimeout(ringT);
+      if (on) ringT = setTimeout(() => ringSvg.classList.add('live'), 1100); else ringSvg.classList.remove('live');
+    }
+  }
+
+  /* esquema de la app: título, teléfono y cada función con su línea */
+  if (S3_TOP - yc < H && S3_TOP + 1080 - yc > 0) {
+    const q = prog[4];
+    const enter = clamp((yc + H - S3_TOP) / H);
+    s3h.forEach((w, j) => { const t = eout(clamp((enter - .45 - j * .12) / .35)); w.style.transform = `translateY(${(1 - t) * 105}%)`; });
+    const ph = eout(clamp((enter - .55) / .45 + q * 3));
+    phone.style.opacity = ph;
+    phone.style.transform = `translateY(${(1 - ph) * 140}px) rotate(${(1 - ph) * 4}deg)`;
+    halo3.style.opacity = ph;
+    const c = lines3.getContext('2d'), k = lines3._k;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, lines3.width, lines3.height);
+    c.setTransform(k, 0, 0, k, 0, 0);
+    LINKS.forEach((L, i) => {
+      const t0 = .14 + i * .15;
+      const ft = eout(clamp((q - t0) / .1));
+      feats[i].style.opacity = ft;
+      feats[i].style.transform = `translateY(${(1 - ft) * 26}px)`;
+      const lt = clamp((q - t0 - .03) / .12);
+      if (lt <= 0) return;
+      c.fillStyle = L.c;
+      const m = Math.floor(lt * L.pts.length);
+      for (let j = 0; j < m; j++) { c.beginPath(); c.arc(L.pts[j][0], L.pts[j][1], 1.6, 0, 6.2832); c.fill(); }
+      const mk = back(clamp((lt - .85) / .15));
+      if (mk > 0) {
+        c.beginPath(); c.arc(L.ex, L.ey, 13 * mk, 0, 6.2832); c.fillStyle = '#fff'; c.fill();
+        c.lineWidth = 3.5; c.strokeStyle = L.c; c.stroke();
+        c.beginPath(); c.arc(L.ex, L.ey, 5.5 * mk, 0, 6.2832); c.fillStyle = L.c; c.fill();
+        if (!reduce && lt >= 1) {
+          const w = (now * .0006 + i * .2) % 1;
+          c.globalAlpha = .5 * (1 - w); c.lineWidth = 2;
+          c.beginPath(); c.arc(L.ex, L.ey, 13 + 16 * w, 0, 6.2832); c.stroke(); c.globalAlpha = 1;
+        }
+      }
+    });
+  }
+
+  /* video vertical de la app: avanza con el scroll */
+  if (yc > 10200) askApp();
+  {
+    const top = S4_TOP - yc, inV = top < H * .55 && top + 1080 > H * .45;
+    if (inV && !appIn) {           // al llegar: arranca desde el principio (o sigue si ya estaba andando)
+      appWantPlay = true;
+      if (appReady) { if (appV.ended || appV.paused) { if (appV.ended) appV.currentTime = 0; appV.play().catch(() => {}); } }
+    }
+    appIn = inV;
+    if (appReady && top < H && top > -1080) paintApp();
+  }
+
+  /* el sistema desktop: las webs chicas se agrandan y cada una sale de la foto */
+  if (S5_TOP - yc < H && S5_TOP + 1080 - yc > 0) {
+    const P = prog[5], enter = clamp((yc + H - S5_TOP) / (H * .9));
+    s5t.forEach((el, j) => { const t = eout(clamp((enter - .35 - j * .12) / .4)); el.style.opacity = t * (1 - clamp(outMax(P) * 2.5)); el.style.transform = `translateY(${(1 - t) * 40}px)`; });
+    const tb = eio(clamp((P - .06) / .12));
+    const om = outMax(P);
+    WC.forEach((c, i) => {
+      const S = WS[i], B = WB[i], o = eio(outOf(i, P));
+      const bx = S.x + (B.x - S.x) * tb, by = S.y + (B.y - S.y) * tb, bk = S.k + (B.k - S.k) * tb;
+      const x = bx + (WI.x - bx) * o, y = by + (WI.y - by) * o, k = bk + (WI.k - bk) * o;
+      const inT = eout(clamp((enter - .5 - i * .12) / .4));
+      c.style.transform = `translate(${x}px, ${y + (1 - inT) * 60}px) scale(${k})`;
+      const others = Math.max(0, ...WC.map((_, j) => j === i ? 0 : eio(outOf(j, P))));
+      c.style.opacity = inT * (1 - others);
+      c.style.zIndex = o > 0 ? 5 : 1 + i;
+      const it = clamp((o - .55) / .45);
+      WT[i].style.opacity = it;
+      WT[i].style.transform = `translateY(${(1 - eout(it)) * 30}px)`;
+      WL[i].style.opacity = tb * (1 - om);
+    });
+  }
+
+  /* afiche: chico arriba a la derecha → grande a la izquierda; el texto cambia de lado */
+  if (S6_TOP - yc < H && S6_TOP + 1080 - yc > 0) {
+    const P = prog[6], enter = clamp((yc + H - S6_TOP) / (H * .9));
+    const t = eio(clamp((P - .12) / .66)), inA = eout(clamp((enter - .35) / .5));
+    const w = lerp(AF_A.w, AF_B.w, t);
+    place(afiche, lerp(AF_A.x, AF_B.x, t), lerp(AF_A.y, AF_B.y, t) + (1 - inA) * 50, w / 800, inA);
+    const out = clamp(t / .35), back = clamp((t - .62) / .33);
+    if (t < .5) { afTxt.style.opacity = inA * (1 - out); afTxt.style.transform = `translate(${AT_A.x - out * 50}px, ${AT_A.y + (1 - inA) * 40}px)`; }
+    else { afTxt.style.opacity = eout(back); afTxt.style.transform = `translate(${AT_B.x + (1 - eout(back)) * 60}px, ${AT_B.y}px)`; }
+  }
+
+  /* sistema físico: cuatro piezas chicas → crecen → cada una sale de su tarjeta y las otras se acomodan alrededor */
+  if (S7_TOP - yc < H && S7_TOP + 1080 - yc > 0) {
+    const P = prog[7], enter = clamp((yc + H - S7_TOP) / (H * .9)), now = performance.now() / 1000;
+    const tA = A_AT.map(a => clamp((P - a) / A_LEN)), tB = A_AT.map(a => clamp((P - a - B_GAP) / B_LEN)), off = tB.map(t => t * SCR);
+    let cur = -1; A_AT.forEach((a, k) => { if (P >= a) cur = k; });
+    const d0 = eio(tA[0]);
+    f7i.forEach((el, j) => { const t = eout(clamp((enter - .3 - j * .12) / .4)); el.style.opacity = t * (1 - clamp(d0 * 2.2)); el.style.transform = `translateY(${(1 - t) * 40 - d0 * 40}px)`; });
+    fHalf.style.opacity = clamp(enter * 1.4) * (1 - d0);
+    const float = (i, a) => Math.sin(now * 1.15 + i * 1.9) * a;
+    /* tarjetas */
+    FC.forEach((c, i) => {
+      let x, y, k = 1, o, r = 0, pieceO = 1, glassO = 1;
+      if (cur < 0) {
+        const inT = eout(clamp((enter - .45 - i * .08) / .4));
+        const g = clamp((P - .02 - i * .012) / .07), gb = eback(g);
+        x = lerp(SMALL[i].x, ROW[i].x, gb); y = lerp(SMALL[i].y, ROW[i].y, gb) + (1 - inT) * 50; k = lerp(.5, 1, gb); o = inT;
+        y += float(i, 4) * g;
+      } else {
+        const sc = SC[cur], t = tA[cur], b = off[cur];
+        const order = [0, 1, 2, 3].filter(j => j !== cur).indexOf(i);
+        if (i === cur) {
+          /* la protagonista: desde la fila (escena 1) o desde abajo; se apaga el vidrio cuando sale la pieza */
+          const m = clamp((t - .3) / .7);
+          if (cur === 0) { x = ROW[0].x; y = ROW[0].y; }
+          else { const e = eout(clamp(t / .45)); const hx = sc.hero.x + sc.hero.w / 2 - (PIECE[i].x + PIECE[i].w / 2) * MK, hy = sc.hero.y + sc.hero.h / 2 - (PIECE[i].y + PIECE[i].h / 2) * MK; x = hx; y = lerp(hy + 420, hy, e); k = MK; }
+          o = (cur === 0 ? 1 : clamp(t * 3)) * (1 - clamp(m * 3)); pieceO = m > 0 ? 0 : 1;
+        } else {
+          const st = clamp((t - order * .12) / .64), e = eback(st);
+          const to = sc.slot[i];
+          let fx, fy, fk;
+          if (cur === 0) { fx = ROW[i].x; fy = ROW[i].y; fk = 1; }
+          else { fx = to.x + (i % 2 ? 40 : -40); fy = to.y + 260; fk = MK * .8; }
+          x = lerp(fx, to.x, e); y = lerp(fy, to.y, e); k = lerp(fk, MK, eio(st));
+          r = Math.sin(Math.PI * st) * (i % 2 ? 3 : -3);
+          o = cur === 0 ? 1 : clamp(st * 2.5);
+          y += float(i, 6) * st - b;
+        }
+      }
+      place(c, x, y, k, o, r);
+      FCI[i].style.opacity = pieceO; FCG[i].style.opacity = glassO;
+    });
+    /* piezas protagonistas */
+    FH.forEach((h, i) => {
+      if (i !== cur) { h.style.opacity = 0; return; }
+      const sc = SC[i], t = tA[i], b = off[i], m = eback(clamp((t - .3) / .7));
+      if (t <= .3) { h.style.opacity = 0; return; }
+      let sx, sy;
+      if (i === 0) { sx = ROW[0].x + PIECE[0].x; sy = ROW[0].y + PIECE[0].y; }
+      else { const hx = sc.hero.x + sc.hero.w / 2 - (PIECE[i].x + PIECE[i].w / 2) * MK, hy = sc.hero.y + sc.hero.h / 2 - (PIECE[i].y + PIECE[i].h / 2) * MK; sx = hx + PIECE[i].x * MK; sy = hy + PIECE[i].y * MK; }
+      const sw = i === 0 ? PIECE[0].w : PIECE[i].w * MK;
+      const w = lerp(sw, sc.hero.w, m);
+      const x = lerp(sx, sc.hero.x, m), y = lerp(sy, sc.hero.y, m) + float(i + 4, 4) * clamp(m) - b;
+      place(h, x, y, w / NATW[i], 1);
+    });
+    /* títulos, viñetas y medidas */
+    STT.forEach((el, k) => {
+      const inn = clamp((tA[k] - .4) / .6), out = k < 3 ? clamp(tA[k + 1] * 2) : 0, o = eout(inn) * (1 - out);
+      el.style.opacity = SNUM[k].style.opacity = o;
+      el.style.transform = `translate(${(1 - eout(inn)) * -30 - out * 30}px, ${-off[k]}px)`;
+    });
+    BUL.forEach((el, k) => {
+      const items = [...el.querySelectorAll('li, .inst, .note')];
+      items.forEach((li, j) => { const t = eout(clamp((tA[k] - .55 - j * .07) / .3)); li.style.opacity = t; li.style.transform = `translate(${(1 - t) * 40}px, ${-off[k]}px)`; });
+    });
+    SPEC.forEach((el, k) => {
+      const out = k < 3 ? eio(clamp(tA[k + 1] * 2.5)) : 0;
+      el.style.opacity = (tB[k] > 0 ? 1 : 0) * (1 - out);
+      el.style.transform = `translateY(${SCR - off[k] - out * 140}px)`;
+    });
+  }
+
+  /* mapa con las piezas: el video avanza con el scroll y la información entra por los costados */
+  if (yc > S7_TOP - 400) askMap();
+  if (S8_TOP - yc < H && S8_TOP + 1080 - yc > 0) {
+    const P = prog[8], enter = clamp((yc + H - S8_TOP) / (H * .9));
+    if (mapReady) {
+      mapWant = clamp((P - .03) / .8) * Math.min(9.45, Math.max(0, (mapV.duration || 10) - .05));   // los últimos cuadros del video son blancos
+      if (!mapV.seeking && Math.abs(mapV.currentTime - mapWant) > .03) mapV.currentTime = mapWant;
+    }
+    M8.forEach((col, c) => {
+      const side = c ? 1 : -1, t0 = c ? .42 : .08;
+      const head = eout(clamp((P - t0) / .12)) * clamp(enter * 1.3);
+      col.style.opacity = head; col.style.transform = `translateX(${(1 - head) * 50 * side}px)`;
+      [...col.querySelectorAll('.it, .bl, .foot')].forEach((el, j) => {
+        const t = eout(clamp((P - t0 - .06 - j * .055) / .12));
+        el.style.opacity = t; el.style.transform = `translateX(${(1 - t) * 40 * side}px)`;
+      });
+    });
+  }
+
+  /* cierre: cada logo aparece al llegar y después late */
+  radarOn(ring2, yc + H - S9_TOP > H * .55 && yc < S9_TOP + 900, r2st, 1100);
+  radarOn(logo3, yc + H - S10_TOP > H * .5, l3st, 1500, s10);
+
+  requestAnimationFrame(frame);
+}
+
+layout();
+addEventListener('resize', layout);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+requestAnimationFrame(frame);
+}
+</script>
