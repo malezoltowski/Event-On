@@ -16,7 +16,7 @@ html,body{background:var(--bg)}
 body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #stage{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
 #world,#overlay{position:absolute;left:0;top:0;width:1920px;transform-origin:0 0}
-#world{height:19600px;will-change:transform}
+#world{height:21131px;will-change:transform}
 #overlay{height:100%;pointer-events:none}
 .abs{position:absolute}
 #blue{left:0;top:1401px;width:1920px;height:1975px;background:var(--blue)}
@@ -39,9 +39,11 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #titleWrap{left:90px;top:2626px;overflow:hidden;padding:0 20px 14px 0}
 #title{font:700 128px/1.12 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:0;white-space:nowrap;will-change:transform}
 #map{left:0;top:3376px;width:1920px;height:1081px;display:block}
-.place{left:99px;width:560px;height:190px;font-size:66.17px;line-height:99px;letter-spacing:0;white-space:nowrap}
-.place span{position:absolute;left:0;top:0;font-weight:300}
-.place b{position:absolute;left:0;top:88px;font-weight:700}
+.place{left:110px;width:900px;height:150px;letter-spacing:0;white-space:nowrap}
+.place b{position:absolute;left:0;top:0;font-weight:700;font-size:60px;line-height:75px}
+.place span{position:absolute;left:2px;top:78px;font-weight:300;font-size:45px;line-height:60px}
+#tFrame{left:48px;top:2326px;width:1824px;height:1020px;border:2px solid #0d28be}
+#tdots{left:0;top:2096px;width:1920px;height:1280px;cursor:crosshair}
 #placeW{color:#fff}
 #placeK{color:#000}
 #glassClip{left:0;top:3376px;width:1920px;height:1081px;overflow:hidden}
@@ -53,16 +55,26 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .card .blob{position:absolute;border-radius:50%;filter:blur(73.8px);opacity:.76}
 /* 02 · Escuchamos a los actores */
 #half{left:0;top:4856px;width:1920px;height:1968px;filter:blur(2.85px)}
-#gray{left:0;top:4457px;width:1920px;height:978px;background:#e6e6e6}
-#leds{left:1417px;top:4531px;width:425px;height:207px;filter:blur(6.48px)}
+#gray{left:0;top:4457px;width:1920px;height:978px;background:#ebebe8}
 .rv{will-change:transform,opacity;opacity:0}
-.h3{font-weight:700;font-size:32.42px;line-height:1.5;white-space:nowrap}
-.lt{font-weight:300;font-size:29.18px;line-height:1.5}
-.num{width:104px;height:42px;border-radius:42px;background:#000;color:#fff;font:700 29.18px/42px Poppins,system-ui,sans-serif;text-align:center}
+.h3{font-weight:700;font-size:25px;line-height:1.5;white-space:nowrap}
+.lt{font-weight:300;font-size:24.5px;line-height:1.5;color:#111}
+.num{font-weight:700;font-size:25px;line-height:1.5}
 .who{will-change:transform}
 #why{left:678px;width:564px;font-weight:400;font-size:17.78px;letter-spacing:.09em;line-height:1.5;text-align:justify;text-align-last:justify;will-change:top}
-#ask{left:361px;top:7019px;width:1198px;font-weight:700;font-size:36.11px;letter-spacing:.09em;line-height:1.5;text-align:justify;text-align-last:justify}
-#logo2{left:594px;top:7890px;width:732.25px;height:259.94px;overflow:visible}
+#sub{left:0;top:6350px;width:1920px;height:1080px;overflow:hidden;pointer-events:none;will-change:transform}
+#subImg{position:absolute;left:0;top:294px;width:620px;height:413px;object-fit:cover;display:block;will-change:transform}
+.subT{position:absolute;left:0;top:317px;width:500px;font-weight:300;font-size:25px;line-height:2;letter-spacing:.3em;color:#111;will-change:transform}
+.subT span{display:block;white-space:nowrap}
+.subT span.j{text-align:justify;text-align-last:justify;white-space:normal}
+#subW{color:#fff}
+#blk{left:0;top:9251px;width:1920px;height:1080px;background:#000;overflow:hidden}
+#bdots{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.bk{color:#fff;width:300px}
+.bk b{display:block;font-weight:700;font-size:25px;line-height:1.5}
+.bk span{display:block;margin-top:6px;font-weight:300;font-size:25px;line-height:1.36}
+#ask{left:361px;top:7470px;width:1198px;font-weight:700;font-size:36.11px;letter-spacing:.09em;line-height:1.5;text-align:justify;text-align-last:justify}
+#logo2{left:594px;top:8341px;width:732.25px;height:259.94px;overflow:visible}
 #logo2 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
 #logo2.on circle{animation:pop2 .8s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
 #logo2 .halo{transform-box:view-box;transform-origin:565px 130px}
@@ -73,18 +85,18 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 @keyframes pop2{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes radar{0%,100%{transform:scale(.965)}50%{transform:scale(1.055)}}
 @keyframes echo{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.45);opacity:0}}
-#tag{left:591px;top:8123px;width:420px;font-size:38.84px;line-height:45.3px;letter-spacing:0}
+#tag{left:591px;top:8574px;width:420px;font-size:38.84px;line-height:45.3px;letter-spacing:0}
 #tag span{font-weight:300}#tag b{font-weight:700}
 @media (prefers-reduced-motion:reduce){#logo2 .halo{animation:none!important}}
 /* 03 · recorrido */
-#ruta{left:0;top:8800px;width:1920px;height:1080px;background:#eeeef1}
-#rutaBox{left:24px;top:9635px;width:552px;height:226px;border-radius:16px;background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(40,40,90,.06);opacity:0;will-change:transform,opacity}
-#rutaTxt{left:41px;top:9662px;width:560px;font-weight:400;font-size:23px;line-height:27px;letter-spacing:0;color:#000}
+#ruta{left:0;top:10331px;width:1920px;height:1080px;background:#eeeef1}
+#rutaBox{left:24px;top:11166px;width:552px;height:226px;border-radius:16px;background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(40,40,90,.06);opacity:0;will-change:transform,opacity}
+#rutaTxt{left:41px;top:11193px;width:560px;font-weight:400;font-size:23px;line-height:27px;letter-spacing:0;color:#000}
 #rutaTxt .ln{display:block;overflow:hidden;padding-bottom:2px}
 #rutaTxt .ln>span{display:block;white-space:nowrap;transform:translateY(110%);will-change:transform}
-#actores{left:0;top:9880px;width:1920px;height:1080px;background:#3333fb;object-fit:cover;display:block}
+#actores{left:0;top:11411px;width:1920px;height:1080px;background:#3333fb;object-fit:cover;display:block}
 /* vidrio con el logo-radar sobre el mapa */
-#rGlass{left:0;top:8800px;width:1920px;height:1080px;overflow:hidden;pointer-events:none}
+#rGlass{left:0;top:10331px;width:1920px;height:1080px;overflow:hidden;pointer-events:none}
 #rGlass .g{position:absolute;inset:0;background:rgba(236,236,242,.38);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transform:translateY(100%);will-change:transform}
 #ring{position:absolute;left:779px;top:359px;width:362px;height:362px;overflow:visible}
 #ring circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
@@ -95,7 +107,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #ring.live .halo.echo{animation:echo 2.6s ease-out infinite}
 #ring .halo.echo circle{transform:none;animation:none}
 /* 05 · esquema de la app */
-#s3{left:0;top:10960px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s3{left:0;top:12491px;width:1920px;height:1080px;background:#fff;overflow:hidden}
 #s3 h2{position:absolute;left:0;top:88px;width:1920px;text-align:center;font-weight:700;font-size:62px;line-height:66px;letter-spacing:-.01em;color:#0b0b0f}
 #s3 h2 .ln{display:block;overflow:hidden;padding-bottom:6px}
 #s3 h2 .ln>span{display:block;transform:translateY(105%);will-change:transform}
@@ -110,10 +122,10 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .feat p{font-weight:400;font-size:19.5px;line-height:29px;margin-top:10px;color:#3a3a44}
 .feat.red .nn{color:#e8141c}.feat.blu .nn{color:#2b2bf0}
 /* 06 · video vertical de la app sobre un fondo que copia su color */
-#s4{left:0;top:12040px;width:1920px;height:1080px;background:#3c2df4;overflow:hidden}
+#s4{left:0;top:13571px;width:1920px;height:1080px;background:#3c2df4;overflow:hidden}
 #app3d{position:absolute;left:656px;top:0;width:608px;height:1080px;display:block;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 /* 07 · el sistema desktop */
-#s5{left:0;top:13120px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s5{left:0;top:14651px;width:1920px;height:1080px;background:#fff;overflow:hidden}
 .s5t{position:absolute;left:98px;opacity:0}
 #s5 h2.s5t{top:120px;font-weight:700;font-size:34px;letter-spacing:.04em;line-height:1.2}
 #s5 p.s5t{top:178px;width:880px;font-weight:300;font-size:36px;line-height:1.42}
@@ -131,7 +143,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .wt .io{position:absolute;right:0;top:58px;display:flex;align-items:center;gap:14px;font-weight:300;font-size:30px;color:#555}
 .wt .io em{font-style:normal;display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;font-weight:700;font-size:19px;color:#fff;margin-right:22px}
 /* 08 · afiche (web pública) */
-#s6{left:0;top:14200px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s6{left:0;top:15731px;width:1920px;height:1080px;background:#fff;overflow:hidden}
 #afiche{position:absolute;left:0;top:0;width:800px;height:auto;transform-origin:0 0;opacity:0;will-change:transform,opacity}
 #afTxt{position:absolute;left:0;top:0;width:860px;opacity:0;will-change:transform,opacity}
 #afTxt h3{display:flex;align-items:center;gap:18px;font-weight:700;font-size:31px;letter-spacing:.04em}
@@ -139,7 +151,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #afTxt p{margin:12px 0 0 38px;font-weight:400;font-size:27px;line-height:45px;color:#111}
 #afTxt .lk{margin:14px 0 0 38px;font-weight:400;font-size:27px;color:#ef2b2b}
 /* 09 · sistema físico */
-#s7{left:0;top:15280px;width:1920px;height:1080px;background:#e7e7e7;overflow:hidden}
+#s7{left:0;top:16811px;width:1920px;height:1080px;background:#e7e7e7;overflow:hidden}
 #fHalf{position:absolute;left:0;top:0;width:1920px;height:1225px;will-change:opacity}
 .f7i{position:absolute;opacity:0;will-change:opacity,transform}
 #f7h{left:126px;top:40px;font-weight:300;font-size:76px;line-height:73px;letter-spacing:-.01em}
@@ -173,7 +185,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .dl{position:absolute;font-weight:300;font-size:28px;color:#222;white-space:nowrap}
 .dl.r{transform:translate(-50%,-50%) rotate(-90deg)}
 /* 10 · mapa con las piezas */
-#s8{left:0;top:16360px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s8{left:0;top:17891px;width:1920px;height:1080px;background:#fff;overflow:hidden}
 #mapaP{position:absolute;left:370px;top:208px;width:1180px;height:664px;display:block;background:#fff}
 .m8{position:absolute;opacity:0;will-change:opacity,transform}
 .m8 h3{font-weight:700;font-size:22px;letter-spacing:.04em;color:#111}
@@ -190,7 +202,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .m8 .bl i{width:8px;height:8px;border-radius:50%;background:#2b2bf0}
 .m8 .foot{margin-top:12px;font-weight:300;font-size:18.5px;line-height:27px;color:#666;opacity:0}
 /* 11 · cierre */
-#s9{left:0;top:17440px;width:1920px;height:1080px;background:#1135fd;overflow:hidden}
+#s9{left:0;top:18971px;width:1920px;height:1080px;background:#1135fd;overflow:hidden}
 #ring2{position:absolute;left:779px;top:359px;width:362px;height:362px;overflow:visible;filter:blur(.8px) drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 14px rgba(190,205,255,.5))}
 #ring2 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
 #ring2.on circle{animation:pop2 .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
@@ -199,7 +211,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #ring2 .halo.echo{opacity:0}
 #ring2.live .halo.echo{animation:echo 2.6s ease-out infinite}
 #ring2 .halo.echo circle{transform:none;animation:none}
-#s10{left:0;top:18520px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s10{left:0;top:20051px;width:1920px;height:1080px;background:#fff;overflow:hidden}
 #logo3{position:absolute;left:594px;top:370px;width:732.25px;height:259.94px;overflow:visible}
 #logo3 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
 #logo3.on circle{animation:pop2 .8s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
@@ -224,13 +236,11 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
     <div id="blue" class="abs"></div>
     <svg id="logo" class="abs" viewBox="0 0 732.25 259.94" aria-label="Event on"></svg>
     <canvas id="circle" class="abs"></canvas>
-    <canvas id="f1" class="abs field"></canvas>
-    <canvas id="f2" class="abs field"></canvas>
-    <div id="pill" class="abs">01</div>
-    <div id="titleWrap" class="abs"><h2 id="title">Territorio testigo</h2></div>
+    <div id="tFrame" class="abs" aria-hidden="true"></div>
+    <canvas id="tdots" class="abs" aria-hidden="true"></canvas>
     <img id="map" class="abs" src="assets/mapa.jpg" alt="Mapa de Belgrano y Núñez con el Estadio Monumental marcado en azul">
-    <div id="placeW" class="abs place"><span>Belgrano y</span><b>Núñez</b></div>
-    <div id="placeK" class="abs place" aria-hidden="true"><span>Belgrano y</span><b>Núñez</b></div>
+    <h2 id="placeW" class="abs place"><b>Territorio testigo</b><span>Belgrano y Núñez</span></h2>
+    <div id="placeK" class="abs place" aria-hidden="true"><b>Territorio testigo</b><span>Belgrano y Núñez</span></div>
     <div id="glassClip" class="abs">
       <div id="glass"></div>
       <div class="card" style="left:457px"><div class="k">Población de Núñez</div><div class="n" data-v="53000">53.000</div><div class="u">personas</div></div>
@@ -243,24 +253,28 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
     </div>
     <canvas id="half" class="abs"></canvas>
     <div id="gray" class="abs"></div>
-    <canvas id="leds" class="abs"></canvas>
-    <h2 class="abs h3 rv" data-y="4564" data-d="0" style="left:98px;top:4564px">ESCUCHAMOS A LOS ACTORES</h2>
-    <p class="abs lt rv" data-y="4613" data-d="60" style="left:98px;top:4613px;width:616px">Para conocer cómo se vive la convivencia con los eventos masivos, realizamos</p>
-    <div class="abs num rv" data-y="5034" data-d="0" style="left:98px;top:5034px">01</div>
-    <div class="abs h3 rv" data-y="5089" data-d="40" style="left:98px;top:5089px">ENTREVISTAS</div>
-    <p class="abs lt rv" data-y="5151" data-d="80" style="left:98px;top:5151px;width:447px">para comprender cómo impactan los eventos masivos en su vida cotidiana</p>
-    <div class="abs num rv" data-y="5034" data-d="90" style="left:730px;top:5034px">02</div>
-    <div class="abs h3 rv" data-y="5089" data-d="130" style="left:730px;top:5089px">ENCUESTAS</div>
-    <p class="abs lt rv" data-y="5151" data-d="170" style="left:730px;top:5151px;width:447px">Para ampliar el alcance y conocer la experiencia de más personas además de las entrevistadas</p>
-    <div class="abs num rv" data-y="5034" data-d="180" style="left:1359px;top:5034px">03</div>
-    <div class="abs h3 rv" data-y="5089" data-d="220" style="left:1359px;top:5089px">CHARLA CON EXPERTOS</div>
-    <p class="abs lt rv" data-y="5151" data-d="260" style="left:1363px;top:5151px;width:447px">Para entender mejor el problema y no quedarnos solo con nuestras observaciones</p>
+    <h2 class="abs h3 rv" data-y="4623" data-d="0" style="left:176px;top:4623px">Escuchamos a los actores</h2>
+    <p class="abs lt rv" data-y="4669" data-d="60" style="left:176px;top:4669px;width:590px">Para conocer cómo se vive la convivencia con los eventos masivos, realizamos</p>
+    <div class="abs num rv" data-y="4987" data-d="0" style="left:181px;top:4987px">01</div>
+    <div class="abs h3 rv" data-y="5033" data-d="40" style="left:176px;top:5033px">ENTREVISTAS</div>
+    <p class="abs lt rv" data-y="5093" data-d="80" style="left:176px;top:5093px;width:470px">para comprender cómo impactan los eventos masivos en su vida cotidiana</p>
+    <div class="abs num rv" data-y="4987" data-d="90" style="left:781px;top:4987px">02</div>
+    <div class="abs h3 rv" data-y="5033" data-d="130" style="left:779px;top:5033px">ENCUESTAS</div>
+    <p class="abs lt rv" data-y="5093" data-d="170" style="left:779px;top:5093px;width:470px">Para ampliar el alcance y conocer la experiencia de más personas además de las entrevistadas</p>
+    <div class="abs num rv" data-y="4987" data-d="180" style="left:1374px;top:4987px">03</div>
+    <div class="abs h3 rv" data-y="5033" data-d="220" style="left:1371px;top:5033px">CHARLA CON EXPERTOS</div>
+    <p class="abs lt rv" data-y="5093" data-d="260" style="left:1374px;top:5093px;width:430px">Para entender mejor el problema y no quedarnos solo con nuestras observaciones</p>
     <img id="who1" class="abs who" src="assets/persona1.svg" width="54" height="127" alt="" style="left:514px;top:5822px">
     <img id="who2" class="abs who" src="assets/persona2.svg" width="78" height="132" alt="" style="left:1285px;top:5986px">
     <p id="why" class="abs" style="top:5920px">La superposición de flujos durante eventos masivos genera conflictos de circulación que afectan de manera desigual a los distintos actores del territorio.</p>
-    <h2 id="ask" class="abs rv" data-y="7019" data-d="0">¿Cómo podemos anticipar, organizar y redistribuir los flujos para garantizar la convivencia entre los eventos masivos y la dinámica cotidiana del territorio?</h2>
+    <div id="sub" class="abs"><img id="subImg" src="assets/subte.webp" alt="Andén de subte con gente caminando en movimiento"><p id="subK" class="subT"><span class="j">Todos los días, miles</span><span class="j">de personas comparten</span><span>un mismo territorio.</span><span class="j">Distintos recorridos.</span><span class="j">Distintos horarios.</span><span>Distintas necesidades.</span></p><p id="subW" class="subT" aria-hidden="true"><span class="j">Todos los días, miles</span><span class="j">de personas comparten</span><span>un mismo territorio.</span><span class="j">Distintos recorridos.</span><span class="j">Distintos horarios.</span><span>Distintas necesidades.</span></p></div>
+    <h2 id="ask" class="abs rv" data-y="7470" data-d="0">¿Cómo podemos anticipar, organizar y redistribuir los flujos para garantizar la convivencia entre los eventos masivos y la dinámica cotidiana del territorio?</h2>
     <svg id="logo2" class="abs" viewBox="0 0 732.25 259.94" aria-label="Event on"></svg>
-    <p id="tag" class="abs rv" data-y="8123" data-d="0"><span>Adaptó tu camino,</span><br><b>no tus planes</b></p>
+    <p id="tag" class="abs rv" data-y="8574" data-d="0"><span>Adaptó tu camino,</span><br><b>no tus planes</b></p>
+    <section id="blk" class="abs" aria-label="Qué hace Eventon"><canvas id="bdots" aria-hidden="true"></canvas></section>
+    <div class="abs bk rv" data-y="9382" data-d="0" style="left:188px;top:9382px"><b>Personalizada</b><span>Filtra la información según tus necesidades, preferencias y considera tus rutinas.</span></div>
+    <div class="abs bk rv" data-y="9667" data-d="40" style="left:188px;top:9667px"><b>Alertas</b><span>Anticipa sobre cortes y desvíos previstos y avisa si hay cambios en tiempo real.</span></div>
+    <div class="abs bk rv" data-y="9926" data-d="80" style="left:188px;top:9926px"><b>Rutas optimizadas</b><span>Propone recorridos alternativos según las condiciones de circulación, e incluso planes para hacer mientras baja la congestión.</span></div>
     <canvas id="ruta" class="abs" role="img" aria-label="Recorrido de la línea 130 por Av. del Libertador hasta Libertador y Monroe, y luego 9 minutos caminando hasta la Universidad Torcuato Di Tella"></canvas>
     <div id="rutaBox" class="abs"></div>
     <p id="rutaTxt" class="abs"><span class="ln"><span>Eventon cruza el operativo de cada evento</span></span><span class="ln"><span>con el recorrido de quienes viven, trabajan o</span></span><span class="ln"><span>estudian en Núñez. Indica qué línea tomar,</span></span><span class="ln"><span>en qué parada bajar y por qué calles</span></span><span class="ln"><span>caminar hasta tu destino, para que el evento</span></span><span class="ln"><span>no interrumpa la vida cotidiana del barrio.</span></span></p>
@@ -397,23 +411,26 @@ const LEDS = parse("82,53,18.4;177,84,16.5;177,21,15.9;114,116,15.2;146,53,12.9;
 const CX = 960, CY = 1870;      // centro del círculo en el lienzo
 const BLUE_TOP = 1401;          // donde empieza el azul
 const MAP_TOP = 3376, MAP_H = 1081;
-const CONTENT = 19600;           // alto total del lienzo
+const CONTENT = 21131;           // alto total del lienzo
 const MORPH = 1100;             // scroll que dura la transformación en partículas
 const SPIN = 1000;              // scroll que dura el giro (media vuelta)
 const SPIN_DEG = 180;           // grados que gira con el scroll
 const IDLE_DEG = 3;             // giro lento automático, grados por segundo
 const GLASS = 1400;             // scroll que dura el vidrio + tarjetas
-const VID_TOP = 8800, VID = 4000, VID_PLAY = 2800; // recorrido del 130: arranque y scroll que dura
-const V2_TOP = 9880, V2 = 6500;     // video de actores: arranque y scroll que dura
-const S3_TOP = 10960, S3 = 2600;     // esquema de la app: arranque y scroll que dura
-const S4_TOP = 12040;                // video vertical de la app (se reproduce solo al llegar)
-const S5_TOP = 13120, S5 = 7000;     // el sistema desktop: arranque y scroll que dura
-const S6_TOP = 14200, S6 = 1800;     // afiche: arranque y scroll que dura
-const S7_TOP = 15280, S7 = 14000;
-const S8_TOP = 16360, S8 = 3800;     // mapa con las piezas: arranque y scroll que dura
-const S9_TOP = 17440, S9 = 900;      // cierre azul con la O
-const S10_TOP = 18520;               // cierre con el logo y la frase     // sistema físico: arranque y scroll que dura
-const PLACE_A = 2768, PLACE_B = 3454, PLACE_TOP = 310, PLACE_H = 190;
+const VID_TOP = 10331, VID = 4000, VID_PLAY = 2800; // recorrido del 130: arranque y scroll que dura
+const V2_TOP = 11411, V2 = 6500;     // video de actores: arranque y scroll que dura
+const S3_TOP = 12491, S3 = 2600;     // esquema de la app: arranque y scroll que dura
+const S4_TOP = 13571;                // video vertical de la app (se reproduce solo al llegar)
+const S5_TOP = 14651, S5 = 7000;     // el sistema desktop: arranque y scroll que dura
+const S6_TOP = 15731, S6 = 1800;     // afiche: arranque y scroll que dura
+const S7_TOP = 16811, S7 = 14000;
+const S8_TOP = 17891, S8 = 3800;     // mapa con las piezas: arranque y scroll que dura
+const S9_TOP = 18971, S9 = 900;      // cierre azul con la O
+const S10_TOP = 20051;               // cierre con el logo y la frase     // sistema físico: arranque y scroll que dura
+const PLACE_A = 3151, PLACE_B = 4231, PLACE_TOP = 855, PLACE_H = 150;
+const T_TOP = 2096, B_TOP = 9251, SUB_TOP = 6350, SUB = 2000;   // territorio (puntos), bloque negro, subte
+const TDOT = parse("1596,174,16.1;1622,174,15.8;1648,174,16.1;1676,174,15.0;1702,174,14.4;1728,174,13.8;1755,174,16.6;1781,174,16.6;1807,174,15.0;1888,174,16.6;1466,176,11.4;1492,176,12.1;1520,176,13.8;1546,176,13.1;1572,176,14.1;1834,174,11.4;1860,174,11.7;1914,174,11.0;1912,202,15.8;1282,202,11.7;1309,202,13.1;1335,202,13.1;1361,202,12.8;1439,203,14.7;1492,202,12.5;1520,203,13.4;1546,203,13.8;1572,203,14.4;1596,203,15.2;1624,203,14.4;1650,203,14.4;1676,202,13.4;1702,202,13.4;1728,202,13.8;1755,202,14.4;1781,203,15.2;1808,203,16.3;1836,203,15.2;1860,202,12.8;1888,200,11.4;1256,228,17.4;1179,228,12.5;1205,228,12.8;1231,228,13.4;1282,229,16.3;1309,229,16.6;1335,229,15.5;1387,228,12.5;1413,229,16.6;1492,230,16.6;1598,229,14.7;1624,229,13.8;1650,229,14.4;1676,229,13.8;1702,229,13.8;1728,229,13.4;1756,228,12.8;1782,228,13.4;1808,228,14.4;1836,229,15.0;1860,228,13.4;1361,229,12.1;1466,229,11.7;1520,230,13.1;1546,230,13.4;1572,230,13.8;1888,229,11.0;1178,256,17.1;1492,256,16.3;1624,255,14.1;1650,255,14.1;1702,255,14.1;1782,255,14.4;1807,255,15.2;1836,255,16.1;1862,255,15.2;1888,255,16.6;1126,256,11.4;1283,255,12.1;1335,256,12.5;1361,256,12.8;1387,256,13.4;1413,256,13.4;1439,256,13.4;1465,256,12.5;1518,256,14.7;1544,256,14.7;1572,256,14.1;1596,256,14.4;1676,256,13.4;1728,256,13.1;1755,256,13.4;1914,255,11.7;1862,281,15.5;1888,282,16.8;1912,282,15.8;1101,282,13.8;1126,282,11.7;1152,282,12.1;1361,282,13.4;1387,282,13.4;1413,282,13.4;1439,282,13.8;1465,282,13.8;1492,284,16.1;1518,284,15.0;1544,284,15.0;1572,284,14.4;1596,284,15.0;1622,284,15.0;1650,284,14.4;1676,282,14.1;1702,282,13.8;1728,282,13.8;1755,282,14.1;1782,282,13.8;1808,282,14.1;1834,282,14.4;1912,308,16.1;1075,310,15.0;1335,311,17.8;1413,310,13.4;1439,310,13.4;1465,310,14.7;1492,310,15.8;1518,310,14.4;1546,310,14.1;1572,310,14.7;1596,310,15.2;1622,310,15.2;1648,310,15.2;1676,310,15.0;1702,310,15.0;1728,310,13.8;1755,310,14.4;1782,310,14.1;1808,310,14.7;1834,310,13.8;1860,310,14.4;1888,310,16.6;1126,310,11.7;1361,310,12.1;1387,311,12.8;1309,337,18.1;1492,336,15.0;1518,336,14.7;1570,336,15.5;1596,336,15.8;1622,336,16.3;1650,337,17.1;1676,337,17.1;1703,337,16.3;1728,336,14.4;1756,336,13.4;1782,336,13.8;1808,336,14.4;1860,336,13.8;1888,336,16.8;1912,336,15.5;1049,337,13.4;1074,337,11.7;1100,337,11.4;1126,337,11.7;1152,336,10.2;1335,337,10.6;1361,337,12.1;1387,337,12.8;1413,337,13.4;1439,337,13.4;1465,337,14.1;1544,337,14.7;1834,337,13.8;1256,363,18.1;1283,363,17.8;1466,363,16.1;1570,363,16.3;1596,363,16.6;1624,363,17.4;1650,363,17.4;1676,363,17.4;1703,363,17.1;1729,363,16.8;1755,363,16.6;1862,362,15.5;1888,363,16.8;1912,363,15.0;1049,363,11.7;1074,363,11.7;1361,363,11.7;1387,363,12.8;1413,363,13.8;1439,364,15.5;1492,364,15.8;1518,364,15.2;1544,364,15.8;1782,363,14.1;1808,363,14.7;1834,363,14.1;998,364,11.0;1100,364,11.4;1152,364,10.6;1676,389,17.6;1808,389,17.6;890,389,13.1;1205,390,17.8;1230,390,15.5;1361,390,14.7;1387,390,17.1;1413,390,17.6;1439,390,16.8;1466,390,16.6;1492,390,16.6;1518,390,16.6;1544,390,16.8;1572,390,16.8;1596,390,17.1;1624,390,17.4;1650,390,17.4;1703,390,16.8;1729,390,16.6;1755,390,16.8;1781,390,16.6;1836,390,15.2;1860,389,13.8;1886,389,13.4;1912,389,13.1;918,390,11.4;1048,390,11.4;1075,390,11.7;1100,390,11.4;1126,390,11.7;1152,390,11.4;1178,390,11.7;1309,390,11.7;1335,390,12.1;1152,418,16.6;1361,418,17.1;1387,418,17.4;1413,418,17.8;1439,418,17.4;1466,418,17.1;1492,418,17.4;1518,418,17.1;1544,418,17.6;1570,418,17.4;1598,418,17.4;1624,418,17.4;1650,418,17.6;1676,418,17.8;1703,418,16.8;1729,418,17.1;1755,418,17.4;1781,418,17.1;1807,416,15.5;866,418,11.4;892,418,11.7;918,418,11.7;944,418,11.4;971,418,12.1;997,418,10.6;1023,418,10.6;1049,418,12.1;1074,418,11.7;1100,418,11.7;1126,418,12.5;1179,418,14.1;1283,418,13.1;1309,418,13.8;1335,418,14.7;1834,418,13.4;1860,418,12.8;1888,416,11.4;1256,419,11.0;1126,444,17.1;1361,444,16.8;1387,444,17.6;1413,444,17.1;1439,444,17.4;1466,444,17.1;1492,444,17.1;1518,444,17.4;1544,444,17.4;1570,444,17.4;1596,444,17.1;1624,444,17.6;1650,444,17.4;1676,444,17.6;1703,444,16.6;1729,444,17.4;1755,444,17.4;1781,444,17.4;1049,444,12.1;1231,444,12.5;1257,445,14.1;1283,445,15.2;1309,445,16.8;1335,445,16.8;1808,444,13.1;1862,444,11.7;918,445,11.7;944,445,11.7;971,445,12.5;997,445,12.1;1023,445,12.1;1075,445,12.5;1101,445,12.1;1204,445,11.0;1836,445,11.4;1888,445,11.0;1100,472,16.6;1230,471,15.2;1256,472,16.8;1282,472,17.4;1309,472,17.6;1335,472,18.1;1361,471,17.6;1387,471,17.4;1413,472,18.1;1439,472,17.8;1466,472,17.4;1492,472,17.4;1518,472,17.1;1546,472,17.6;1572,471,17.1;1598,471,17.1;1624,472,17.4;1650,471,17.1;1676,471,17.6;1703,472,16.8;1729,471,16.6;1755,471,15.2;866,472,11.7;892,471,11.0;918,472,11.4;944,472,12.1;971,472,13.4;997,472,14.1;1023,472,14.1;1049,472,13.1;1075,472,13.4;1152,471,11.0;1178,472,11.7;1205,472,13.4;1782,472,13.4;1808,472,12.5;1834,472,12.1;1860,471,11.7;1888,471,11.4;1914,471,11.0;1230,498,16.8;1256,498,17.1;1282,498,17.1;1309,498,17.8;1335,498,17.8;1361,498,17.6;1387,498,18.1;1413,498,18.1;1439,498,17.6;1465,498,17.4;1492,498,17.6;1518,498,17.4;1544,498,17.8;1572,498,17.6;1598,498,17.4;1624,498,18.1;1650,498,17.8;1676,498,17.6;1703,498,16.8;1729,497,16.3;1755,498,17.1;838,498,11.7;866,498,11.7;971,498,12.8;997,500,15.0;1023,498,13.8;1049,498,14.1;1074,498,15.0;1101,498,13.1;1126,498,12.1;1152,498,14.7;1178,498,15.0;1204,498,15.2;1808,498,13.1;1834,498,12.5;1860,498,12.1;1888,498,11.7;1914,498,11.4;1178,524,17.4;1205,524,17.8;1230,524,17.4;1256,524,17.4;1282,524,17.4;1309,524,18.3;1335,524,17.8;1361,524,18.1;1387,524,18.1;1413,524,18.1;1439,524,17.6;1466,524,17.6;1492,524,17.4;1518,524,17.4;1544,524,17.6;1570,524,17.6;1598,524,17.6;1624,524,17.6;1650,524,17.6;1676,524,17.8;1703,524,17.1;1729,524,17.1;1023,526,14.4;1049,524,13.1;1075,524,13.8;1126,526,16.1;1152,526,16.8;1754,524,13.4;1808,524,12.5;1834,524,12.5;1860,524,12.1;1914,524,12.1;838,526,11.7;866,526,11.7;892,526,10.6;1101,526,12.5;1781,526,11.7;1888,526,11.4;1048,552,16.3;1126,552,16.6;1153,552,17.4;1178,552,16.6;1205,553,18.1;1230,552,17.1;1256,552,17.1;1282,552,17.1;1309,553,17.6;1335,552,17.6;1361,552,17.4;1387,552,17.6;1413,553,18.1;1439,552,17.1;1466,553,17.1;1492,553,17.1;1518,552,16.6;1546,553,17.4;1570,553,17.1;1598,553,17.4;1624,553,17.4;1650,552,17.4;1676,553,17.6;1703,552,16.1;1912,552,13.4;838,552,11.7;866,552,11.7;892,552,11.4;1075,553,12.8;1101,553,13.4;1728,553,13.1;1755,552,11.7;1782,553,12.5;1808,553,12.5;1834,553,11.7;1860,552,11.7;1886,552,12.1;1049,579,17.4;1100,579,17.1;1126,579,17.8;1153,579,18.6;1178,579,18.1;1205,579,18.6;1230,579,17.4;1256,579,17.6;1282,579,17.1;1309,579,18.6;1335,579,17.8;1361,579,17.6;1387,579,17.8;1413,579,17.8;1439,579,17.8;1465,579,18.1;1492,579,17.8;1518,579,17.8;1544,579,17.8;1570,579,17.8;1598,579,18.3;1624,579,18.3;1650,579,18.1;1676,579,17.6;1702,579,15.5;838,579,12.5;866,579,11.4;892,579,11.7;1075,579,14.1;1728,579,13.8;1756,579,13.4;1782,579,14.1;1808,579,14.1;1834,579,13.4;1860,579,13.4;1886,579,14.1;1912,579,13.8;814,580,10.2;918,580,11.0;944,579,10.2;1100,605,17.1;1126,605,17.1;1205,605,18.1;1256,605,17.1;1309,605,17.8;1439,605,17.4;1466,605,17.1;1492,605,17.4;1546,605,17.6;1624,605,17.8;1703,605,17.1;1782,605,17.4;1049,606,17.4;1074,606,16.8;1153,606,17.6;1179,606,17.1;1230,606,17.1;1282,606,17.1;1335,606,17.8;1361,606,17.8;1387,606,17.8;1413,606,18.1;1518,606,16.8;1570,606,16.8;1598,606,17.1;1650,606,17.6;1676,606,17.8;1729,606,16.8;1755,606,16.8;1808,606,17.8;1834,606,17.1;1860,606,17.1;1888,606,16.6;1912,606,14.4;814,606,11.4;838,606,11.7;866,606,11.4;892,606,11.4;918,606,11.4;970,606,11.0;1049,633,17.6;1074,633,17.1;1100,633,17.6;1126,633,17.6;1153,633,18.1;1178,633,17.4;1205,633,18.6;1231,633,17.6;1256,633,17.8;1282,633,17.8;1309,633,18.1;1335,633,17.8;1361,633,17.6;1387,633,18.3;1413,633,18.3;1439,633,17.8;1465,633,17.6;1492,633,17.8;1518,633,17.4;1544,633,17.6;1570,633,17.4;1596,633,17.4;1624,633,17.8;1650,633,17.8;1676,633,17.8;1703,633,17.4;1729,633,17.8;1755,633,17.6;1782,633,17.6;1808,633,17.8;1834,633,18.1;1860,633,17.6;1888,633,17.4;1912,632,14.7;814,633,12.1;838,633,12.1;866,633,11.4;892,633,11.7;918,632,11.0;944,632,11.0;970,632,11.0;1048,659,17.1;1074,659,17.1;1100,659,17.6;1126,659,17.8;1153,659,18.6;1178,659,17.6;1205,659,18.3;1230,659,17.6;1256,659,17.6;1282,659,17.4;1309,659,18.1;1335,659,18.3;1361,659,18.3;1387,659,18.1;1413,659,18.1;1439,659,18.1;1466,659,17.6;1492,659,17.8;1518,659,17.6;1546,659,17.8;1572,659,17.8;1598,659,17.8;1624,659,17.8;1650,659,18.3;1676,659,17.8;1703,659,17.4;1729,659,17.6;1755,659,17.8;1782,659,17.8;1808,659,18.3;1834,659,18.1;1860,659,17.8;1888,659,17.8;1912,659,16.1;838,659,12.8;866,659,11.7;892,659,12.1;918,659,11.7;944,659,11.7;970,659,11.7;996,659,11.0;1048,687,16.6;1075,687,15.0;1100,688,17.6;1126,688,17.4;1153,687,17.4;1178,688,17.1;1205,688,17.8;1230,688,17.1;1256,688,17.4;1282,687,17.1;1309,688,17.8;1335,688,18.1;1361,688,17.6;1387,688,17.6;1413,688,18.3;1439,688,17.8;1465,688,17.6;1492,688,17.4;1518,688,17.1;1544,688,17.4;1572,687,17.1;1598,688,17.6;1624,688,17.6;1650,688,17.6;1676,688,18.3;1702,688,18.1;1729,688,17.6;1755,688,17.1;1782,688,17.6;1808,688,17.8;1834,688,18.1;1860,688,17.8;1886,688,17.4;1912,687,15.5;814,687,11.0;838,687,12.1;866,687,11.7;892,687,11.4;918,687,11.7;944,687,11.7;971,687,12.1;996,687,11.4;1049,714,17.4;1100,714,17.1;1126,714,17.4;1153,714,17.6;1178,714,16.6;1205,713,14.7;1230,713,15.5;1256,713,15.5;1283,714,15.8;1308,714,17.1;1335,714,17.8;1361,714,17.6;1387,714,17.8;1413,714,17.8;1439,714,17.4;1465,714,17.4;1492,714,17.6;1518,714,17.6;1546,714,17.4;1572,714,17.6;1598,714,17.6;1624,714,18.3;1650,714,17.8;1676,714,17.6;1703,714,17.1;1729,714,17.4;1755,714,18.1;1782,714,17.8;1808,714,17.6;1834,714,17.6;1860,714,17.6;1888,714,17.6;1912,714,16.1;814,714,12.1;838,714,12.8;864,714,12.1;892,714,11.7;918,714,11.7;944,714,11.7;970,714,12.1;997,714,13.1;1022,714,11.0;1075,714,14.1;1100,740,17.4;1126,740,17.4;1152,740,17.4;1335,740,17.1;1361,740,17.4;1387,740,18.1;1413,740,18.3;1439,740,17.1;1465,740,17.6;1492,740,17.4;1518,740,17.1;1546,740,17.4;1570,740,17.4;1596,740,17.4;1624,740,17.6;1650,740,17.8;1676,740,17.8;1703,740,17.4;1729,740,17.6;1755,740,17.4;1782,740,17.6;1808,740,18.1;1834,740,17.1;1860,740,17.8;1888,740,17.1;1912,740,16.1;838,740,12.8;866,740,12.1;892,740,11.7;971,740,13.4;997,740,13.8;1023,740,13.1;1048,741,16.1;1074,741,16.1;1178,741,15.5;1204,741,15.8;1230,741,15.8;1256,741,15.8;1282,741,15.2;1308,741,15.8;814,741,11.7;918,741,11.7;945,741,12.1;1703,766,17.1;971,767,14.1;997,767,15.0;1023,767,13.4;1048,767,16.1;1074,767,16.1;1100,767,16.8;1126,767,16.8;1153,767,17.1;1178,767,15.8;1204,767,15.2;1230,767,15.2;1256,767,15.8;1282,767,15.5;1309,767,15.0;1335,767,15.0;1361,767,16.6;1387,767,17.4;1413,767,17.4;1439,767,17.1;1465,767,17.1;1492,767,17.1;1518,767,16.6;1544,767,16.6;1570,767,16.6;1596,767,16.6;1624,767,16.8;1650,767,17.6;1676,767,17.6;1729,767,17.1;1755,767,16.6;1782,767,17.1;1808,767,17.6;1834,767,17.1;1860,767,17.1;1888,767,16.6;1912,767,15.5;814,767,11.0;838,767,12.1;864,769,12.8;892,767,11.7;918,767,11.7;944,767,11.7;1023,793,14.1;1049,795,16.6;1074,795,16.8;1100,795,17.1;1126,795,17.6;1152,795,17.6;1178,795,17.6;1204,795,16.6;1230,793,15.8;1256,793,16.1;1283,793,15.2;1308,793,15.8;1335,793,15.2;1360,793,15.5;1387,795,17.1;1413,795,17.6;1439,795,17.8;1465,795,17.6;1492,795,17.4;1518,795,17.4;1544,795,17.4;1570,795,17.4;1598,795,17.6;1624,795,17.8;1650,795,17.8;1676,795,17.6;1702,795,17.4;1729,795,17.4;1755,795,17.6;1782,795,17.8;1808,795,17.4;1834,795,17.8;1860,795,18.1;1888,795,17.4;1912,795,16.1;814,795,11.7;838,795,12.8;866,795,12.5;892,795,12.1;918,795,12.5;945,795,12.5;971,795,13.1;997,795,13.8;1100,821,16.8;1126,821,17.6;1153,821,18.3;1178,821,17.4;1205,821,18.1;1230,821,17.1;1256,821,17.1;1282,821,16.3;1413,821,17.4;1439,821,17.4;1465,821,17.6;1492,821,17.6;1518,821,17.6;1546,821,17.6;1570,821,17.4;1596,821,17.4;1624,821,17.8;1650,821,17.6;1676,821,17.4;1703,821,17.4;1729,821,16.8;1755,821,17.6;1782,821,17.8;1808,821,17.8;1860,821,17.6;1888,821,17.1;1912,821,16.1;814,821,11.7;838,821,13.1;892,821,12.5;918,821,12.5;944,821,12.5;971,821,13.4;997,821,13.4;1023,821,13.4;1049,822,15.2;1074,822,16.8;1308,822,15.8;1335,822,15.0;1360,822,16.1;1387,822,16.6;1834,822,17.1;866,822,11.7;1023,848,12.8;1049,848,14.7;1074,848,16.8;1101,848,14.7;1126,848,16.8;1153,848,17.4;1178,848,16.6;1205,849,18.1;1230,848,16.8;1256,848,17.1;1282,848,16.8;1308,848,16.3;1335,848,15.0;1361,848,15.0;1387,848,15.8;1413,848,16.8;1439,848,16.8;1466,848,16.8;1492,848,17.1;1518,848,16.6;1544,848,16.6;1570,848,16.6;1596,848,16.6;1624,848,17.1;1650,848,17.4;1676,848,17.6;1702,848,16.8;1729,848,16.8;1755,848,16.6;1782,848,17.1;1808,848,17.6;1834,848,17.1;1860,848,17.6;1888,848,16.6;1912,848,15.5;814,848,11.0;838,848,12.5;864,848,12.1;892,848,11.7;918,848,11.7;944,848,11.7;971,848,12.5;997,848,12.8;1074,875,17.1;1101,874,14.7;1126,874,16.1;1153,875,17.4;1178,875,17.4;1205,875,18.1;1230,875,16.8;1256,875,17.1;1282,875,17.4;1309,875,17.6;1334,874,16.1;1360,874,16.1;1387,874,16.3;1413,874,16.6;1439,875,16.8;1466,875,17.4;1492,875,17.4;1518,875,17.1;1546,875,17.6;1570,875,17.1;1596,875,17.4;1624,875,17.4;1650,875,17.8;1676,875,17.8;1703,875,17.4;1729,875,17.4;1755,875,17.4;1782,875,17.6;1808,875,17.8;1834,875,17.6;1860,875,17.6;1888,875,17.1;1912,875,15.8;814,874,11.0;838,874,12.1;866,875,12.1;892,875,11.7;918,874,11.4;944,874,11.4;971,875,12.8;997,875,12.8;1023,875,12.1;1049,875,13.1;1074,901,17.1;1153,901,18.1;1178,901,17.4;1205,901,18.1;1230,901,17.1;1256,901,17.6;1282,901,17.1;1309,901,17.8;1335,901,16.8;1360,900,15.5;1387,900,16.1;1414,901,16.1;1438,901,16.8;1465,901,17.6;1492,901,17.6;1518,901,17.8;1544,901,17.6;1570,901,17.8;1598,901,18.1;1624,901,17.8;1650,901,17.8;1676,901,17.8;1702,901,17.6;1729,901,17.4;1755,901,17.8;1782,901,17.8;1808,901,17.8;1834,901,18.1;1860,901,17.6;1888,901,17.4;1912,901,15.8;814,901,11.0;838,901,12.5;866,901,11.7;892,901,11.4;918,901,11.7;944,901,11.7;971,901,12.8;997,901,12.8;1022,901,12.5;1049,901,13.1;1101,901,14.1;1126,902,15.8;1153,927,17.8;1178,927,17.4;1205,927,18.1;1230,927,17.1;1256,927,17.1;1282,927,16.8;1309,927,17.6;1466,927,17.1;1492,927,17.1;1518,927,17.4;1544,927,17.4;1572,927,17.6;1624,927,17.8;1650,927,17.8;1676,927,18.1;1703,927,17.4;1729,927,17.4;1755,927,17.4;1782,927,17.6;1808,927,18.1;1834,927,17.4;1860,927,17.4;1888,927,17.1;1912,927,16.1;838,927,12.5;944,927,11.7;971,927,12.1;997,927,12.5;1023,927,12.1;1049,927,12.8;1074,928,16.8;1101,927,12.8;1126,928,15.8;1335,928,15.0;1361,928,15.0;1386,928,16.1;1414,928,16.1;1439,928,16.1;1598,928,17.1;814,928,11.4;866,928,11.4;892,928,11.4;918,928,11.4;1075,954,17.4;1126,954,16.6;1152,954,16.8;1178,954,16.6;1205,954,17.6;1230,954,15.5;1256,954,15.8;1283,954,15.2;1309,954,17.4;1334,954,15.2;1361,954,15.0;1387,954,15.0;1414,954,15.2;1440,954,15.5;1466,954,17.1;1492,954,16.6;1518,954,16.6;1546,954,16.8;1570,954,16.8;1596,954,16.8;1624,956,17.4;1650,954,17.4;1676,956,17.8;1703,956,17.1;1729,954,17.1;1755,956,16.8;1782,956,17.4;1808,954,17.6;1834,954,17.6;1860,954,17.1;1888,954,16.6;1912,954,15.5;814,954,11.0;838,954,11.7;866,954,11.7;892,954,11.4;918,954,11.7;944,954,11.7;971,954,12.5;997,954,12.1;1022,954,11.4;1049,954,12.5;1101,954,12.5;1126,982,17.4;1153,982,18.1;1178,982,17.4;1204,980,15.5;1230,980,15.5;1256,980,15.8;1283,980,15.0;1309,982,17.6;1335,980,15.2;1361,980,15.0;1386,980,15.2;1413,980,15.2;1439,980,15.0;1466,982,16.3;1492,982,17.4;1518,982,17.1;1544,982,17.4;1570,982,17.4;1598,982,17.6;1624,982,17.6;1650,982,17.8;1676,982,17.8;1702,982,17.8;1729,982,17.6;1755,982,17.6;1782,982,17.6;1808,982,17.6;1834,982,16.8;1912,982,15.2;814,980,11.0;840,982,11.7;866,982,12.1;892,982,11.7;918,982,12.1;944,982,12.1;970,982,12.5;997,982,12.8;1022,982,12.1;1048,982,11.7;1074,980,11.4;1101,982,13.8;1860,982,14.4;1888,982,14.7;1126,1008,18.1;1152,1008,18.1;1178,1008,18.1;1204,1008,16.3;1256,1008,16.3;1282,1008,15.0;1308,1008,16.3;1335,1008,17.6;1439,1008,16.1;1465,1008,17.4;1492,1008,17.6;1518,1008,17.8;1544,1008,17.6;1570,1008,17.8;1598,1008,17.6;1624,1008,18.3;1650,1008,18.1;1676,1008,17.6;1702,1008,17.1;1729,1008,17.6;1755,1008,17.8;1782,1008,18.3;1808,1008,18.1;1834,1008,17.1;1912,1008,15.5;840,1008,11.7;866,1008,11.7;892,1008,12.1;918,1008,11.7;944,1008,11.7;971,1008,12.8;997,1008,12.8;1023,1008,12.8;1048,1008,11.4;1101,1008,13.8;1230,1009,15.5;1361,1009,15.8;1386,1008,15.2;1413,1009,15.0;1860,1008,13.8;1888,1008,14.7;1100,1034,17.4;1126,1034,17.6;1153,1034,17.8;1178,1034,17.4;1335,1034,17.6;1466,1034,17.1;1492,1034,16.8;1544,1034,17.4;1570,1034,17.4;1596,1034,17.4;1624,1034,17.6;1650,1034,18.3;1676,1034,18.3;1703,1034,17.4;1729,1034,17.4;1755,1034,17.6;1782,1034,17.6;1808,1034,17.8;892,1034,11.7;918,1034,11.7;944,1034,12.1;970,1034,11.7;997,1034,12.5;1022,1034,11.4;1049,1035,14.7;1204,1035,15.8;1230,1035,15.5;1256,1035,15.5;1283,1035,15.0;1309,1035,15.0;1361,1035,14.7;1387,1035,14.7;1413,1035,15.2;1439,1035,15.5;1518,1035,16.6;1836,1035,15.2;1860,1034,13.8;1886,1035,14.4;1912,1035,14.1;840,1035,11.0;866,1035,11.4;1126,1060,17.1;1492,1060,16.8;1049,1061,14.7;1100,1061,16.8;1152,1061,16.6;1178,1061,16.6;1204,1061,15.2;1230,1061,15.8;1256,1061,15.5;1283,1061,15.0;1309,1061,15.0;1335,1061,15.0;1361,1061,16.6;1387,1061,15.0;1413,1061,15.0;1439,1061,15.0;1466,1061,16.6;1518,1061,16.6;1544,1061,16.3;1570,1061,16.6;1596,1061,16.6;1624,1061,17.1;1650,1061,17.4;1676,1061,17.6;1702,1061,17.4;1729,1061,16.8;1755,1061,16.6;1782,1061,17.1;1808,1060,13.1;1834,1061,13.8;1860,1060,12.8;1912,1061,13.8;866,1061,11.0;892,1061,11.0;918,1061,11.4;944,1061,11.7;971,1061,12.5;997,1061,11.7;1023,1061,11.7;1886,1062,13.4;1049,1087,15.0;1100,1088,17.4;1126,1088,17.6;1153,1088,18.1;1178,1088,17.4;1204,1087,16.3;1230,1087,16.3;1257,1087,15.0;1282,1087,15.5;1309,1087,15.0;1335,1087,14.7;1361,1087,15.2;1387,1087,16.8;1414,1087,15.2;1440,1087,15.8;1465,1088,17.1;1492,1088,17.4;1518,1088,17.4;1544,1088,17.1;1570,1088,17.1;1598,1088,17.6;1624,1088,17.4;1650,1088,17.6;1676,1088,17.8;1702,1088,17.4;1729,1088,17.4;1755,1088,17.4;1782,1088,17.4;1912,1087,14.1;944,1088,11.7;971,1088,12.5;996,1088,12.1;1023,1088,13.1;1075,1087,12.1;1808,1088,12.8;1834,1088,13.4;1860,1088,12.8;1886,1088,13.1;1100,1114,17.4;1126,1114,17.6;1153,1114,18.1;1178,1114,17.6;1205,1114,17.4;1230,1113,15.5;1282,1114,15.5;1308,1113,15.2;1387,1114,16.1;1414,1114,15.8;1438,1114,15.8;1466,1114,16.6;1492,1114,16.8;1518,1114,16.8;1544,1114,17.4;1570,1114,17.1;1598,1114,17.4;1624,1114,18.1;1650,1114,17.6;1676,1114,17.8;1702,1114,17.1;1729,1114,17.6;1755,1114,17.6;1782,1114,17.6;1912,1114,14.7;866,1114,11.7;944,1114,11.7;970,1114,11.7;996,1114,11.7;1023,1114,12.8;1048,1114,12.5;1256,1116,15.8;1335,1114,14.4;1361,1114,14.7;1808,1114,13.8;1834,1114,13.4;1860,1114,13.1;1886,1114,13.4;1100,1140,16.8;1126,1140,17.4;1153,1140,17.6;1178,1140,17.4;1570,1140,16.1;1596,1140,16.8;1622,1140,17.4;1648,1140,16.6;1676,1140,17.6;1702,1140,17.6;1729,1140,17.1;1755,1140,17.4;1782,1140,17.6;1048,1140,12.1;1075,1140,12.5;1204,1142,16.6;1230,1142,15.8;1256,1142,15.5;1283,1142,15.0;1308,1142,15.5;1335,1142,14.7;1360,1142,15.0;1387,1142,15.8;1414,1142,15.8;1439,1142,15.2;1466,1142,15.5;1492,1142,16.1;1518,1142,16.1;1544,1142,16.3;1808,1142,14.4;1834,1140,13.8;1860,1140,13.4;1886,1142,13.8;1912,1142,14.4;864,1142,11.7;944,1142,11.0;970,1142,11.0;996,1142,11.0;1022,1142,11.0;864,1168,13.4;1074,1168,16.6;1101,1166,12.5;1126,1168,16.6;1153,1168,16.8;1178,1168,16.6;1204,1168,15.8;1230,1168,15.5;1256,1168,15.2;1283,1168,15.2;1308,1168,15.2;1335,1168,15.0;1361,1168,15.0;1387,1168,15.0;1413,1168,15.0;1439,1168,15.0;1465,1168,15.0;1492,1168,15.8;1518,1168,15.5;1544,1168,15.8;1570,1168,15.8;1596,1168,15.2;1622,1168,15.5;1648,1168,15.0;1676,1168,14.7;1702,1168,15.0;1729,1168,16.6;1755,1168,16.6;1782,1168,16.8;1807,1168,15.2;1860,1168,12.8;1886,1168,14.1;1912,1168,14.1;838,1168,11.4;892,1168,11.0;1022,1168,11.0;1048,1168,11.4;1834,1169,13.1;864,1194,14.1;1074,1194,16.8;1126,1194,16.6;1153,1194,17.4;1178,1194,16.6;1204,1194,15.5;1230,1194,15.2;1256,1194,15.5;1283,1194,15.2;1309,1194,15.0;1334,1194,15.2;1361,1194,15.0;1386,1194,15.2;1413,1194,15.0;1439,1194,15.0;1465,1194,15.2;1492,1194,15.8;1518,1194,15.2;1544,1194,15.5;1572,1194,14.4;1596,1194,14.7;1622,1194,15.2;1650,1194,14.4;1702,1194,14.1;1729,1194,16.8;1755,1195,16.8;1782,1195,17.6;1808,1194,17.1;1886,1194,13.8;1912,1194,13.8;892,1194,11.4;918,1194,11.4;1023,1194,11.4;1048,1194,11.0;1100,1194,11.7;1676,1195,13.4;1834,1194,11.4;1862,1194,11.0;892,1220,16.8;1152,1221,17.4;1178,1221,17.4;1204,1220,16.1;1230,1220,15.2;1256,1220,15.8;1283,1220,15.2;1309,1220,15.0;1335,1220,15.0;1361,1220,15.0;1386,1220,16.1;1414,1220,16.1;1439,1221,15.5;1466,1221,16.3;1492,1220,16.1;1518,1220,15.0;1544,1220,15.2;1596,1220,15.0;1622,1220,14.7;1729,1220,16.6;1755,1221,17.1;1782,1221,17.4;1808,1221,17.4;866,1221,11.4;919,1221,13.8;944,1220,11.0;1074,1221,11.7;1101,1221,13.4;1126,1221,15.2;1572,1221,14.1;1650,1221,13.8;1676,1221,13.4;1702,1221,13.8;1834,1220,11.4;1914,1220,11.0;918,1247,16.3;1100,1247,16.6;1178,1247,16.6;1204,1247,16.8;1361,1247,16.6;1387,1247,16.6;1413,1247,16.6;1439,1247,16.1;1466,1247,16.6;1729,1247,16.3;1755,1247,17.6;1782,1247,18.1;1808,1247,17.6;892,1247,15.0;945,1247,12.8;970,1247,12.1;1074,1246,10.6;1126,1247,11.7;1152,1247,14.1;1230,1248,15.5;1256,1248,16.1;1283,1248,15.2;1309,1247,14.4;1334,1248,15.5;1492,1248,15.0;1518,1247,14.1;1544,1247,14.4;1572,1247,13.8;1596,1247,14.7;1624,1247,14.1;1650,1247,14.1;1676,1247,14.1;1702,1247,14.4;1466,1273,16.8;1808,1273,17.8;919,1273,13.4;945,1273,13.1;971,1274,13.8;997,1273,13.1;1126,1274,15.5;1204,1274,14.7;1230,1274,15.8;1256,1274,16.8;1282,1274,16.1;1308,1274,16.1;1334,1274,16.3;1360,1274,16.1;1386,1274,16.6;1413,1274,17.1;1438,1274,15.8;1492,1274,16.6;1518,1274,15.0;1544,1274,15.0;1570,1274,15.2;1598,1274,14.7;1622,1274,14.1;1650,1274,13.8;1676,1273,13.4;1702,1274,14.4;1728,1274,14.1;1755,1274,15.8;1781,1274,16.8;1834,1273,12.5;1860,1274,17.1;1023,1274,9.3;1179,1274,11.7;971,1300,14.7;997,1300,16.6;1152,1300,16.6;1230,1300,17.1;1256,1300,16.8;1282,1300,16.8;1309,1300,17.1;1335,1300,17.4;1361,1300,17.6;1387,1300,17.4;1413,1300,17.6;1439,1300,16.6;1465,1300,14.7;1808,1300,15.0;1834,1300,17.1;1022,1300,11.0;1048,1300,11.0;1074,1300,11.0;1100,1300,11.0;1126,1300,11.7;1178,1300,11.4;1204,1300,11.4;1492,1300,11.4;1518,1300,11.0;1544,1300,11.7;1570,1300,11.7;1596,1300,11.4;1622,1300,11.0;1648,1300,11.4;1674,1300,11.0;1702,1300,11.7;1729,1300,11.0;1755,1300,11.0;1781,1300,11.4;1860,1300,11.7;1888,1300,11.0;1914,1300,11.0");
+const BDOT = parse("1676,-14,24.1;1710,-14,24.0;1779,-14,24.0;1813,-14,24.1;1847,-14,23.8;1912,-14,19.5;1196,-14,23.4;1400,-14,23.8;1434,-14,23.8;1468,-14,24.0;1504,-14,23.9;1538,-14,23.6;1572,-14,23.8;1606,-14,24.3;1640,-14,23.9;1744,-14,24.1;1882,-14,24.1;1366,-14,21.2;1024,-14,17.9;1058,-13,18.9;1093,-13,18.9;1128,-14,17.7;1162,-14,18.1;1332,-13,18.5;886,-13,15.8;956,-13,15.9;990,-13,17.0;1264,-14,15.0;1297,-13,17.1;920,-12,14.9;1400,21,23.8;1434,21,23.6;1469,21,23.9;1504,21,23.6;1538,21,23.5;1572,21,23.6;1606,21,24.0;1640,21,23.5;1675,21,23.8;1709,21,24.0;1744,21,23.9;1779,21,23.7;1813,21,23.9;1847,21,23.9;1882,21,23.8;1912,21,19.4;1162,22,21.2;1298,21,20.7;1333,21,20.9;1366,22,23.0;1060,22,21.1;1094,22,19.4;1127,22,19.3;1263,22,20.1;852,22,16.3;886,22,17.0;1024,22,17.4;1196,22,17.3;1229,22,17.6;1298,56,24.0;1469,56,23.6;1640,56,23.8;1675,56,24.3;1710,56,24.1;1779,56,24.0;1263,57,23.7;1333,57,24.3;1366,57,23.8;1400,57,24.1;1434,57,24.0;1504,57,23.9;1538,57,23.8;1572,57,24.0;1606,57,24.3;1744,57,23.9;1813,57,24.2;1847,57,23.9;1882,57,24.2;1912,57,19.2;1094,57,19.8;1162,56,18.7;1228,57,21.6;1128,57,17.9;1196,57,17.3;852,57,16.4;886,58,16.8;920,57,15.3;1228,91,23.9;1264,91,24.4;1298,91,23.9;1333,91,24.2;1366,91,23.8;1400,91,23.9;1434,91,23.5;1468,92,23.7;1504,91,24.1;1538,91,23.8;1572,91,23.9;1606,92,24.1;1640,91,23.5;1676,92,23.7;1710,92,23.9;1744,91,23.8;1779,92,23.9;1813,91,23.9;1847,92,23.8;1882,91,23.8;1912,91,19.4;1127,92,22.3;1162,91,17.4;1196,92,18.2;852,92,16.2;886,92,16.4;920,91,15.3;1228,126,24.3;1264,126,24.6;1298,126,24.3;1333,126,24.9;1400,126,24.7;1469,126,24.6;1538,126,23.9;1606,126,24.9;1640,126,24.2;1675,126,24.6;1709,126,24.6;1744,126,24.5;1779,126,24.2;1847,126,24.6;1882,126,24.3;1912,126,19.7;1127,127,23.8;1196,127,23.0;1366,127,24.1;1434,127,23.9;1504,127,24.1;1571,127,24.3;1813,127,24.4;1162,127,19.2;817,127,15.2;852,127,16.5;886,128,16.8;920,128,16.0;955,127,14.9;989,127,14.2;1333,162,24.5;1468,162,24.1;1640,162,23.9;1675,162,23.9;1709,162,24.0;1780,162,24.2;1912,162,19.5;1127,163,23.7;1161,163,23.4;1196,163,23.9;1228,163,24.1;1263,163,24.5;1298,163,24.1;1366,163,23.8;1400,163,24.0;1434,163,23.8;1504,163,24.2;1538,163,23.9;1572,163,23.8;1606,163,24.3;1744,163,24.2;1813,163,24.1;1847,163,24.1;1882,163,24.2;818,162,16.3;852,162,16.8;886,162,16.3;920,162,16.1;956,162,15.9;1024,162,15.5;1675,198,24.2;1127,198,23.9;1161,198,23.4;1196,198,24.0;1228,198,24.4;1264,198,24.7;1298,198,24.3;1333,198,24.8;1366,198,24.2;1400,198,24.6;1434,198,24.3;1469,198,24.4;1504,198,24.1;1538,198,24.1;1572,198,24.3;1606,198,24.8;1640,198,24.3;1709,198,24.5;1744,198,24.1;1779,198,24.3;1813,198,24.2;1847,198,24.6;1882,198,24.4;1912,198,20.0;818,198,16.7;852,198,16.8;886,198,16.4;920,198,16.2;956,198,16.2;990,198,16.1;1024,198,16.1;1333,233,24.6;1640,234,24.1;1675,234,24.3;1710,234,24.4;1779,233,24.1;1847,233,24.2;1882,233,24.2;1912,233,19.7;1126,234,23.7;1161,234,23.5;1196,234,24.0;1228,234,24.2;1264,234,24.8;1298,234,24.4;1366,234,24.2;1400,234,24.3;1434,234,24.0;1468,234,24.1;1503,234,24.3;1538,234,24.3;1571,234,24.4;1606,234,24.5;1744,234,23.9;1813,234,24.2;852,233,16.8;920,234,16.2;956,233,16.4;990,233,16.0;1059,233,16.0;886,234,16.8;1024,234,16.4;1196,269,24.1;1228,269,24.3;1263,269,24.8;1297,269,24.3;1333,269,24.7;1400,269,24.4;1434,269,24.1;1468,269,24.1;1504,269,24.5;1538,269,24.1;1571,269,24.7;1606,269,24.6;1640,269,24.2;1675,269,24.3;1709,269,24.5;1744,269,24.3;1779,269,24.1;1813,269,24.3;1847,269,24.2;1882,269,24.3;1126,270,23.5;1366,270,23.8;1912,270,20.0;1161,270,20.3;818,269,16.5;852,269,17.5;886,269,16.9;920,269,16.1;956,269,16.6;990,269,16.4;1024,269,17.0;1059,269,16.5;1127,304,23.2;1196,304,23.5;1228,304,23.7;1263,304,24.3;1468,304,23.0;1504,304,23.9;1538,304,23.6;1571,304,24.1;1606,304,24.3;1640,304,23.4;1675,304,23.6;1710,304,23.8;1744,304,23.6;1780,304,23.6;1813,304,23.9;1847,304,23.8;1882,304,24.0;1912,304,19.4;1161,304,20.1;1298,305,22.4;1332,304,20.9;1366,304,21.7;1400,304,21.7;1435,305,22.0;852,304,17.6;818,305,16.3;886,305,17.0;920,305,16.3;956,305,16.5;990,305,16.7;1024,305,16.8;1059,305,16.8;1093,305,15.9;1196,340,23.6;1228,340,24.1;1675,340,23.9;1709,340,24.0;1744,340,23.6;1813,340,24.1;1847,340,23.9;1882,340,24.2;1126,340,22.8;1162,340,22.1;1263,340,24.3;1332,340,22.0;1366,340,21.5;1400,340,21.9;1435,340,21.3;1468,340,21.0;1503,340,23.1;1538,340,23.4;1572,340,24.0;1606,340,24.2;1640,340,23.5;1779,340,23.6;1912,340,19.5;1298,340,20.7;818,340,17.2;853,340,17.5;886,340,17.4;921,340,16.7;956,340,16.9;990,340,16.9;1024,340,18.9;1058,340,18.3;1094,340,17.9;1196,375,23.4;1228,375,23.9;1264,375,23.9;1538,374,22.7;1572,375,23.5;1606,375,23.8;1640,375,23.3;1675,375,23.6;1709,375,23.7;1779,375,23.6;1813,375,23.6;1848,375,23.4;1882,375,23.7;1912,375,19.4;1024,374,19.4;1060,375,21.4;1127,376,22.3;1161,376,22.5;1298,375,20.7;1332,375,20.9;1366,375,21.1;1400,375,21.4;1434,375,21.0;1468,375,21.1;1503,375,20.8;1743,376,22.9;818,375,16.8;853,375,17.3;886,375,17.4;920,375,16.8;956,375,17.2;990,375,17.2;1094,375,18.1;1675,410,23.9;1709,410,24.1;1744,410,23.9;1779,410,23.6;1813,410,23.9;1882,410,24.0;1912,410,19.4;1127,410,22.9;1161,411,23.6;1196,411,23.5;1228,411,23.7;1263,410,24.2;1298,411,23.9;1332,410,22.7;1366,410,21.9;1400,410,22.1;1435,410,21.9;1468,410,21.4;1503,410,20.9;1537,410,21.3;1572,410,23.1;1606,410,23.7;1640,411,23.7;1847,411,23.8;1024,410,18.3;1058,410,18.8;1094,410,19.4;818,410,16.6;853,410,17.9;886,411,17.5;921,411,17.3;956,410,17.5;991,410,17.1;1196,445,23.3;1228,445,23.6;1264,445,24.3;1298,445,23.9;1333,445,24.0;1366,445,23.5;1400,445,23.5;1435,445,22.5;1606,445,23.9;1640,445,23.3;1675,445,23.9;1710,445,24.0;1744,445,23.7;1780,445,23.8;1813,445,23.8;1847,445,23.8;1882,445,24.0;1912,445,19.4;1127,445,21.2;1161,446,23.4;1468,446,21.4;1504,445,21.1;1538,445,21.7;1572,445,22.2;1058,445,18.1;1094,446,18.1;818,446,16.8;853,446,17.6;886,446,17.1;920,447,17.0;956,446,17.2;990,446,17.2;1024,446,17.6;1675,480,23.6;1779,480,23.7;1161,480,23.2;1228,481,23.6;1264,481,24.2;1298,481,23.5;1333,481,24.0;1366,480,23.2;1400,481,23.6;1434,481,23.3;1469,480,22.1;1606,480,23.0;1640,480,23.0;1710,481,23.6;1744,481,23.5;1813,481,23.5;1847,481,23.6;1882,481,23.9;1912,481,19.2;1094,480,17.9;1128,480,19.6;1196,480,20.1;1503,481,20.7;1538,480,20.9;1572,481,21.7;818,480,16.3;853,480,17.3;886,481,17.6;921,480,17.0;956,480,17.1;990,480,16.8;1024,481,17.7;1059,481,17.7;1640,515,23.0;1779,515,23.8;1161,516,23.8;1228,515,22.0;1264,516,24.2;1298,516,24.0;1333,516,24.1;1366,516,23.7;1400,516,24.0;1434,516,23.8;1469,516,23.7;1503,515,21.7;1538,515,21.9;1572,515,22.6;1606,516,23.2;1676,516,23.8;1710,516,23.8;1744,516,23.6;1813,516,24.1;1847,516,23.9;1882,516,23.9;1912,516,19.6;1127,515,18.8;1195,516,20.0;818,515,16.3;852,515,17.0;886,516,17.3;920,516,16.6;990,515,16.6;1024,516,17.4;1058,516,17.7;1094,516,17.0;956,516,16.5;1161,550,23.6;1263,550,24.3;1298,550,23.9;1333,550,24.1;1366,550,23.8;1400,550,24.3;1434,550,23.9;1469,550,24.0;1503,550,23.0;1640,550,22.6;1675,550,23.9;1709,550,24.0;1744,550,24.1;1779,550,23.7;1813,550,24.2;1847,550,24.0;1882,550,24.1;1912,550,19.7;1228,551,22.3;1538,550,21.9;1572,550,22.1;1606,551,22.3;1024,550,17.4;1058,550,17.4;1127,550,17.6;1195,551,19.2;817,550,15.9;852,550,16.7;886,551,16.9;920,551,15.9;956,550,16.7;990,551,16.5;1093,551,16.8;1676,586,23.5;1779,586,23.5;1882,586,24.0;1161,586,23.8;1228,586,22.1;1264,586,24.2;1298,586,23.8;1333,586,24.2;1366,586,23.5;1400,586,23.8;1434,586,23.6;1469,586,23.9;1606,586,21.5;1640,586,22.2;1709,586,23.9;1744,586,23.9;1813,586,24.0;1847,586,24.1;1912,586,19.3;1503,586,20.9;1537,586,21.0;1572,586,21.5;818,586,16.2;853,586,16.8;886,586,16.4;920,586,16.1;956,586,16.6;990,586,16.8;1024,586,17.1;1059,586,16.9;1094,586,16.8;1127,586,17.8;1195,586,17.5;1161,620,23.9;1228,621,23.6;1264,621,24.0;1298,621,23.8;1332,620,23.5;1468,621,23.4;1675,621,23.6;1710,621,23.5;1744,621,23.4;1779,621,23.8;1813,621,24.1;1847,621,23.9;1882,621,24.0;1912,621,19.7;1366,621,21.3;1400,622,22.0;1435,622,21.7;1503,621,21.2;1537,621,21.1;1571,621,21.1;1606,621,21.3;1640,622,22.2;1127,621,17.4;1195,621,18.1;818,621,15.8;852,621,16.3;886,621,16.2;920,621,15.8;956,621,16.5;990,621,16.7;1024,622,16.8;1059,622,16.8;1093,622,16.0;1228,655,23.9;1263,655,24.6;1298,655,23.7;1468,655,23.2;1676,655,22.8;1710,655,23.5;1779,656,23.5;1813,656,23.6;1847,655,23.9;1882,656,24.1;1912,655,19.3;1332,656,21.4;1400,656,21.8;1435,656,21.5;1503,656,21.5;1537,656,21.1;1571,656,21.4;1606,656,21.6;1640,656,21.5;1744,656,23.0;1195,656,19.2;1366,657,21.5;818,656,16.0;852,656,16.6;886,656,16.8;920,656,16.4;956,656,16.9;990,656,16.8;1024,656,17.3;1058,656,17.5;1093,656,16.8;1127,656,16.3;1161,656,16.6;1228,690,24.3;1263,690,24.7;1298,690,24.2;1709,690,23.9;1744,690,23.9;1779,690,23.9;1813,690,24.1;1882,690,24.3;1912,690,19.8;1332,690,22.3;1400,690,21.8;1435,690,21.3;1468,690,21.7;1504,691,23.4;1572,690,21.7;1640,690,22.1;1675,691,23.0;1847,691,23.9;1366,691,21.6;1538,691,21.7;1606,691,21.5;852,690,16.2;886,690,16.4;921,690,16.3;956,690,16.7;990,690,16.8;1024,691,17.5;1058,691,17.7;1094,691,16.5;1195,691,18.6;1127,691,15.8;1195,726,24.1;1228,726,24.1;1264,726,24.2;1298,726,23.7;1504,726,23.7;1676,726,23.0;1710,726,23.2;1744,726,23.3;1779,726,23.1;1814,726,23.5;1847,726,24.0;1882,726,23.9;1912,726,19.6;1127,726,20.4;1331,726,21.5;1366,726,21.2;1400,726,21.3;1435,726,20.9;1468,726,21.1;1537,726,20.6;1571,726,21.0;1606,726,21.3;1640,726,21.9;920,726,16.2;956,725,16.7;990,726,16.8;1024,726,17.1;1059,726,17.4;1093,726,16.8;851,726,15.5;886,726,16.2;1195,760,24.0;1228,760,23.8;1264,760,24.0;1298,760,23.4;1538,760,23.1;1675,760,23.4;1709,760,23.7;1813,760,23.1;1847,760,23.0;1882,760,23.7;1912,760,19.4;1332,760,20.5;1366,760,21.1;1400,760,21.4;1435,760,20.7;1468,760,20.7;1503,760,21.0;1606,761,21.3;1640,761,21.7;1744,761,22.3;1779,761,22.3;1127,761,20.3;1571,761,20.3;886,760,15.3;920,760,15.3;956,760,15.6;990,761,16.2;1024,761,17.0;1059,761,16.5;1094,761,16.7;1195,796,23.8;1228,796,24.1;1263,796,24.4;1882,796,23.8;1298,796,23.6;1332,796,22.6;1366,796,22.3;1435,796,21.4;1572,796,22.5;1640,796,22.2;1675,796,23.3;1710,796,23.3;1744,796,23.0;1779,796,23.4;1813,796,23.5;1847,796,23.8;1912,796,19.5;1127,796,20.7;1400,796,21.2;1468,796,20.9;1503,796,20.6;1537,796,21.1;1606,796,20.9;990,796,16.2;1024,796,17.3;1059,796,17.4;1094,796,17.2;1162,796,17.0;1195,831,23.8;1228,831,23.9;1263,831,24.4;1298,831,23.8;1332,831,23.4;1640,830,21.8;1675,831,22.3;1710,831,23.0;1744,831,22.8;1779,831,23.1;1813,831,23.3;1847,831,23.8;1882,831,23.7;1912,831,19.4;1366,831,21.5;1400,831,21.7;1435,831,21.4;1468,831,21.0;1503,831,20.9;1537,831,21.2;1572,831,22.1;1606,831,22.0;1094,831,16.8;1127,831,16.7;886,831,16.0;989,831,15.8;1024,831,16.6;1059,832,16.9;1196,865,23.1;1228,865,23.8;1264,865,24.2;1298,865,23.8;1814,865,22.2;1881,865,23.0;1912,865,18.9;1332,866,23.0;1366,865,21.4;1400,866,21.5;1435,866,21.5;1468,866,21.3;1537,865,20.9;1572,865,21.3;1606,866,21.6;1640,866,21.2;1675,866,21.5;1709,866,22.3;1744,866,22.4;1779,866,22.1;1848,866,22.8;1126,865,16.9;1162,865,17.3;1503,866,20.1;886,866,16.8;989,865,15.6;1024,865,16.2;1059,865,15.9;1093,866,16.4;1228,900,23.8;1161,900,23.0;1263,900,23.9;1298,900,23.3;1469,900,21.2;1674,900,21.1;1709,900,21.1;1196,900,17.3;1332,901,21.7;1366,901,21.1;1400,901,21.3;1435,901,21.1;1503,900,20.2;1538,900,20.2;1571,901,21.0;1606,901,20.9;1640,901,20.4;1744,901,20.6;1779,901,20.8;1813,901,20.4;1847,901,20.7;1882,901,21.1;1912,901,17.3;852,900,15.9;886,901,18.2;920,900,15.8;1093,900,16.1;1127,900,16.4;1161,935,23.0;1228,935,23.5;1264,936,24.5;1298,935,23.0;1332,935,21.1;1400,935,21.4;1435,935,21.3;1674,935,21.1;1709,935,21.0;1779,935,20.5;886,935,19.2;1366,936,20.9;1468,936,21.0;1503,936,20.2;1537,936,20.8;1572,936,21.1;1606,936,20.7;1640,936,20.7;1744,936,20.2;1813,936,20.2;1847,936,20.3;1881,936,20.4;1912,935,16.5;1127,935,15.6;1196,935,16.8;920,936,15.8;956,936,15.4;1094,936,15.2;921,970,22.8;1263,970,24.2;1298,970,23.9;1435,970,21.5;1675,970,21.7;1228,970,21.1;1331,970,21.8;1366,970,21.5;1400,970,21.7;1468,970,21.2;1503,970,21.1;1537,970,21.3;1572,970,21.8;1606,970,21.7;1640,971,22.1;1710,970,21.4;1744,970,20.2;1778,970,20.5;1813,970,20.1;1847,970,20.5;1881,970,20.1;956,970,18.5;1161,970,16.7;1195,970,18.1;1912,971,16.3;886,970,16.2;989,970,15.6");
 
 const TEXT = 'No se trata de evitar que distintas actividades coincidan, sino de organizar cómo conviven.';
 
@@ -428,7 +445,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const world = $('world'), overlay = $('overlay'), fx = $('fx'), fctx = fx.getContext('2d');
 const circle = $('circle'), cctx = circle.getContext('2d');
 const pBlack = $('pBlack'), pWhite = $('pWhite'), logo = $('logo'), credits = $('credits');
-const f1 = $('f1'), f2 = $('f2'), pill = $('pill'), title = $('title');
+const tdots = $('tdots'), bdots = $('bdots'), sub = $('sub'), subImg = $('subImg'), subK = $('subK'), subW = $('subW');
 const placeW = $('placeW'), placeK = $('placeK'), glass = $('glass');
 const cards = [...document.querySelectorAll('.card')];
 const nums = cards.map(c => c.querySelector('.n'));
@@ -457,12 +474,18 @@ order.forEach((ti, k) => {
 });
 
 /* campo de puntos: umbral de aparición de izquierda a derecha + titileo */
-const FD = FIELD.map(([x, y, d]) => ({ x, y, r: d / 2, th: x / 1378 * .7 + rand() * .3, ph: rand() * 6.28, tw: rand() < .35 }));
+const TD = TDOT.map(([x, y, d]) => ({ x, y, r: d / 2, th: (1920 - x) / 1150 * .6 + rand() * .3, g: 1 }));
+const BD = BDOT.map(([x, y, d]) => ({ x, y, r: d / 2, th: (x - 800) / 1120 * .45 + rand() * .25, ph: rand() * 6.28 }));
+/* el mouse en coordenadas de diseño (los puntos de Territorio testigo cambian de tamaño cerca) */
+let mX = -1e4, mY = -1e4, mIn = false;
+addEventListener('pointermove', e => { mX = e.clientX; mY = e.clientY; mIn = true; }, { passive: true });
+document.addEventListener('pointerleave', () => { mIn = false; });
+addEventListener('blur', () => { mIn = false; });
 
 
 /* ---- 02 · actores ---- */
-const half = $('half'), leds = $('leds'), why = $('why'), logo2 = $('logo2'), who1 = $('who1'), who2 = $('who2');
-const HALF_TOP = 4856, ASK_TOP = 7019, WHY_GAP = 90;
+const half = $('half'), why = $('why'), logo2 = $('logo2'), who1 = $('who1'), who2 = $('who2');
+const HALF_TOP = 4856, ASK_TOP = 7470, WHY_GAP = 90;
 const rvs = [...document.querySelectorAll('.rv')].map(el => ({ el, y: +el.dataset.y, d: +el.dataset.d, last: -1 }));
 const HD = HALF.map(([x, y, d]) => ({ x, y, r: d / 2, j: rand() * 140 }));
 const LD = LEDS.map(([x, y, d]) => ({ x, y, r: d / 2, ph: rand() * 6.28, sp: .6 + rand() * 1.2 }));
@@ -605,8 +628,7 @@ const r2st = { on: false, t: 0 }, l3st = { on: false, t: 0 };
 logo3.innerHTML = logo2.innerHTML;
 
 /* costados: si la ventana es más baja que 16:9, la página se achica para entrar entera y los costados toman el color del borde */
-const GUT = "0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:fefeff.1010:1236fe|0:fefeff.1010:1236fe,0:fdfeff.910:1236fe|0:fdfeff.910:1236fe,0:fdfeff.810:1236fe|0:fdfeff.810:1236fe,0:fdfdff.710:1236fe|0:fdfdff.710:1236fe,0:fdfdff.610:1236fe|0:fdfdff.610:1236fe,0:fcfdff.510:1236fe|0:fcfdff.510:1236fe,0:fcfcff.410:1236fe|0:fcfcff.410:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fefeff.380:1236fe|0:fefeff.380:1236fe,0:fafbff.310:1236fe|0:fafbff.310:1236fe,0:f8f9fe.210:1236fe|0:f8f9fe.210:1236fe,0:f2f4fe.110:1236fe|0:f2f4fe.110:1236fe,0:7186f7.10:1236fe|0:7186f7.10:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fd,0:1236fe|0:1236fe,0:1236fe.980:e4e6ec.1030:dcdfe3|0:1236fd.980:e5e8ee,0:1236fe.880:e4e7eb.930:dbdee3.990:e6e9ed.1010:dcdfe3.1050:e2e5e9|0:1236fd.880:e6e9ee,0:1236fe.780:e4e6ec.830:dbdee3.890:e6e8ec.910:dcdfe2.950:e2e4e8.1040:dee0e4|0:1236fd.780:e6e9ee,0:1336fe.680:e5e7eb.730:dbdee3.790:e7e9ed.810:dcdfe4.850:e2e4e8.940:dcdde2.970:e0e3e8.1000:ecedf2.1040:e1e3e8|0:1337fd.680:e5e8ed,0:1337fe.580:e4e6eb.630:dbdee3.690:e7e9ed.710:dcdfe3.750:e1e4e8.840:dbdde2.870:e0e3e8.900:ecedf1.940:dfe0e5.970:e6e6eb.1000:e4e5eb.1040:e1e4e8|0:1337fe.580:e5e8ed,0:1236fe.480:e4e7ec.530:dde0e5.600:dde0e4.650:e2e4e8.740:dadce1.770:e0e3e8.800:edeef1.840:dde0e4.870:e6e7eb.900:e5e6eb.940:e1e3e8.1010:dde0e5|0:1236fd.480:e5e8ed,0:1236fe.380:e4e6ec.430:dbdee3.490:e6e8ec.510:dcdfe2.550:e2e4e8.640:dbdce1.670:e1e4e8.700:ecedf2.740:dddfe4.770:e6e7ea.800:e5e6ec.840:e1e3e8.910:dfe2e7.990:e3e4e8.1010:e5e7ec|0:1236fd.380:e5e8ed.980:f2f3f7.1000:dcdfe4,0:1236fd.280:e4e7ec.330:dbdee3.390:e6e8ec.410:dcdfe4.450:e2e4e8.540:dbdce1.570:e1e3e8.600:ecedf2.640:dee0e4.670:e6e7eb.700:e5e5eb.740:e2e3e8.810:dfe2e7.890:e3e4e8.910:e7e9ee.970:dfe1e6.1020:dbdde2|0:1236fd.280:e5e8ed.880:f1f2f7.900:e0e3e7,0:1236fd.180:e4e6ec.230:dcdee3.290:e5e8ec.310:dcdee3.350:e1e4e8.440:dbdce1.470:e1e4e8.500:ecedf1.540:e2e3e9.580:e2e3e6.600:e5e6ec.640:e2e3e8.710:dfe2e7.790:e3e4e8.810:e8e9ee.870:dfe1e6.920:e0e1e6.1030:e3e6eb.1050:dfe2e6|0:1236fd.180:e5e8ed.780:f2f3f7.800:e0e3e7.980:dde0e5,0:1236fc.80:e4e7ec.130:dde0e5.200:dde0e4.250:e2e4e8.340:dadce1.370:e0e3e8.400:edeef1.440:dde0e4.470:e6e7eb.500:e5e6eb.540:e1e3e8.610:dfe2e7.690:e2e4e7.710:e6e9ee.770:dfe1e6.820:dfe1e5.930:e2e5ea.950:dfe1e6.1000:dcdfe4.1050:e0e3e8|0:1236fc.80:e5e8ed.680:f1f2f7.700:e0e3e7.880:dde0e5.970:dfe1e6,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dee0e4.490:e3e6ea.540:e0e2e7.620:eff2f5.650:d1d5db.670:f3f5f7.690:dadee2.730:e7eaed.750:d9dbe0.790:e2e4e8.840:e6e9ec.870:dee0e5.930:e0e3e7.980:e0e3e8.1010:e0e3e7|0:e5e8ed.600:edeef3.630:e0e3e7.810:dde0e4.890:dfe2e6.990:dcdfe4,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dee0e4.490:e3e6ea.540:e0e2e7.620:eff2f5.650:d1d5db.670:f3f5f7.690:dadee2.730:e7eaed.750:d9dbe0.790:e2e4e8.840:e6e9ec.870:dee0e5.930:e0e3e7.980:e0e3e8.1010:e0e2e6|0:e5e8ed.600:edeef3.630:e0e3e7.810:dde0e4.890:dfe2e6.990:dee0e5,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dee0e4.490:e3e6ea.540:e0e2e7.620:eff2f5.650:d1d5db.670:f3f5f7.690:dadee2.730:e7eaed.750:d9dbe0.790:e2e4e8.840:e6e9ec.870:dee0e5.930:e1e4e8.980:dfe0e5|0:e5e8ed.600:edeef3.630:e0e3e7.810:dde0e4.890:dee0e5,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dee0e4.490:e3e6ea.540:e0e2e7.620:eff2f5.650:d1d5db.670:f3f5f7.690:dadee2.730:e7eaed.750:dfe0e5|0:e5e8ed.600:edeef3.630:dfe2e7.780:dddfe4,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:e2e4e9.260:dddfe4.300:dce0e5.320:f5f6f9.350:dee1e6.400:dedfe3.420:e7e9ec.460:dfe0e5|0:e2e4e9,0:dee1e6.30:edeef2.50:dee1e6.120:dcdfe4.170:dfe0e5|0:e1e3e8,0:dee1e6.30:edeef2.50:d9dce1.70:dfe0e5|0:e1e3e8,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:dfe0e5|0:e1e2e7,0:e0e1e5|0:e1e2e7,0:e1e2e5|0:e2e3e6,0:e1e2e5|0:e2e3e6,0:e2e3e5|0:e2e3e6,0:e3e4e6|0:e3e4e6,0:e4e4e6|0:e4e4e6,0:e5e5e6|0:e4e5e6,0:e5e6e7|0:e5e6e6,0:e6e6e7.1060:fefefe|0:e6e6e7.1060:fefefe,0:e7e7e7.960:ffffff|0:e7e7e7.960:ffffff,0:e7e7e7.860:ffffff|0:e7e7e7.860:fefeff,0:e7e7e7.770:ffffff|0:e7e7e7.770:fafafe.840:fefeff,0:e7e7e7.660:ffffff|0:e7e7e7.660:fcfcfd.720:fdfdff,0:e7e7e7.580:ffffff|0:e7e7e7.580:fdfefe.630:edeefe.650:fdfdfe,0:e7e7e7.480:ffffff|0:e7e7e7.480:fefefe.530:fdfdfe,0:e7e7e7.380:ffffff|0:e7e7e7.380:fcfcfd.440:fefefe,0:e7e7e7.280:fefeff|0:e7e7e7.280:fefefe,0:e8e8e8.180:fefeff|0:e8e8e8.180:fefffe.230:fefeff,0:e7e7e7.70:fefeff.720:fcfcfe|0:e7e7e7.70:fefeff,0:fefeff.580:fcfcfe|0:fefeff,0:fffeff.470:fbfbfe|0:ffffff,0:fefeff.370:fcfbfe|0:ffffff,0:fefeff.270:fcfcfe|0:ffffff,0:fcfbfe.320:fefefe.350:fdfdff|0:ffffff,0:fdfdff|0:ffffff,0:fefdfe|0:ffffff,0:fefeff|0:ffffff,0:fffeff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff.1010:e6e6e7|0:ffffff.1000:eaebeb,0:ffffff.910:e7e8e9.1000:f2f2f4.1020:e6e7e9|0:ffffff.900:ececed.1020:edefee,0:ffffff.810:e7e7e9.900:f2f2f4.920:e9e8ec|0:ffffff.800:eaebec.900:f5f5f7.920:edefee.1050:eaecec,0:ffffff.710:e7e7e9.800:f3f3f5.820:e8e8eb.1010:eae9eb.1040:e2e0e3|0:ffffff.700:eaeaeb.800:f5f6f7.820:edefee.950:ebebee,0:ffffff.610:e7e7e8.700:f2f2f4.720:e8e8ec.910:eae9eb.940:ececee.970:cacbcd.1020:ebebef|0:ffffff.600:eaebec.700:f5f5f7.720:edefee.850:eaeaec.990:f4f4f6.1030:e9e8eb,0:ffffff.500:e6e6e7.560:ededef.610:e9e9ec.810:e9e8eb.840:eaeaec.870:c3c4c6.910:ebebee|0:ffffff.500:eaeaeb.600:f5f5f6.620:edeeee.750:eaeaec.890:f4f4f6.930:e9e8ec,0:ffffff.410:e7e7e9.500:f2f2f4.520:e9e8eb.740:ededef.770:c9cbcd.820:ebebee|0:ffffff.400:eaebec.500:f5f5f7.520:eceeed.640:f4f6f5.660:eaeaec.790:f4f4f6.830:e8e8ec,0:ffffff.300:e6e6e7.360:ebebed.400:f1f1f3.420:e9e9ec.610:e8e9eb.640:edebed.670:cacccd.720:ebeaee|0:ffffff.300:eaeaeb.400:f5f5f6.420:edefef.550:eaeaed.690:f4f3f6.730:e8e7ed,0:fefefe.210:e6e6e7.250:e2e2e4.270:ececee.300:f2f2f4.320:e8e8ec.510:e9e9eb.540:ededef.570:cacacd.620:ebeaee.960:ebeaef|0:ffffff.200:ececee.320:eceeed.440:f4f6f5.460:eaeaec.590:f4f4f6.630:e8e7ed,0:fefefe.110:e7e8e9.200:f3f3f5.220:e8e8eb.410:e9e9eb.440:ececee.470:cacacd.520:ebeaee.870:ebeaee|0:ffffff.100:eaeaeb.200:f5f5f6.220:edeeee.350:eaeaed.490:f4f4f6.530:e8e7ed,0:f3f3f3.10:e7e7e9.100:f2f2f4.120:e9e8ec.310:eae8eb.340:ecebee.370:c9cccd.420:ebeaee.760:ebeaef.980:f8f8f8.1010:e8e7ec|0:eaebec.100:f5f5f7.120:edefee.250:eaeaed.390:f4f4f7.430:e8e7ed,0:e5e6e6.60:eeeef0.110:e9e9eb.340:e7e8ea.370:c2c5c6.410:ebebee.770:ebeaef.910:e9e9ed.980:f6f6f6.1010:e8e7ed|0:eaeaec.100:f5f5f7.120:edefee.250:eaeaed.390:f3f2f5.430:e8e7ed,0:e6e6e8.60:ebebee.80:ebeaed.340:e4e4e6.370:c4c7c8.410:ebebee.770:ebeaef.910:e9e9ee.980:f6f6f5.1010:e8e7ed|0:ebecee.90:f6f8f9.140:e9ebeb.240:f6f8f7.260:ebebee.400:efeef3.440:e8e7ed,0:e8e8e9.80:f5f4f8.110:e8e7eb.220:e9e9eb.300:ebebee.360:c7c6c9.410:ecebef.1000:e9e8ed|0:ededee.50:f6f6f7.80:eaebed.120:eaecec.270:e7e9e8.290:ebebef.430:e8e7ed,0:eaeaeb.90:e9e9eb.290:f1f1f2.350:c4c4c6.400:ebebef.760:ececf0.800:e9e8ee.880:f4f4f5.900:e8e7ec.970:f8f8fa.1000:e9e8ec|0:ebecec.60:f4f4f7.140:e6e9eb.290:e8e8ea.310:e9e8ed,0:ecebed.70:e5e5e7.120:eaeaed.300:e9e9eb.330:e6e6e8.360:d6d0d3.430:ebeaee.750:eaeaec.880:e8e8ec.970:f3f4f6.1010:f7f7f9.1030:e6e6e8.1060:f2f3f5|0:e7e9ec.310:f5f5f5.350:eaeaed.470:e1e1e3.490:e8e7ed,0:eaeaec.270:f4f4f6.290:dfdfe1.370:e6e6e8.400:e9d9de.430:ebeaef.740:eae9ee.860:f2f2f4.880:e9e8ed.970:f6f6f6.1020:e7e7ea.1050:eae9ef|0:e7e8ec.370:f4f4f6.400:e6e7e7.480:eae9ed.520:e8e7ed,0:e9e9ea.100:f2f2f4.120:e8e8eb.260:d2d2d5.290:dedee0.340:e6e6e8.370:e7dfe5.420:ebe9ee.690:eeeef0.720:eaeaee.840:eeedf3.870:ebeaf0.930:bebdc3.960:f1f1f1.1000:e6e6eb|0:e6e8e7.20:ececef.230:e5e6e9.440:f4f4f5.470:eae9ed.540:e8e7ed,0:eae9ef.110:e9e8ee.170:e8e7ea.240:d0d0d5.320:edecef.480:eaeaee.700:ebeaef.810:ecebf0.860:e6e5ea.890:d9d8de.960:f4f3f5.1050:e7e8e9|0:e8e9ea.60:eeeef3.110:eae9ee.230:e5e7e8.540:f5f5f7.700:e8e7ed,0:ebebee.90:f0f0f2.120:f0f0f2.140:e5dee4.200:ebebed.240:cbcace.270:eae9ec.490:eae9ee.540:eae9ee.650:f4f4f6.670:eaeaec.750:e8e8ec.830:eeeef0.880:e3e3e8.950:f1f0f5.970:f9f9fb.1040:e7e6ec|0:e9e9eb.110:f0f0f3.220:e5e7e8.670:e6e8e8.740:e8e8ed,0:e4e5e7.60:eceaed.200:ececee.230:ecebee.460:eaeaef.510:edecf0.540:eae9ee.640:eaeaee.750:e9e9ed.840:eeeef1.870:e7e6ec.930:e7e7e9.960:dddce1.990:f6f6f6.1030:cdcdce|0:e8eae9.160:e9e9ed.520:e4e6e5.800:e9eaeb.910:e8e7ed,0:e4e4e6.140:e8e7ec.210:ececee.330:f4f3f5.350:e9e9eb.460:eae9ed.610:ebebef.760:eaeaee.880:e9e9eb.950:eaeaee.1000:e8e7ec.1040:f5f5f7|0:eaeaed.240:ececef.320:e7e9ec.580:e3e5e4.970:ededed.1000:e8e9ea,0:eae9eb.110:e9e9ed.190:ededf0.260:eae1e7.350:ebebef.480:ebebee.560:e8e7ec.620:f8f8f8.640:e9e9ec.840:e9e8ee.1030:fcfcfd.1050:e9e9eb|0:eae9ef.80:f3f3f5.100:eceeee.120:f4f5f6.150:e5e7e6.310:f2f2f3.340:e7e7e9.490:eceeed.520:e4e6e5.580:eef0f1.600:ededf0.640:e3e5e4,0:edecf0.50:fafafc.70:ebebef.400:e9e8ed.450:f5f5f7.470:e9eaeb.730:fafafb.760:e9e9ec|0:eae9ee.100:e5e7e6.290:d4d4d5.310:e6e7e8.330:efeff1.380:ecefef.410:f0f0f1.440:e7e8e8.600:edecef.680:e8e9e9.720:e9ebea.770:e3e5e5,0:e9e8ec.30:cecdd3.50:eaeaec.210:e9e4e7.300:eae9ee.370:fbfbfc.390:eae9ee.550:f9f9fa.630:e8e7eb.850:eae8ed.910:e9e8ed|0:e7e7eb.170:e4e6e5.390:edefef.410:edecee.440:f4f4f4.490:ececee.510:f8f9f9.530:e4e6e5.590:eaeceb.680:e4e6e5.740:ececf0.890:e7e9e8.1000:e4e6e5,0:e9e9eb.70:eaeaec.180:eaeaee.670:e9e9ed.750:dedde3.770:eae9ee.880:e9e8ed.990:e9e8ee|0:e8e8eb.220:f4f4f5.240:e7e9e8.400:f2f3f4.460:e7e9e8.540:fbfbfc.570:e8e8ea.590:f5f5f7.610:e3e5e5.680:fafcfb.730:f1f2f3.760:e6e8e8.920:ebebef,0:e9e9ee.50:f3f3f5.80:efeef1.100:e9e9eb.140:d5d5d7.160:ededef.200:fbfbfd.220:ebeaee.440:eaeaee.520:fafafc.550:e9e9eb.680:e9e8ec.860:e8e8ea.960:e4e4e6.990:e8e7ea|0:e7e7eb.280:eeedef.350:e6e9e7.520:e8e9ea.550:f7f7f8.580:f7f7f8.620:f8f8f9.640:e8e8ea.660:f7f7f9.680:e5e6e6.740:edeeee.830:f0f0f2.940:e5e7e6,0:ecebec.40:e7e8ea.130:e2e2e4.160:ebebed.210:f7f7f9.230:eae9ed.410:edecf0.500:d8d7dd.520:e2e1e5.570:eaeaed.720:fbfbfb.740:e7e7ec.870:f9f8fb.940:ebebed.990:f2f1f6.1020:e7e6ec|0:e7e6eb.330:e9e9eb.370:ececee.460:f9fafa.580:f6f7f7.620:f5f7f8.650:e9e9eb.710:f1f0f3.750:e5e6e5.910:f9f9f9.940:e8e7eb.970:f8f8fa.1000:e2e2e4.1020:e5e5e7.1050:ececed,0:edecf0.110:ebebed.140:f2f2f4.170:e9e9ed.210:f5f4f6.230:e8e7ec.410:e5e1e6.560:f7f7f9.580:eaeaee.840:ebebec.870:f9f8fb.890:eae9ee.960:e4e3e8.1000:e8e7ed|0:e8e7ec.260:e9e9ec.340:eaeaec.380:e9e8ee.430:f7f7f9.490:ceced0.510:ebebed.540:ebeaef.690:f3f3f5.760:dbdbdf.780:f0f0f2.830:e4e5e5.1010:f8f8fa.1050:eeeef0,0:ebebee.140:eeeef0.170:efeff0.220:e8e7eb.400:ebebee.510:e9e8eb.650:e4e4e8.710:eeeef0.740:ececed.790:eaeaee.840:e8e7ec.920:dad9de.960:eaeaee|0:e9e9eb.400:f6f6f8.420:e9e9ed.480:efeff2.550:eeeef0.590:e7e6ec.720:f4f4f6.760:ebeaf0.790:fdfdfe.810:ebeaef.830:e0e0e4.860:fcfcfe.880:e3e5e4,0:dadadb.10:ecebef.130:ededef.170:eeeef1.210:e8e8ea.270:e5e5e9.390:ebebef.470:e9e8ec.640:e4e4e6.660:f9f9f8.680:e9e9ec.780:e9e9ed.840:e9e9ed.960:f3f3f5.990:e9e8ed|0:e8e9eb.430:e2e2e4.460:e8e8ea.520:ededf0.580:ecebf0.790:e9e9ec.830:fcfdfa.850:e4e4e7.900:fafafa.930:e4e6e5,0:ebebed.170:efeef0.210:e6e5e9.270:e4e4e8.390:ececef.450:eae9ee.610:f6f6f8.640:e1e0e2.680:f7f7f9.700:dcdcde.720:eaeaec.750:e4e4e6.790:ebebed.840:ead8de.920:eae9ee|0:e7e7e9.330:f3f5f4.360:edeeee.400:e7e9e9.430:edecf1.470:eeeef0.550:e9e9ed.580:d4d3d8.600:ebeaee.790:f4f4f6.820:eaeaee.860:fdfdfe.880:e3e2e8.930:fafafa.960:e5e6e6,0:ececee.120:ececef.250:dad9de.270:ebeaef.360:cbcad0.390:ececef.440:e9e7ec.540:dddcdf.570:e8e8ec.600:fafafa.620:e3e3e6.680:f8f8fa.700:dcdcdd.720:e3e2e7.770:eae9ee.840:edcbd1.880:e9e8ed|0:e6e7e9.390:f2f2f4.420:ebebed.480:f7f7f9.530:e7e6e9.570:dddce2.610:ebeaef.800:f5f5f7.840:eae9ee.880:fefefe.900:e6e5ea.960:f9f9f9.990:e4e6e5,0:ededef.80:e7e6ea.150:eeeef1.250:dddce2.270:e3e3e7.390:e7e7e8.430:e7dfe5.570:e8e7ea.590:f7f7f9.620:e2e2e6.690:cecdd2.710:eae1e6.860:e9e8ed.970:e3e2e7.1010:e8e7ed|0:e7e8e9.400:eeedf0.480:f9f9fb.520:ececee.580:e6e5eb.620:ebebef.820:ededf0.890:fefeff.910:e5e4ea.970:fcfcfd.1000:e4e5e5,0:edecef.80:e9e8ee.110:dbdbde.130:e9e8ed.150:f3f3f5.170:e8e8ea.190:e9e8ec.270:edecf1.320:dcdbe1.390:dcdbdf.410:e8e4e8.570:f1f0f2.620:e1e0e5.710:edecf0.740:d9d9db.760:e9dce2.850:e9e9ee.970:efeff1.1000:bdbdbe.1030:e5e4e8|0:e6e7e9.390:eeeef0.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ebebef.640:ecebef.850:e8e8ec.890:fbfbfc.920:e5e5e8.980:fefffe.1000:e5e7e6,0:ededef.80:e9e9ed.110:dbdbde.130:e9e8ed.150:ebebed.260:e7e6e8.300:e0e0e3.390:dbdbdd.410:ebebed.520:eedfe2.550:d8dadc.570:f1f0f2.620:e2e1e6.710:e4e4e7.760:eae0e4.850:e9e8ee.970:efeef4.1000:c1c0c6.1040:e3e2e6|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e9e8eb.890:fbfbfb.920:e5e4e8.980:fafbf9.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e2e1e5|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e2e1e5|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e2e1e5|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e2e1e5|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e3e5e4,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:eae7ed.970:efeef4.1000:c1c0c6.1040:e3e2e7|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e4e4e8.980:f9faf8.1010:e5e7e6,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e2e1e6.710:e4e4e7.760:e9dadf.840:e7e6eb.1010:d7d6dc|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ebebef.850:e8e8ec.890:fbfbfb.920:e2e1e6.960:eaeaec,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dad9de.390:dbdbdd.410:e8e4e8.570:f2f1f3.620:e1e1e6.700:e6e5ea.1010:d7d6dc|0:e7e8ea.480:f7f7f9.540:f9f9fb.570:d5d5d7.590:ecebf0.640:ecebef,0:ededef.80:e9e9ec.110:dbdbde.130:e9e8ed.150:eaeaed.270:ededf1.320:dbdade.380:e9e7ec.1000:d8d7dd|0:eaeaed,0:ededef.80:e9e9ec.110:dbdbde.130:eae9ee.790:e6e4e9.1010:d7d6dc|0:ebebee,0:ebeaef.790:e6e4e9.1010:d7d6dc|0:ebebee,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.790:e6e4e9.1010:d7d6dc|0:ebebef,0:eae9ef.760:e6e4e9.980:c7c7df.1060:323fff|0:eaeaee.1060:323fff,0:e9e8ed.870:c9cae0.960:323fff|0:eaeaee.960:323fff,0:e9e7ed.780:cfcfdf.860:323fff|0:ebeaef.860:323fff,0:e8e7ec.680:d0cfdd.760:323fff|0:ebebef.760:323fff,0:e9e7ec.590:d0cfdd.670:323fff|0:ebebf0.670:323fff,0:e8e6eb.460:cfcfdd.540:323fff|0:eaeaef.540:323fff,0:e7e5eb.360:d7d6dd.430:323fff|0:ececf0.430:323fff,0:e6e4e9.250:d7d6dc.320:323fff|0:ececf0.320:323fff,0:e7e6ec.130:c7c7de.210:323fff|0:e4e5ee.210:323fff,0:cbcbdc.90:323fff|0:dbddea.90:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:323fff|0:323fff,0:3542ff|0:3542ff,0:3441ff.970:ffffff|0:3441ff.970:ffffff,0:3340ff.870:ffffff|0:3340ff.870:ffffff,0:3441ff.770:ffffff|0:3441ff.770:ffffff,0:3441ff.670:ffffff|0:3441ff.670:ffffff,0:3441ff.570:ffffff|0:3441ff.570:ffffff,0:323fff.470:ffffff|0:323fff.470:ffffff,0:3340ff.370:ffffff|0:3340ff.370:ffffff,0:323ffe.270:ffffff|0:323ffe.270:ffffff,0:3643ff.180:ffffff|0:3643ff.180:ffffff,0:3c49ff.80:ffffff|0:3c49ff.80:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:fefeff.1050:3d2ff8|0:fefeff.1050:3d2ff8,0:fefeff.950:3d2ff8|0:fefeff.950:3d2ff8,0:fefeff.850:3d2ff8|0:fefeff.850:3d2ff8,0:fefeff.750:3d2ff8|0:fefeff.750:3d2ff8,0:fefeff.650:3d2ff8|0:fefeff.650:3d2ff8,0:fefeff.550:3d2ff8|0:fefeff.550:3d2ff8,0:fefeff.450:3d2ff8|0:fefeff.450:3d2ff8,0:fdfdff.350:3d2ff8|0:fdfdff.350:3d2ff8,0:f9f9ff.250:3d2ff8|0:f9f9ff.250:3d2ff8,0:fafafe.150:3d2ff8|0:fafafe.150:3d2ff8,0:e8e6fc.50:3f31f6|0:e8e6fc.50:3f31f6,0:ecebfd.1030:ffffff|0:ecebfd.1030:ffffff,0:ecebfd.930:ffffff|0:ecebfd.930:ffffff,0:ecebfd.830:ffffff|0:ecebfd.830:ffffff,0:ecebfd.720:ffffff|0:ecebfd.720:ffffff,0:ecebfd.630:ffffff|0:ecebfd.630:ffffff,0:ecebfd.530:ffffff|0:ecebfd.530:ffffff,0:ecebfd.430:ffffff|0:ecebfd.430:ffffff,0:ecebfd.330:ffffff|0:ecebfd.330:fefefe,0:13131f.230:ffffff|0:13131f.230:fdfdfd,0:1a1a25.130:ffffff|0:1a1a25.130:ffffff.450:fbfbfb,0:403f48.30:ffffff|0:403f48.30:fcfcfd,0:ffffff|0:ffffff.330:fbfbfc,0:ffffff|0:ffffff.330:fbfbfc,0:ffffff|0:ffffff.330:fbfbfc,0:ffffff|0:ffffff.330:fbfbfc,0:ffffff|0:ffffff.330:fbfbfb,0:ffffff|0:fdfdfd,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff.500:d5d5d5.520:f9f9f9.560:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff.980:e8e8e8|0:ffffff.980:e7e7e7,0:ffffff.880:e7e7e7|0:ffffff.880:e6e6e7,0:ffffff.780:e7e7e7|0:ffffff.780:e3e4e7,0:ffffff.680:e7e7e7|0:ffffff.680:e3e3e7.930:dedde7.1020:d4d6e8.1040:e3e3e6.1060:d1d0e9,0:ffffff.580:e7e7e7|0:ffffff.580:e3e3e7.780:dddde8.870:d0d0e8.890:e5e5e6.910:d2d2e8.940:e1e2e6.960:cacae9.980:e2e2e5.1000:cdcde9.1030:e0e0e6.1050:cfcfe8,0:ffffff.480:e7e7e7|0:ffffff.480:e4e3e7.640:dbdbe7.740:e1e0e8.770:cbcbe9.790:e3e4e6.810:cccee8.840:e1e1e6.860:c4c4e9.880:d2d2e9.930:dedfe6.950:bfc0e9.970:d2d3e8.1020:e0e0e6.1040:c2c2eb.1060:e2e2e8,0:ffffff.380:e7e7e7|0:ffffff.380:e3e3e7.540:d6d6e7.560:e5e5e8.580:cfd0e8.600:d8d9e8.650:e2e3e9.670:c5c6e8.690:d3d3e8.740:dfdfe8.760:bebeea.780:cecee7.830:dddee8.850:b8b9ea.870:cecee9.920:e0e0e5.940:bbbcec.960:d4d4e8.1010:e4e4e7.1030:c6c6e9.1050:e1e0e7,0:ffffff.290:e7e7e7|0:ffffff.290:e3e2e7.440:d3d4e6.460:e5e5e4.480:d0d0e9.500:dfe1e7.530:cbcceb.550:e4e4e5.570:c6c7e8.590:d3d3e8.640:e2e1e7.660:cfcfe8.710:bbbbec.730:dfdfe8.750:c7c8e9.820:e0e0e6.840:c4c4e9.870:dfdfe9.890:c6c6e9.910:e4e3e6.930:cdcce8.960:e3e3e7.980:d3d4e8.1000:dedee7.1040:e1e2e5,0:ffffff.190:e7e7e7|0:ffffff.190:e3e3e7.340:d4d3e7.360:e6e5e5.380:d4d5e7.410:e2e3e9.430:c9cbe8.450:d6d6e8.500:e1e2e5.520:c1c1e9.540:d1d1e8.590:dedfe6.610:b9baea.630:cccde9.680:dfdee7.700:bcbaeb.720:cfcfe7.770:e2e1e6.790:c5c5e9.810:d6d5e8.860:e5e4e7.880:d2d3e9.900:e2e4e8.930:d7d8e7.950:e3e2e7,0:ffffff.90:e7e7e7|0:ffffff.90:e1e1e7.260:e0e2e6.290:d1d2e8.310:e5e4e7.330:cacaeb.350:d6d6e7.400:e2e2e6.420:c0c1e8.440:d0d0e8.490:e0e0e5.510:c7c7ea.580:dfe0e6.600:bbbbea.620:cecfe9.670:e2e1e7.690:c4c6e8.710:dedee6.740:c7c8e9.760:e4e4e8.780:d5d7e8.810:e3e4e6.830:d6d8ea.850:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cecee8.1030:d5d5e8|0:e1e1e7.170:e2e1e7.200:d0d1e7.220:e5e4e8.240:c9cbe8.260:d4d5e8.310:e2e2e7.330:c1c1ec.350:cfd0e8.400:dfe0e8.420:c6c7ea.490:dfe0e7.510:c7c9e8.580:e2e1e7.600:c4c5ea.620:dedee8.650:c6c7e9.670:e4e4e5.690:d6d7e8.720:e4e5e5.740:d4d7e7.760:e4e4e7,0:e7e7e7.1010:cfcfe7.1030:d6d6e6|0:e1e1e7.170:e2e2e7.200:d1d3e7.220:e5e4e5.240:cacce9.260:dedfe7.290:c8c9ea.310:e4e3e8.330:c2c2eb.350:d0d1e8.400:e0e1e8.420:c7c7ea.490:e0e1e8.510:c8cae9.580:e2e2e7.600:c6c7e8.620:dfdfe7.650:c7c7e9.670:e5e4e6.690:d7d7e8.720:e5e5e6.740:d5d8e7.760:e5e5e7,0:e7e7e7.1010:cfcfe7.1030:d6d6e6|0:e1e1e7.170:e2e2e7.200:d1d3e7.220:e5e4e5.240:cacce9.260:dedfe7.290:c8c9ea.310:e4e3e8.330:c2c2eb.350:d0d1e8.400:e0e1e8.420:c7c7ea.490:e0e1e8.510:c8cae9.580:e2e2e7.600:c6c7e8.620:dfdfe7.650:c7c7e9.670:e5e4e6.690:d7d7e8.720:e5e5e6.740:d5d8e7.760:e5e5e7,0:e7e7e7.1010:cfcfe7.1030:d6d6e6|0:e1e1e7.170:e2e2e8.200:d1d2e7.220:e5e4e5.240:cbccea.260:dedfe7.290:c8c9e9.310:e4e4e6.330:c3c3ec.350:dbdce6.380:c1c1eb.400:e0e1e7.420:c8c8e9.490:e0e1e8.510:c9cae9.580:e2e2e7.600:c5c6e8.620:dfdfe7.650:c7c7e9.670:e5e4e5.690:d7d8e8.720:e5e5e6.740:d5d8e5.760:e5e5e7,0:e7e7e7.1010:d2d0e8.1030:d6d7e7|0:e2e1e7.170:e3e2e9.200:d3d4e7.220:e5e5e6.240:cccce9.260:dfe0e7.290:cacaeb.310:e4e4e6.330:c4c4ea.350:dbdde6.380:c2c3ea.400:e2e1e8.420:cac9e9.490:e1e1e6.510:cfd0e8.560:c0c0e9.580:e2e2e6.600:c7c8e8.620:e0dfe7.650:c9c9e8.670:dcdce7.710:e4e3e7.740:e4e4e7,0:e7e7e7.1010:d4d1ea.1030:e0dfe6.1060:cdcce7|0:e2e2e7.200:d5d4e9.220:e6e4e6.240:cecee9.260:dfe0e7.290:cccce9.310:e4e4e5.330:c7c7e9.350:dddde8.380:c6c5eb.400:e2e1e7.420:cccce8.490:e1e1e6.510:d1d1e7.560:c3c3ea.580:e3e3e5.600:cacae9.620:e0dfe6.650:cbcce8.670:e5e5e5.690:e4e3e7,0:e7e7e7.1010:dddce7.1060:d2d0e7|0:e3e3e6.200:d7d9e8.220:e6e5e6.240:d6d8e6.270:e0e2e9.290:d0d1e7.310:e4e4e9.330:cccde9.350:dfdfe8.380:cccce9.400:e3e2e6.420:c8c8e7.440:dcdce7.470:c9c7ea.490:e2e2e6.510:c8c7e9.530:dddde7.560:cac9ea.580:e3e4e7.600:ced0e6.620:e2e1e6.650:d1d0e7.670:e4e4e7,0:e7e7e7.1060:d9d8e7|0:e2e2e7.380:d5d6e8.400:e4e4e4.420:d5d8e7.450:e0e1e5.470:d3d4e7.490:e3e3e7,0:e7e7e7|0:e4e4e7,0:e7e7e7|0:e6e6e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7|0:e7e7e7,0:e7e7e7.1060:fcfcfc|0:e7e7e7.1060:fcfcfc,0:e7e7e7.960:fefefe|0:e7e7e7.960:fefefe,0:e7e7e7.860:ffffff|0:e7e7e7.860:ffffff,0:e7e7e7.760:ffffff|0:e7e7e7.760:ffffff,0:e7e7e7.660:ffffff|0:e7e7e7.660:ffffff,0:e7e7e7.560:ffffff|0:e7e7e7.560:ffffff,0:e7e7e7.460:ffffff|0:e7e7e7.460:ffffff,0:e7e7e7.360:ffffff|0:e7e7e7.360:ffffff,0:e7e7e7.260:ffffff|0:e7e7e7.260:ffffff,0:e7e7e7.160:ffffff|0:e7e7e7.160:ffffff,0:e7e7e7.60:ffffff|0:e7e7e7.60:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:fefefe.310:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:ffffff|0:ffffff,0:fdfeff.1050:1236fe|0:fdfeff.1050:1236fe,0:fdfeff.950:1236fe|0:fdfeff.950:1236fe,0:fdfdff.850:1236fe|0:fdfdff.850:1236fe,0:fdfdff.750:1236fe|0:fdfdff.750:1236fe,0:fcfdff.650:1236fe|0:fcfdff.650:1236fe,0:fcfcff.550:1236fe|0:fcfcff.550:1236fe,0:fdfdff.450:1236fe|0:fdfdff.450:1236fe,0:fefeff.360:1236fe|0:fefeff.360:1236fe,0:f8f9ff.260:1236fe|0:f8f9ff.260:1236fe,0:fefeff.160:1236fe|0:fefeff.160:1236fe,0:eceffe.80:1236fe|0:eceffe.80:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1236fe|0:1236fe,0:1337fe.1040:ffffff|0:1337fe.1040:ffffff,0:1437fe.950:ffffff|0:1437fe.950:ffffff,0:1437fe.850:ffffff|0:1437fe.850:ffffff,0:1236fe.730:ffffff|0:1236fe.730:ffffff,0:1438fe.640:ffffff|0:1438fe.640:ffffff,0:1539fe.540:ffffff|0:1539fe.540:ffffff,0:1337fe.430:ffffff|0:1337fe.430:ffffff,0:163afe.340:ffffff|0:163afe.340:ffffff,0:1236fe.230:ffffff|0:1236fe.230:ffffff,0:1d3ffe.130:ffffff|0:1d3ffe.130:ffffff,0:4c67fe.30:ffffff|0:4c67fe.30:ffffff,0:e6e7f2.10:ffffff|0:e6e7f2.10:ffffff".split(','), GUT_STEP = 100, gutL = $('gutL'), gutR = $('gutR');
-const GUTR = GUT.map(r => r.split('|').map(side => side.split('.').map(t => { const [a, b] = t.split(':'); return [+a, '#' + b]; })));
+const BANDS = [[0, '#ffffff'], [1401, '#1135fd'], [3376, '#e8e8ea'], [4457, '#ebebe8'], [5435, '#ffffff'], [B_TOP, '#000000'], [B_TOP + 1080, '#eeeef1'], [VID_TOP + 1080, '#3333fb'], [S3_TOP, '#ffffff'], [S4_TOP, 'S4'], [S4_TOP + 1080, '#ffffff'], [S7_TOP, '#e7e7e7'], [S7_TOP + 1080, '#ffffff'], [S9_TOP, '#1135fd'], [S10_TOP, '#ffffff']];
 let ox = 0, gutKey = '';
 /* yc que corresponde a un scroll dado (las pausas de cada sección) */
 const ycAt = v => {
@@ -616,14 +638,16 @@ const ycAt = v => {
 };
 const paintGut = (y, yc) => {
   if (ox < .5) return;
-  const i = Math.round(clamp(y / GUT_STEP, 0, GUTR.length - 1)), sh = yc - ycAt(i * GUT_STEP);
-  const grad = runs => {
-    const st = runs.map((r, k) => { const a = Math.max(0, (r[0] - sh)) * s, b = k + 1 < runs.length ? Math.max(0, (runs[k + 1][0] - sh)) * s : 99999; return `${r[1]} ${a.toFixed(1)}px ${b.toFixed(1)}px`; });
-    return `linear-gradient(${st.join(',')})`;
-  };
-  const L = grad(GUTR[i][0]), R = grad(GUTR[i][1]);
-  if (L + R === gutKey) return; gutKey = L + R;
-  gutL.style.background = L; gutR.style.background = R;
+  const st = [];
+  BANDS.forEach((bd, i) => {
+    const top = bd[0], bot = i + 1 < BANDS.length ? BANDS[i + 1][0] : CONTENT;
+    if (bot <= yc || top >= yc + H) return;
+    const col = bd[1] === 'S4' ? (appCol || '#3c2df4') : bd[1];
+    st.push(`${col} ${(Math.max(0, top - yc) * s).toFixed(1)}px ${(Math.min(H, bot - yc) * s).toFixed(1)}px`);
+  });
+  const g = `linear-gradient(${st.join(',')})`;
+  if (g === gutKey) return; gutKey = g;
+  gutL.style.background = gutR.style.background = g;
 };
 let s = 1, H = 1080, dpr = 1, Ptop = 807, PH = 80, Pc = 847, y1 = 1023, cr = [];
 const sizeCanvas = (cv, w, h) => { cv.width = Math.round(w * s * dpr); cv.height = Math.round(h * s * dpr); cv._k = cv.width / w; };
@@ -644,6 +668,7 @@ function layout() {
   PINS = [
     { at: y1, len: MORPH + SPIN },
     { at: Math.min(MAP_TOP, CONTENT - H), len: GLASS },
+    { at: Math.min(SUB_TOP, CONTENT - H), len: SUB },
     { at: Math.min(VID_TOP, CONTENT - H), len: VID },
     { at: Math.min(V2_TOP, CONTENT - H), len: V2 },
     { at: Math.min(S3_TOP, CONTENT - H), len: S3 },
@@ -656,9 +681,8 @@ function layout() {
   $('spacer').style.height = ((CONTENT - H) + PINS.reduce((a, b) => a + b.len, 0)) * s + innerHeight + 'px';
   fx.width = Math.round(innerWidth * dpr); fx.height = Math.round(innerHeight * dpr);
   sizeCanvas(circle, 462, 462);
-  sizeCanvas(f1, 1398, 505); sizeCanvas(f2, 1398, 505);
+  sizeCanvas(tdots, 1920, 1280); sizeCanvas(bdots, 1920, 1080);
   half.width = Math.round(1920 * s); half.height = Math.round(1968 * s); half._k = half.width / 1920;
-  sizeCanvas(leds, 425, 207);
   sizeCanvas(lines3, 1920, 1080);
   ruta.width = Math.round(1920 * Math.min(s * dpr, 1.5)); ruta.height = Math.round(ruta.width * 1080 / 1920); lastF = -1;
   whyH = why.offsetHeight;
@@ -666,20 +690,39 @@ function layout() {
   cr = chars.map(c => { const r = c.getBoundingClientRect(); return { x: (r.left - o.left) / s, y: (r.top - o.top) / s, w: r.width / s, h: r.height / s }; });
 }
 
-function drawField(cv, top, yc, now) {
-  if (top - yc > H || top + 505 - yc < 0) return;
-  const q = clamp((H - (top - yc)) / 900);
-  const c = cv.getContext('2d'), k = cv._k;
-  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
-  c.setTransform(k, 0, 0, k, 10 * k, 10 * k);
+function drawTerr(yc, now) {
+  if (T_TOP - yc > H || T_TOP + 1280 - yc < 0) return;
+  const q = clamp((H - (T_TOP + 200 - yc)) / 950);
+  const c = tdots.getContext('2d'), k = tdots._k;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, tdots.width, tdots.height);
+  c.setTransform(k, 0, 0, k, 0, 0);
   c.fillStyle = '#fff';
-  for (const p of FD) {
+  const px = (mX - ox) / s, py = mY / s + yc - T_TOP, R2 = 2 * 125 * 125;
+  for (const p of TD) {
     const a = clamp((q - p.th * .85) / .15);
+    let want = 1;
+    if (mIn && !reduce) { const dx = p.x - px, dy = p.y - py, d2 = dx * dx + dy * dy; if (d2 < 9 * R2) want = 1 + .75 * Math.exp(-d2 / R2); }
+    p.g += (want - p.g) * .14;
     if (a <= 0) continue;
-    c.globalAlpha = p.tw && !reduce ? .55 + .45 * (.5 + .5 * Math.sin(now * .0016 + p.ph)) : 1;
-    c.beginPath(); c.arc(p.x, p.y, p.r * Math.max(0, back(a)), 0, 6.2832); c.fill();
+    c.globalAlpha = clamp((p.y - 60) / 180);
+    c.beginPath(); c.arc(p.x, p.y, Math.max(0, Math.min(12.5, p.r * p.g) * back(a)), 0, 6.2832); c.fill();
   }
   c.globalAlpha = 1;
+}
+function drawBlack(yc, now) {
+  if (B_TOP - yc > H || B_TOP + 1080 - yc < 0) return;
+  const q = clamp((yc + H - B_TOP) / (H * .95));
+  const c = bdots.getContext('2d'), k = bdots._k;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, bdots.width, bdots.height);
+  c.setTransform(k, 0, 0, k, 0, 0);
+  c.fillStyle = '#3a3a3a';
+  const tw = reduce ? 0 : now * .0012;
+  for (const p of BD) {
+    const a = clamp((q - .1 - p.th) / .2);
+    if (a <= 0) continue;
+    const w = 1 + .1 * Math.sin(tw + p.x * .006 + p.y * .004);
+    c.beginPath(); c.arc(p.x, p.y, p.r * eout(a) * w, 0, 6.2832); c.fill();
+  }
 }
 
 let ys = scrollY / s, idle = 0, last = performance.now();
@@ -763,13 +806,8 @@ function frame(now) {
   cctx.globalAlpha = 1;
 
   /* 01 · Territorio testigo */
-  drawField(f1, 2250, yc, now);
-  drawField(f2, 2628, yc, now);
-  const pt = clamp((H - (2573 - yc) - 40) / 300);
-  pill.style.opacity = pt;
-  pill.style.transform = `scale(${.6 + .4 * eout(pt)})`;
-  const tt = clamp((H - (2674 - yc) - 60) / 380);
-  title.style.transform = `translateY(${(1 - eout(tt)) * 115}%)`;
+  drawTerr(yc, now);
+  drawBlack(yc, now);
 
   /* "Belgrano y Núñez" queda pegado arriba; el mapa pasa por debajo y lo vuelve negro */
   const pl = clamp(yc + PLACE_TOP, PLACE_A, PLACE_B);
@@ -797,35 +835,19 @@ function frame(now) {
     r.el.style.transform = `translateY(${(1 - eout(t)) * 46}px)`;
   }
 
-  /* luces rojas: titilan como un cartel LED */
-  if (4531 - yc < H && 4738 - yc > 0) {
-    const c = leds.getContext('2d'), k = leds._k;
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, leds.width, leds.height);
-    c.setTransform(k, 0, 0, k, 20 * k, 20 * k);
-    c.fillStyle = '#ff0000';
-    const on = clamp((yc + H - 4551 - 60) / 300);
-    for (const p of LD) {
-      const a = clamp((on - p.x / 385 * .6) / .4);
-      if (a <= 0) continue;
-      c.globalAlpha = reduce ? 1 : .35 + .65 * (.5 + .5 * Math.sin(now * .001 * p.sp * 3 + p.ph)) ** 2;
-      c.beginPath(); c.arc(p.x, p.y, p.r * back(a), 0, 6.2832); c.fill();
-    }
-    c.globalAlpha = 1;
-  }
-
   /* halftone lavanda: aparece con el scroll y respira en ola */
   if (HALF_TOP - yc < H && HALF_TOP + 1968 - yc > 0) {
     const c = half.getContext('2d'), k = half._k;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, half.width, half.height);
     c.setTransform(k, 0, 0, k, 0, 0);
     c.fillStyle = '#9e9efe';
-    const edge = yc + H - HALF_TOP;
+    const edge = yc + H - HALF_TOP, hf = 1 - clamp((yc - SUB_TOP + 700) / 600);
     const tw = reduce ? 0 : now * .0014;
     for (const p of HD) {
       const a = clamp((edge - p.y - p.j) / 220);
       if (a <= 0) continue;
       const w = 1 + .14 * Math.sin(tw + p.x * .005 - p.y * .004);
-      c.globalAlpha = .24 * Math.min(1, a * 1.4);
+      c.globalAlpha = .24 * Math.min(1, a * 1.4) * hf;
       c.beginPath(); c.arc(p.x, p.y, p.r * eout(a) * w, 0, 6.2832); c.fill();
     }
     c.globalAlpha = 1;
@@ -838,10 +860,28 @@ function frame(now) {
   who2.style.transform = `translate(${-clamp(v, -700, 700) * .2}px, ${bob(v * .045 + 1.3)}px)`;
 
   /* la frase queda centrada y la pregunta la empuja hacia arriba */
-  why.style.top = clamp(yc + (H - whyH) / 2, 5920, ASK_TOP - WHY_GAP - whyH) + 'px';
+  why.style.top = clamp(yc + (H - whyH) / 2, 5920, SUB_TOP + (H - whyH) / 2) + 'px';
+  {
+    /* subte: la frase entra por la izquierda y la foto por la derecha; se cruzan (la frase se vuelve blanca sobre la foto) y quedan lado a lado */
+    const P = prog[2], wo = clamp(P / .1);
+    why.style.opacity = 1 - wo;
+    why.style.transform = `translateY(${-eio(wo) * 70}px)`;
+    const st = clamp(yc, SUB_TOP, ASK_TOP - WHY_GAP - 707);
+    sub.style.transform = `translateY(${st - SUB_TOP}px)`;
+    if (SUB_TOP - yc < H + 400 && SUB_TOP + 1080 - yc > -400) {
+      const t = (1 - Math.cos(Math.PI * clamp((P - .03) / .77))) / 2;
+      const tx = lerp(-500, 1033, t), ix = lerp(1925, 371, t);
+      subK.style.transform = subW.style.transform = `translateX(${tx}px)`;
+      subImg.style.transform = `translateX(${ix}px)`;
+      const tw = subK.offsetWidth, th = subK.offsetHeight, ty = 317, iy = 294;
+      const L = Math.max(0, ix - tx), R = Math.max(0, tx + tw - (ix + 620)), T = Math.max(0, iy - ty), B = Math.max(0, ty + th - (iy + 413));
+      if (ix >= tx + tw || ix + 620 <= tx) subW.style.clipPath = 'inset(0 100% 0 0)';
+      else subW.style.clipPath = `inset(${T}px ${R}px ${B}px ${L}px)`;
+    }
+  }
 
   /* logo final: aparece y luego el aura de la O late como un radar */
-  const lv = yc + H - 7890 > 260;
+  const lv = yc + H - 8341 > 260;
   if (lv !== logoOn) {
     logoOn = lv; logo2.classList.toggle('on', lv);
     clearTimeout(liveT);
@@ -849,9 +889,9 @@ function frame(now) {
   }
 
   /* recorrido: el colectivo avanza con el scroll y el texto se va leyendo */
-  if (yc > 6500) askFrames();
+  if (yc > 8031) askFrames();
   if (VID_TOP - yc < H * 1.2 && framesAsked) {
-    const r = clamp(prog[2] * VID / VID_PLAY);
+    const r = clamp(prog[3] * VID / VID_PLAY);
     const want = Math.round(clamp(r / .9) * (NF - 1));
     let i = want; while (i > 0 && !(frames[i] && frames[i].ok)) i--;
     if (i !== lastF && frames[i] && frames[i].ok) {
@@ -869,15 +909,15 @@ function frame(now) {
   }
 
   /* actores: el video avanza con el scroll */
-  if (yc > 8200) askAct();
+  if (yc > 9731) askAct();
   if (actReady && V2_TOP - yc < H * 1.2) {
-    actWant = clamp(prog[3] / .95) * Math.max(0, (actV.duration || 23.5) - .05);
+    actWant = clamp(prog[4] / .95) * Math.max(0, (actV.duration || 23.5) - .05);
     if (!actV.seeking && Math.abs(actV.currentTime - actWant) > .03) actV.currentTime = actWant;
   }
 
   /* el vidrio sube sobre el mapa y el logo late como un radar */
   {
-    const gp = clamp((prog[2] * VID - VID_PLAY - 100) / 650);
+    const gp = clamp((prog[3] * VID - VID_PLAY - 100) / 650);
     rGlassG.style.transform = `translateY(${(1 - eio(gp)) * 100}%)`;
     const on = gp > .75;
     if (on !== ringOn) {
@@ -888,7 +928,7 @@ function frame(now) {
 
   /* esquema de la app: título, teléfono y cada función con su línea */
   if (S3_TOP - yc < H && S3_TOP + 1080 - yc > 0) {
-    const q = prog[4];
+    const q = prog[5];
     const enter = clamp((yc + H - S3_TOP) / H);
     s3h.forEach((w, j) => { const t = eout(clamp((enter - .45 - j * .12) / .35)); w.style.transform = `translateY(${(1 - t) * 105}%)`; });
     const ph = eout(clamp((enter - .55) / .45 + q * 3));
@@ -923,7 +963,7 @@ function frame(now) {
   }
 
   /* video vertical de la app: avanza con el scroll */
-  if (yc > 10200) askApp();
+  if (yc > 11731) askApp();
   {
     const top = S4_TOP - yc, inV = top < H * .55 && top + 1080 > H * .45;
     if (inV && !appIn) {           // al llegar: arranca desde el principio (o sigue si ya estaba andando)
@@ -936,7 +976,7 @@ function frame(now) {
 
   /* el sistema desktop: las webs chicas se agrandan y cada una sale de la foto */
   if (S5_TOP - yc < H && S5_TOP + 1080 - yc > 0) {
-    const P = prog[5], enter = clamp((yc + H - S5_TOP) / (H * .9));
+    const P = prog[6], enter = clamp((yc + H - S5_TOP) / (H * .9));
     s5t.forEach((el, j) => { const t = eout(clamp((enter - .35 - j * .12) / .4)); el.style.opacity = t * (1 - clamp(outMax(P) * 2.5)); el.style.transform = `translateY(${(1 - t) * 40}px)`; });
     const tb = eio(clamp((P - .06) / .12));
     const om = outMax(P);
@@ -958,7 +998,7 @@ function frame(now) {
 
   /* afiche: chico arriba a la derecha → grande a la izquierda; el texto cambia de lado */
   if (S6_TOP - yc < H && S6_TOP + 1080 - yc > 0) {
-    const P = prog[6], enter = clamp((yc + H - S6_TOP) / (H * .9));
+    const P = prog[7], enter = clamp((yc + H - S6_TOP) / (H * .9));
     const t = eio(clamp((P - .12) / .66)), inA = eout(clamp((enter - .35) / .5));
     const w = lerp(AF_A.w, AF_B.w, t);
     place(afiche, lerp(AF_A.x, AF_B.x, t), lerp(AF_A.y, AF_B.y, t) + (1 - inA) * 50, w / 800, inA);
@@ -969,7 +1009,7 @@ function frame(now) {
 
   /* sistema físico: cuatro piezas chicas → crecen → cada una sale de su tarjeta y las otras se acomodan alrededor */
   if (S7_TOP - yc < H && S7_TOP + 1080 - yc > 0) {
-    const P = prog[7], enter = clamp((yc + H - S7_TOP) / (H * .9)), now = performance.now() / 1000;
+    const P = prog[8], enter = clamp((yc + H - S7_TOP) / (H * .9)), now = performance.now() / 1000;
     const tA = A_AT.map(a => clamp((P - a) / A_LEN)), tB = A_AT.map(a => clamp((P - a - B_GAP) / B_LEN)), off = tB.map(t => t * SCR);
     let cur = -1; A_AT.forEach((a, k) => { if (P >= a) cur = k; });
     const d0 = eio(tA[0]);
@@ -1041,7 +1081,7 @@ function frame(now) {
   /* mapa con las piezas: el video avanza con el scroll y la información entra por los costados */
   if (yc > S7_TOP - 400) askMap();
   if (S8_TOP - yc < H && S8_TOP + 1080 - yc > 0) {
-    const P = prog[8], enter = clamp((yc + H - S8_TOP) / (H * .9));
+    const P = prog[9], enter = clamp((yc + H - S8_TOP) / (H * .9));
     if (mapReady) {
       mapWant = clamp((P - .03) / .8) * Math.min(9.45, Math.max(0, (mapV.duration || 10) - .05));   // los últimos cuadros del video son blancos
       if (!mapV.seeking && Math.abs(mapV.currentTime - mapWant) > .03) mapV.currentTime = mapWant;
