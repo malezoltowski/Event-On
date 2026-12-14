@@ -16,7 +16,7 @@ html,body{background:var(--bg)}
 body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #stage{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
 #world,#overlay{position:absolute;left:0;top:0;width:1920px;transform-origin:0 0}
-#world{height:20051px;will-change:transform}
+#world{height:21131px;will-change:transform}
 #overlay{height:100%;pointer-events:none}
 .abs{position:absolute}
 #blue{left:0;top:1401px;width:1920px;height:1975px;background:var(--blue)}
@@ -69,10 +69,13 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .subT span.j{text-align:justify;text-align-last:justify;white-space:normal}
 #subW{color:#fff}
 #blk{left:0;top:9251px;width:1920px;height:1080px;background:#000;overflow:hidden}
-#bdots{position:absolute;left:0;top:0;width:1920px;height:1080px}
-.bk{color:#fff;width:300px}
-.bk b{display:block;font-weight:700;font-size:25px;line-height:1.5}
-.bk span{display:block;margin-top:6px;font-weight:300;font-size:25px;line-height:1.36}
+#bdots{position:absolute;left:0;top:0;width:1920px;height:1080px;filter:blur(2.4px)}
+#hT{position:absolute;left:1188px;top:118px;color:#fff;font-weight:300;font-size:60px;line-height:1.04;letter-spacing:-.005em;will-change:transform,opacity}
+#hT b{font-weight:700}
+#hT span{display:block;opacity:0;will-change:transform,opacity}
+.bk{position:absolute;left:1196px;color:#fff;width:290px;opacity:0;will-change:transform,opacity,filter}
+.bk b{display:block;font-weight:700;font-size:21px;line-height:1.4}
+.bk span{display:block;margin-top:4px;font-weight:300;font-size:21px;line-height:1.38;color:rgba(255,255,255,.92)}
 #ask{left:361px;top:7470px;width:1198px;font-weight:700;font-size:36.11px;letter-spacing:.09em;line-height:1.5;text-align:justify;text-align-last:justify}
 #logo2{left:594px;top:8341px;width:732.25px;height:259.94px;overflow:visible}
 #logo2 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
@@ -89,14 +92,14 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #tag span{font-weight:300}#tag b{font-weight:700}
 @media (prefers-reduced-motion:reduce){#logo2 .halo{animation:none!important}}
 /* 03 · recorrido */
-#ruta{left:0;top:10331px;width:1920px;height:1080px;background:#eeeef1}
-#rutaBox{left:24px;top:11166px;width:552px;height:226px;border-radius:16px;background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(40,40,90,.06);opacity:0;will-change:transform,opacity}
-#rutaTxt{left:41px;top:11193px;width:560px;font-weight:400;font-size:23px;line-height:27px;letter-spacing:0;color:#000}
+#ruta{left:0;top:11411px;width:1920px;height:1080px;background:#eeeef1}
+#rutaBox{left:24px;top:12246px;width:552px;height:226px;border-radius:16px;background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(40,40,90,.06);opacity:0;will-change:transform,opacity}
+#rutaTxt{left:41px;top:12273px;width:560px;font-weight:400;font-size:23px;line-height:27px;letter-spacing:0;color:#000}
 #rutaTxt .ln{display:block;overflow:hidden;padding-bottom:2px}
 #rutaTxt .ln>span{display:block;white-space:nowrap;transform:translateY(110%);will-change:transform}
-#actores{left:0;top:11411px;width:1920px;height:1080px;background:#3333fb;object-fit:cover;display:block}
+#actores{left:0;top:13571px;width:1920px;height:1080px;background:#3333fb;object-fit:cover;display:block}
 /* vidrio con el logo-radar sobre el mapa */
-#rGlass{left:0;top:10331px;width:1920px;height:1080px;overflow:hidden;pointer-events:none}
+#rGlass{left:0;top:11411px;width:1920px;height:1080px;overflow:hidden;pointer-events:none}
 #rGlass .g{position:absolute;inset:0;background:rgba(236,236,242,.38);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transform:translateY(100%);will-change:transform}
 #ring{position:absolute;left:779px;top:359px;width:362px;height:362px;overflow:visible}
 #ring circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
@@ -107,7 +110,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #ring.live .halo.echo{animation:echo 2.6s ease-out infinite}
 #ring .halo.echo circle{transform:none;animation:none}
 /* 06 · un día normal y un día de recital */
-#col{left:0;top:12491px;width:1920px;height:1080px;background:#000;overflow:hidden}
+#col{left:0;top:10331px;width:1920px;height:1080px;background:#000;overflow:hidden}
 #cGlow{position:absolute;left:360px;top:-60px;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(closest-side,rgba(70,60,255,.28),rgba(70,60,255,0))}
 #cGlowR{position:absolute;left:360px;top:-60px;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,30,40,.26),rgba(255,30,40,0));opacity:0}
 #c45{position:absolute;left:75px;top:-62px;width:1771px;height:1205px;opacity:0;will-change:transform,opacity}
@@ -117,26 +120,37 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #cCap{position:absolute;left:0;top:46px;width:1920px;height:40px;text-align:center;color:#fff;font-weight:300;font-size:24px;letter-spacing:.16em;text-transform:uppercase}
 #cCap span{position:absolute;left:0;right:0;opacity:0}
 #cCap b{font-weight:700}
-/* 07 · el sistema desktop */
-#s5{left:0;top:13571px;width:1920px;height:1080px;background:#fff;overflow:hidden}
-.s5t{position:absolute;left:98px;opacity:0}
-#s5 h2.s5t{top:120px;font-weight:700;font-size:34px;letter-spacing:.04em;line-height:1.2}
-#s5 p.s5t{top:178px;width:880px;font-weight:300;font-size:36px;line-height:1.42}
-.wc{position:absolute;left:0;top:0;width:1680px;border-radius:16px;background:#fff;overflow:hidden;transform-origin:0 0;box-shadow:0 18px 60px rgba(30,30,80,.14),0 2px 6px rgba(30,30,80,.06);border-top:9px solid var(--c);opacity:0;will-change:transform,opacity}
-.wch{height:78px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:1px solid #ececf2}
-.wch i{width:22px;height:22px;border-radius:50%;background:var(--c)}
-.wch b{font-weight:700;font-size:30px}
-.wch span{margin-left:auto;font-weight:300;font-size:28px;color:#8a8a96}
-.wc img{display:block;width:1680px;height:auto}
-.wl{position:absolute;font-weight:500;font-size:30px;opacity:0}
-.wt{position:absolute;left:305px;top:40px;width:1310px;opacity:0;pointer-events:none}
-.wt h3{display:flex;align-items:center;gap:16px;font-weight:700;font-size:36px;letter-spacing:.03em}
-.wt h3 i{width:24px;height:24px;border-radius:50%;background:var(--c)}
-.wt p{margin-top:8px;width:860px;font-weight:300;font-size:27px;line-height:1.4}
-.wt .io{position:absolute;right:0;top:58px;display:flex;align-items:center;gap:14px;font-weight:300;font-size:30px;color:#555}
-.wt .io em{font-style:normal;display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;font-weight:700;font-size:19px;color:#fff;margin-right:22px}
+#cGl{position:absolute;left:0;top:0;width:1920px;height:1080px;background:rgba(48,48,52,.42);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transform:translateY(100%);will-change:transform}
+#cGt{position:absolute;left:96px;top:846px;width:900px;color:#fff;font-weight:300;font-size:34px;line-height:1.36;letter-spacing:.035em}
+#cGt span{display:block;opacity:0;will-change:transform,opacity}
+/* 06b · sistema integrado: cada texto cruza su foto */
+#sis{left:0;top:12491px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#sis .ph{position:absolute;left:0;top:0;object-fit:cover;display:block;will-change:transform,opacity}
+#sis .tx{position:absolute;left:0;top:0;color:#111;will-change:transform,opacity,clip-path}
+#sis .tx.w{color:#fff}
+#sis .big{width:640px;font-weight:300;font-size:34px;line-height:1.45}
+#sis .lg{width:600px;font-weight:300;font-size:32px;line-height:1.45}
+#sis .lg b{display:block;font-weight:700;margin-bottom:6px}
+#sis .cl3{width:420px;font-weight:300;font-size:25px;line-height:1.42}
+#sis .cl3 .n{display:block;font-weight:700;font-size:23px;margin-bottom:14px}
+#sis .cl3 b{font-weight:700}
+#sis .cl3 h3{font-weight:700;font-size:26px;margin-bottom:26px}
+#sis .cl3 p+p{margin-top:16px}
+/* 07 · las webs: una fila en 3D sobre negro */
+#s5{left:0;top:14651px;width:1920px;height:1080px;background:#000;overflow:hidden}
+#wRow{position:absolute;left:0;top:0;width:1920px;height:1080px;perspective:1700px;perspective-origin:960px 470px}
+.wc{position:absolute;left:0;top:0;width:1000px;height:500px;transform-origin:50% 50%;will-change:transform,opacity}
+.wc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:6px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.wc i{position:absolute;inset:0;border-radius:6px;background:#000;pointer-events:none}
+.wl{position:absolute;left:0;top:0;width:220px;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:500;font-size:17px;line-height:1.35;white-space:nowrap;will-change:transform,opacity}
+.wl small{display:block;font-weight:300;color:rgba(255,255,255,.5)}
+.wl em{display:block;margin-top:16px;width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.wt{position:absolute;left:96px;top:858px;width:760px;color:#fff;opacity:0;pointer-events:none;will-change:transform,opacity}
+.wt h3{font-weight:600;font-size:46px;letter-spacing:-.01em;line-height:1.1}
+.wt p{margin-top:14px;width:700px;font-weight:300;font-size:23px;line-height:1.42;color:rgba(255,255,255,.86)}
+#wCount{position:absolute;left:1700px;top:960px;width:124px;text-align:right;color:#fff;font-weight:300;font-size:20px;font-variant-numeric:tabular-nums;opacity:0}
 /* 08 · afiche (web pública) */
-#s6{left:0;top:14651px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s6{left:0;top:15731px;width:1920px;height:1080px;background:#fff;overflow:hidden}
 #afiche{position:absolute;left:0;top:0;width:800px;height:auto;transform-origin:0 0;opacity:0;will-change:transform,opacity}
 #afTxt{position:absolute;left:0;top:0;width:860px;opacity:0;will-change:transform,opacity}
 #afTxt h3{display:flex;align-items:center;gap:18px;font-weight:700;font-size:31px;letter-spacing:.04em}
@@ -144,36 +158,27 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #afTxt p{margin:12px 0 0 38px;font-weight:400;font-size:27px;line-height:45px;color:#111}
 #afTxt .lk{margin:14px 0 0 38px;font-weight:400;font-size:27px;color:#ef2b2b}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* 09 · sistema físico */
-#s7{left:0;top:15731px;width:1920px;height:1080px;background:#fff;overflow:hidden}
-#fWord{position:absolute;left:0;top:790px;width:1920px;text-align:center;font-weight:300;font-size:215px;line-height:1;letter-spacing:-.035em;color:#0b0b0f;white-space:nowrap;will-change:transform,filter,opacity}
-#fWord b{font-weight:700}
-.fp{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity}
-.fp img{display:block;width:100%;height:100%}
-.fn{position:absolute;left:64px;top:44px;font-weight:300;font-size:30px;line-height:36px;color:#0b0b0f;opacity:0;will-change:transform,opacity}
+/* 09 · sistema físico: una pieza por vez, en blanco */
+#s7{left:0;top:16811px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s7 .fr{position:absolute;left:0;top:0;perspective:1600px;will-change:transform,opacity}
+#s7 .fr img{display:block;width:100%;height:100%;will-change:transform}
+#s7 .fd,#s7 .ff{position:absolute;left:0;top:0;will-change:transform,opacity,clip-path}
+#s7 .fd img,#s7 .ff img{display:block;width:100%;height:100%;object-fit:contain}
+#s7 .ff img{object-fit:cover;border-radius:4px}
+.fn{position:absolute;left:96px;top:70px;font-weight:300;font-size:34px;line-height:1.2;color:#0b0b0f;opacity:0;will-change:transform,opacity}
 .fn b{font-weight:700}
-.fn small{display:block;font-size:19px;line-height:28px;color:#777}
-#fCount{position:absolute;left:1700px;top:50px;width:156px;text-align:right;font-weight:300;font-size:22px;color:#0b0b0f;font-variant-numeric:tabular-nums}
-#fDots{position:absolute;left:46px;top:500px;display:flex;flex-direction:column;gap:12px}
-#fDots i{width:8px;height:8px;border-radius:50%;background:#0b0b0f;opacity:.18;transition:opacity .3s}
-#fThumbs{position:absolute;left:64px;top:1012px;display:flex;gap:16px;align-items:flex-end;height:42px}
-#fThumbs img{height:42px;width:auto;opacity:.28;transition:opacity .3s}
-.fsm{position:absolute;left:1640px;top:470px;width:220px;font-weight:300;font-size:18px;line-height:28px;color:#555;opacity:0;will-change:opacity}
-.fsm b{display:block;font-weight:500;color:#0b0b0f}
-.fcol{position:absolute;left:1460px;top:150px;width:400px;opacity:0;will-change:transform,opacity}
-.fcol img{display:block;width:400px;height:240px;object-fit:cover;border-radius:22px;margin-bottom:26px}
-.fcol li{list-style:none;display:flex;align-items:center;gap:12px;font-weight:400;font-size:18px;line-height:34px;letter-spacing:.04em;text-transform:uppercase;color:#0b0b0f}
-.fcol li i{width:8px;height:8px;border-radius:50%;background:#0b0b0f;flex:none}
-.fcol .inst{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:18px;font-weight:300;font-size:16px;line-height:22px;color:#555}
-.fcol .inst b{font-weight:700;color:#0b0b0f;margin-right:6px}
-.fcol .note{margin-top:16px;font-weight:300;font-size:16px;color:#777}
-#fLines{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
-#fLines line{stroke:#0b0b0f;stroke-width:1.3}
-#fLines circle{fill:#fff;stroke:#0b0b0f;stroke-width:1.3}
-.fcl{position:absolute;left:0;top:0;width:230px;font-weight:400;font-size:17px;line-height:23px;color:#0b0b0f;opacity:0;will-change:opacity}
-.fcl.l{text-align:right}
+.fn small{display:block;margin-top:6px;font-size:20px;color:#777}
+#fCount{position:absolute;left:1700px;top:80px;width:124px;text-align:right;font-weight:300;font-size:20px;color:#0b0b0f;font-variant-numeric:tabular-nums;opacity:0}
+.fb{position:absolute;left:1120px;top:0;width:620px;opacity:0;will-change:transform,opacity}
+.fb li{list-style:none;display:flex;align-items:center;gap:12px;font-weight:300;font-size:21px;line-height:36px;color:#0b0b0f}
+.fb li i{width:7px;height:7px;border-radius:50%;background:#0b0b0f;flex:none}
+.fl{position:absolute;left:96px;top:930px;width:1730px;display:flex;flex-wrap:wrap;gap:6px 44px;font-weight:300;font-size:19px;line-height:28px;color:#555;opacity:0}
+.fl span{opacity:0;will-change:transform,opacity;white-space:nowrap}
+.fl b{font-weight:700;color:#0b0b0f;margin-right:8px}
+.fl p{width:900px;font-size:19px;line-height:28px;opacity:0;will-change:transform,opacity}
+.fl p b{margin:0}
 /* 10 · mapa con las piezas */
-#s8{left:0;top:16811px;width:1920px;height:1080px;background:#e9e9eb;overflow:hidden}
+#s8{left:0;top:17891px;width:1920px;height:1080px;background:#e9e9eb;overflow:hidden}
 #mpw{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:960px 540px;will-change:transform}
 #mpz{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
 #s8g{position:absolute;left:0;top:0;width:1920px;height:1081px;background:rgba(217,217,217,.2);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75);transform:translateY(100%);will-change:transform}
@@ -195,7 +200,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .lc.p .ch b{background:#2323f2;color:#fff}
 .lc .blob{position:absolute;border-radius:50%;filter:blur(73.8px);opacity:.7}
 /* 11 · cierre */
-#s9{left:0;top:17891px;width:1920px;height:1080px;background:#1135fd;overflow:hidden}
+#s9{left:0;top:18971px;width:1920px;height:1080px;background:#1135fd;overflow:hidden}
 #ring2{position:absolute;left:779px;top:359px;width:362px;height:362px;overflow:visible;filter:blur(.8px) drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 14px rgba(190,205,255,.5))}
 #ring2 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
 #ring2.on circle{animation:pop2 .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
@@ -204,7 +209,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 #ring2 .halo.echo{opacity:0}
 #ring2.live .halo.echo{animation:echo 2.6s ease-out infinite}
 #ring2 .halo.echo circle{transform:none;animation:none}
-#s10{left:0;top:18971px;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#s10{left:0;top:20051px;width:1920px;height:1080px;background:#fff;overflow:hidden}
 #logo3{position:absolute;left:594px;top:370px;width:732.25px;height:259.94px;overflow:visible}
 #logo3 circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
 #logo3.on circle{animation:pop2 .8s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
@@ -264,15 +269,27 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
     <h2 id="ask" class="abs rv" data-y="7470" data-d="0">¿Cómo podemos anticipar, organizar y redistribuir los flujos para garantizar la convivencia entre los eventos masivos y la dinámica cotidiana del territorio?</h2>
     <svg id="logo2" class="abs" viewBox="0 0 732.25 259.94" aria-label="Event on"></svg>
     <p id="tag" class="abs rv" data-y="8574" data-d="0"><span>Adaptó tu camino,</span><br><b>no tus planes</b></p>
-    <section id="blk" class="abs" aria-label="Qué hace Eventon"><canvas id="bdots" aria-hidden="true"></canvas></section>
-    <div class="abs bk rv" data-y="9382" data-d="0" style="left:188px;top:9382px"><b>Personalizada</b><span>Filtra la información según tus necesidades, preferencias y considera tus rutinas.</span></div>
-    <div class="abs bk rv" data-y="9667" data-d="40" style="left:188px;top:9667px"><b>Alertas</b><span>Anticipa sobre cortes y desvíos previstos y avisa si hay cambios en tiempo real.</span></div>
-    <div class="abs bk rv" data-y="9926" data-d="80" style="left:188px;top:9926px"><b>Rutas optimizadas</b><span>Propone recorridos alternativos según las condiciones de circulación, e incluso planes para hacer mientras baja la congestión.</span></div>
+    <section id="blk" class="abs" aria-label="Hacia una herramienta digital"><canvas id="bdots" aria-hidden="true"></canvas>
+      <h2 id="hT"><span>Hacia una</span><span>herramienta</span><span><b>digital</b></span></h2>
+      <div class="bk" style="top:360px"><b>Personalizada</b><span>Filtra la información según tus necesidades, preferencias y considera tus rutinas.</span></div>
+      <div class="bk" style="top:560px"><b>Alertas</b><span>Anticipa sobre cortes y desvíos previstos y avisa si hay cambios en tiempo real.</span></div>
+      <div class="bk" style="top:770px"><b>Rutas optimizadas</b><span>Propone recorridos alternativos según las condiciones de circulación, e incluso planes para hacer mientras baja la congestión.</span></div>
+    </section>
     <canvas id="ruta" class="abs" role="img" aria-label="Recorrido de la línea 130 por Av. del Libertador hasta Libertador y Monroe, y luego 9 minutos caminando hasta la Universidad Torcuato Di Tella"></canvas>
     <div id="rutaBox" class="abs"></div>
     <p id="rutaTxt" class="abs"><span class="ln"><span>Eventon cruza el operativo de cada evento</span></span><span class="ln"><span>con el recorrido de quienes viven, trabajan o</span></span><span class="ln"><span>estudian en Núñez. Indica qué línea tomar,</span></span><span class="ln"><span>en qué parada bajar y por qué calles</span></span><span class="ln"><span>caminar hasta tu destino, para que el evento</span></span><span class="ln"><span>no interrumpa la vida cotidiana del barrio.</span></span></p>
     <video id="actores" class="abs" muted playsinline preload="none" aria-label="Eventon conecta a la empresa organizadora, el Gobierno de la Ciudad, las instituciones y cada usuario: cruza datos del evento, cortes y desvíos, horarios y flujos, recorridos habituales, y devuelve alertas anticipadas y recorridos alternativos"></video>
     <div id="rGlass" class="abs"><div class="g"></div><svg id="ring" viewBox="-181 -181 362 362" aria-hidden="true"></svg></div>
+    <section id="sis" class="abs" aria-label="Sistema integrado de información y movilidad urbana">
+      <img class="ph" id="sp1" src="assets/sis-parada.webp" alt="Gente esperando en una parada de colectivo mientras pasa un colectivo" loading="lazy" style="width:780px;height:437px">
+      <img class="ph" id="sp2" src="assets/sis-cruce.webp" alt="Personas cruzando una senda peatonal en movimiento" loading="lazy" style="width:660px;height:496px">
+      <img class="ph" id="sp3" src="assets/sis-avenida.webp" alt="Avenida arbolada con autos en movimiento" loading="lazy" style="width:1500px;height:500px">
+      <div class="tx big">Sistema integrado de información y movilidad urbana que permite anticipar, comprender y adaptarse a los cambios que generan los eventos masivos en la ciudad.</div><div class="tx big w" aria-hidden="true">Sistema integrado de información y movilidad urbana que permite anticipar, comprender y adaptarse a los cambios que generan los eventos masivos en la ciudad.</div>
+      <div class="tx lg"><b>Lógica del sistema</b>De las primeras propuestas definimos una lógica común que se mantuvo como base del sistema final.</div><div class="tx lg w" aria-hidden="true"><b>Lógica del sistema</b>De las primeras propuestas definimos una lógica común que se mantuvo como base del sistema final.</div>
+      <div class="tx cl3"><span class="n">[01]</span><h3>Información territorial</h3><p>Cortes<br>Congestión<br>Accesos<br>Horarios<br>Transporte<br>Operativo</p></div><div class="tx cl3 w" aria-hidden="true"><span class="n">[01]</span><h3>Información territorial</h3><p>Cortes<br>Congestión<br>Accesos<br>Horarios<br>Transporte<br>Operativo</p></div>
+      <div class="tx cl3"><span class="n">[02]</span><h3>Perfil + contexto</h3><p>Quién soy<br>Dónde estoy<br>Dónde voy<br>Cuándo<br>Cómo me traslado</p></div><div class="tx cl3 w" aria-hidden="true"><span class="n">[02]</span><h3>Perfil + contexto</h3><p>Quién soy<br>Dónde estoy<br>Dónde voy<br>Cuándo<br>Cómo me traslado</p></div>
+      <div class="tx cl3"><span class="n">[03]</span><h3>Respuesta según el actor</h3><p>Institución · Estudiante.<br><b>Acceso UTDT + parada alternativa.</b></p><p>Evento · Asistente.<br><b>Puerta de ingreso + recorrido recomendado.</b></p><p>Residencial · Residente.<br><b>Acceso al domicilio + recorrido habilitado.</b></p><p>Trabajo · Repartidor.<br><b>Acceso para entrega + recorrido habilitado.</b></p></div><div class="tx cl3 w" aria-hidden="true"><span class="n">[03]</span><h3>Respuesta según el actor</h3><p>Institución · Estudiante.<br><b>Acceso UTDT + parada alternativa.</b></p><p>Evento · Asistente.<br><b>Puerta de ingreso + recorrido recomendado.</b></p><p>Residencial · Residente.<br><b>Acceso al domicilio + recorrido habilitado.</b></p><p>Trabajo · Repartidor.<br><b>Acceso para entrega + recorrido habilitado.</b></p></div>
+    </section>
     <section id="col" class="abs" aria-label="La app en un día normal y en un día de recital">
       <div id="cGlow"></div><div id="cGlowR"></div>
       <img id="c45" src="assets/col-45.webp" alt="Pantallas de la app Eventon: inicio, onboarding, día normal y recorrido" loading="lazy">
@@ -283,58 +300,45 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
       <div class="cl" id="clr2" style="left:1190px;top:629px;width:542px;height:219px"><img class="a" src="assets/col-a-r2.webp" alt="Mi institución: UTDT" loading="lazy"><img class="b" src="assets/col-b-r2.webp" alt="Mi institución: UTDT" loading="lazy"></div>
       <div class="cl" id="clph" style="left:736px;top:119px;width:442px;height:884px"><img class="a" src="assets/col-a-ph.webp" alt="Inicio de la app en un día normal" loading="lazy"><img class="b" src="assets/col-b-ph.webp" alt="Inicio de la app en un día de recital" loading="lazy"></div>
       <div id="cCap"><span>Un día <b>normal</b></span><span>Un día de <b>recital</b></span></div>
+      <div id="cGl"><p id="cGt"><span>Un sistema de información compartida.</span><span>Porque compartir la ciudad también implica</span><span>compartir información.</span></p></div>
     </section>
-    <section id="s5" class="abs" aria-label="El sistema desktop">
-      <h2 class="s5t">EL SISTEMA DESKTOP</h2>
-      <p class="s5t">Además de la app, una web para cada actor, alimentadas por la misma información.</p>
-      <div class="wl">01</div>
-      <div class="wl">02</div>
-      <div class="wl">03</div>
-      <div class="wc" style="--c:#f5b316"><div class="wch"><i></i><b>Empresa organizadora</b><span>eventon · productora</span></div><img src="assets/web-productora.webp" alt="Web de la productora, accesos y pantallas: los 14 accesos con llegadas y entradas, el Monumental en 3D y el acceso 09 Centenario con 120 personas en fila y 2 minutos de espera" loading="lazy"></div>
-      <div class="wc" style="--c:#ef2b2b"><div class="wch"><i></i><b>Gobierno de la Ciudad</b><span>eventon · gobierno</span></div><img src="assets/web-gobierno.webp" alt="Web del Gobierno de la Ciudad en vivo: cómo llega la gente, colectivos desviados por Monroe, parada 42 trasladada y estado del subte D y los trenes" loading="lazy"></div>
-      <div class="wc" style="--c:#9d97f5"><div class="wch"><i></i><b>Institución</b><span>eventon · instituciones</span></div><img src="assets/web-instituciones.webp" alt="Web de instituciones: comunidad afectada, calles cortadas alrededor del Monumental, personas en el campus y entradas y salidas cada 15 minutos" loading="lazy"></div>
-      <div class="wt" style="--c:#f5b316"><h3><i></i>WEB PRODUCTORA</h3><p>Recomienda dónde poner las vallas y muestra la fila de cada acceso con los datos de sus sensores.</p><div class="io">envía <em style="background:#f5b316;color:#000">01</em>recibe <em style="background:#ef2b2b;color:#fff">02</em></div></div>
-      <div class="wt" style="--c:#ef2b2b"><h3><i></i>WEB GOBIERNO DE LA CIUDAD</h3><p>Organiza el transporte público: cortes, desvíos y avisos a colectivos, subte y trenes.</p><div class="io">envía <em style="background:#ef2b2b;color:#fff">02</em>recibe <em style="background:#f5b316;color:#000">01</em></div></div>
-      <div class="wt" style="--c:#9d97f5"><h3><i></i>WEB INSTITUCIONES</h3><p>Contratan el servicio: reciben la info del operativo y manejan su pantalla institucional.</p><div class="io">recibe <em style="background:#2b2bf0;color:#fff">03</em>envía <em style="background:#9d97f5;color:#000">04</em></div></div>
+    <section id="s5" class="abs" aria-label="Las webs del sistema">
+      <div id="wRow"><div class="wc" data-w="0" aria-hidden="true"><img src="assets/web-productora.webp" alt="" loading="lazy"><i></i></div><div class="wc" data-w="1" aria-hidden="true"><img src="assets/web-gobierno.webp" alt="" loading="lazy"><i></i></div><div class="wc" data-w="2" aria-hidden="true"><img src="assets/web-instituciones.webp" alt="" loading="lazy"><i></i></div><div class="wc" data-w="0"><img src="assets/web-productora.webp" alt="Web de la productora, accesos y pantallas: los 14 accesos con llegadas y entradas, el Monumental en 3D y la fila de cada acceso" loading="lazy"><i></i></div><div class="wc" data-w="1"><img src="assets/web-gobierno.webp" alt="Web del Gobierno de la Ciudad: cómo llega la gente, colectivos desviados, paradas trasladadas y estado del subte y los trenes" loading="lazy"><i></i></div><div class="wc" data-w="2"><img src="assets/web-instituciones.webp" alt="Web de instituciones: comunidad afectada, calles cortadas alrededor del Monumental y entradas y salidas de la institución" loading="lazy"><i></i></div><div class="wc" data-w="0" aria-hidden="true"><img src="assets/web-productora.webp" alt="" loading="lazy"><i></i></div><div class="wc" data-w="1" aria-hidden="true"><img src="assets/web-gobierno.webp" alt="" loading="lazy"><i></i></div><div class="wc" data-w="2" aria-hidden="true"><img src="assets/web-instituciones.webp" alt="" loading="lazy"><i></i></div></div>
+      <div class="wl" aria-hidden="true">Web productora<small>Empresa organizadora</small><em></em></div><div class="wl" aria-hidden="true">Web Gobierno de la Ciudad<small>Transporte y operativo</small><em></em></div><div class="wl" aria-hidden="true">Web instituciones<small>Escuelas y universidades</small><em></em></div><div class="wl" aria-hidden="true">Web productora<small>Empresa organizadora</small><em></em></div><div class="wl" aria-hidden="true">Web Gobierno de la Ciudad<small>Transporte y operativo</small><em></em></div><div class="wl" aria-hidden="true">Web instituciones<small>Escuelas y universidades</small><em></em></div><div class="wl" aria-hidden="true">Web productora<small>Empresa organizadora</small><em></em></div><div class="wl" aria-hidden="true">Web Gobierno de la Ciudad<small>Transporte y operativo</small><em></em></div><div class="wl" aria-hidden="true">Web instituciones<small>Escuelas y universidades</small><em></em></div>
+      <div class="wt"><h3>Web productora</h3><p>Recomienda dónde poner las vallas y muestra la fila de cada acceso con los datos de sus sensores.</p></div><div class="wt"><h3>Web Gobierno de la Ciudad</h3><p>Organiza el transporte público: cortes, desvíos y avisos a colectivos, subte y trenes.</p></div><div class="wt"><h3>Web instituciones</h3><p>Contratan el servicio: reciben la info del operativo y manejan su pantalla institucional.</p></div>
+      <div id="wCount" aria-hidden="true">01 / 03</div>
     </section>
     <section id="s6" class="abs" aria-label="Web pública: la huella del evento">
       <img id="afiche" src="assets/afiche-mana.webp" alt="Afiche impreso del recital de Maná en el Estadio Mâs Monumental, 10 DIC 2026, 21:00: un anillo rojo de puntos que representa a las 65.000 personas del evento" loading="lazy">
       <div id="afTxt"><h3><i></i>WEB PÚBLICA · LA HUELLA DEL EVENTO</h3><p>Event On transforma los datos urbanos en piezas gráficas coleccionables. Cualquier persona puede elegir un instante de un evento masivo y descargar su representación gráfica, ya sea como recuerdo de una experiencia vivida o por su valor visual e informativo.</p><div class="lk">acceso libre · descargar · imprimir</div></div>
     </section>
     <section id="s7" class="abs" aria-label="Sistema físico">
-      <div id="fWord" aria-hidden="true">Sistema <b>físico</b></div>
-      <h2 class="vh">Sistema físico: pantallas distribuidas estratégicamente para brindar información relevante en cada punto del recorrido.</h2>
-      <div class="fp" style="width:291px;height:640px"><img src="assets/fis-kiosco.webp" alt="Pantalla informativa para instituciones: tótem vertical con pantalla y luces azules" loading="lazy"></div>
-      <div class="fp" style="width:700px;height:563px"><img src="assets/fis-vallas-n.webp" alt="Pantalla de vallas: arco sobre dos vallas con el cartel LED «SIVORI 5’»" loading="lazy"></div>
-      <div class="fp" style="width:900px;height:602px"><img src="assets/fis-parada3d.webp" alt="Parada de colectivo con la pantalla informativa: «Mañana hay recital en el Monumental»" loading="lazy"></div>
-      <div class="fp" style="width:581px;height:660px"><img src="assets/fis-semaforo3d.webp" alt="Pantalla vehicular colgada del semáforo con el cartel LED «MONROE CORTADA»" loading="lazy"></div>
+      <h2 class="vh">Sistema físico</h2>
+      <div class="fr" style="width:291px;height:640px"><img src="assets/f2-kio-r.webp" alt="Pantalla informativa para instituciones: render" loading="lazy"></div>
+      <div class="fd" style="width:293px;height:560px"><img src="assets/f2-kio-d.webp" alt="Pantalla informativa para instituciones: dibujo técnico con medidas" loading="lazy"></div>
+      <div class="ff" style="width:374px;height:560px"><img src="assets/f2-kio-f.webp" alt="Pantalla informativa para instituciones: fotomontaje en el lugar" loading="lazy"></div>
       <div class="fn">Pantalla <b>informativa</b><small>Instituciones</small></div>
-      <div class="fsm"><b>2,60 × 1,05 m</b>Tótem en la puerta de cada institución</div>
-      <div class="fcol"><img src="assets/fis-utdt.webp" alt="Pantalla informativa frente a la Universidad Torcuato Di Tella" loading="lazy"><ul><li><i></i>Aviso del evento</li><li><i></i>Cortes de calles</li><li><i></i>Recorridos alternativos</li></ul><div class="inst"><span><b>I</b>Di Tella</span><span><b>III</b>Liceo Francés</span><span><b>II</b>Cristóforo Colombo</span><span><b>IV</b>Escuela ORT</span></div></div>
-      <div class="fn">Pantalla <b>de vallas</b><small>Filas en eventos masivos</small></div>
-      <div class="fsm"><b>2 × 1 m</b>En los 14 accesos al estadio</div>
-      <div class="fcol"><img src="assets/fis-calle.webp" alt="Pantalla de vallas instalada en una calle de Núñez" loading="lazy"><ul><li><i></i>Identificación del acceso</li><li><i></i>Tiempo hasta la apertura</li><li><i></i>Tiempo de espera estimado</li><li><i></i>Cambios de acceso</li></ul><div class="note">En los 14 accesos al estadio</div></div>
-      <div class="fn">Pantalla <b>informativa</b><small>Paradas de colectivo</small></div>
-      <div class="fsm"><b>0,95 × 0,60 m</b>En 6 paradas alrededor del estadio</div>
-      <div class="fcol"><img src="assets/fis-parada.webp" alt="Pantalla informativa en una parada de colectivo anunciando el recital en el Monumental" loading="lazy"><ul><li><i></i>Aviso del evento</li><li><i></i>Horarios de congestión</li><li><i></i>Cambios en esta parada</li><li><i></i>Parada alternativa</li></ul><div class="inst"><span><b>1</b>Monroe y F. Alcorta</span><span><b>4</b>Libertador y Monroe</span><span><b>2</b>V. de la Plaza y F. Alcorta</span><span><b>5</b>Libertador 6783</span><span><b>3</b>Monroe 1077</span><span><b>6</b>Udaondo 1365</span></div></div>
-      <div class="fn">Pantalla <b>vehicular</b><small>Semáforos</small></div>
-      <div class="fsm"><b>1,20 × 0,40 m</b>Colgada de los semáforos de las avenidas</div>
-      <div class="fcol"><img src="assets/fis-semaforo.webp" alt="Pantalla vehicular «MONROE CORTADA» colgada de un semáforo en un bulevar arbolado" loading="lazy"><ul><li><i></i>Cortes</li><li><i></i>Congestión</li><li><i></i>Restricciones</li><li><i></i>Desvíos</li><li><i></i>Eventos masivos</li><li><i></i>Horarios de corte</li></ul></div>
-      <svg id="fLines" viewBox="0 0 1920 1080" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/><line x1="0" y1="0" x2="0" y2="0" opacity="0"/><circle r="7" cx="0" cy="0" opacity="0"/></svg>
-      <div class="fcl r">Pantalla con el aviso del evento y los cortes</div>
-      <div class="fcl l">Alto 2,60 m</div>
-      <div class="fcl r">Ancho 1,05 m</div>
-      <div class="fcl l">Cartel LED: acceso y minutos de espera</div>
-      <div class="fcl l">Ancho 1 m</div>
-      <div class="fcl r">Alto 2 m</div>
-      <div class="fcl l">Aviso del evento y parada alternativa</div>
-      <div class="fcl l">0,95 × 0,60 m</div>
-      <div class="fcl l">Cortes, desvíos y horarios de corte</div>
-      <div class="fcl r">1,20 × 0,40 m</div>
-      <div class="fcl l">En los semáforos de las avenidas</div>
-      <div id="fCount">01 / 04</div>
-      <div id="fDots"><i></i><i></i><i></i><i></i></div>
-      <div id="fThumbs" aria-hidden="true"><img src="assets/fis-kiosco.webp" alt=""><img src="assets/fis-vallas-n.webp" alt=""><img src="assets/fis-parada3d.webp" alt=""><img src="assets/fis-semaforo3d.webp" alt=""></div>
+      <ul class="fb"><li><i></i>Aviso del evento</li><li><i></i>Cortes de calles</li><li><i></i>Recorridos alternativos</li></ul>
+      <div class="fl"><span><b>I</b>Di Tella</span><span><b>II</b>Cristóforo Colombo</span><span><b>III</b>Liceo Francés</span><span><b>IV</b>Escuela ORT</span></div>
+      <div class="fr" style="width:351px;height:560px"><img src="assets/f2-par-r.webp" alt="Pantalla informativa en la parada de colectivos: render" loading="lazy"></div>
+      <div class="fd" style="width:312px;height:560px"><img src="assets/f2-par-d.webp" alt="Pantalla informativa en la parada de colectivos: dibujo técnico con medidas" loading="lazy"></div>
+      <div class="ff" style="width:384px;height:560px"><img src="assets/f2-par-f.webp" alt="Pantalla informativa en la parada de colectivos: fotomontaje en el lugar" loading="lazy"></div>
+      <div class="fn">Pantalla <b>informativa</b><small>Paradas de colectivos</small></div>
+      <ul class="fb"><li><i></i>Aviso del evento</li><li><i></i>Horarios de congestión</li><li><i></i>Cambios en esta parada</li><li><i></i>Parada alternativa</li></ul>
+      <div class="fl"><span><b>1</b>Monroe y F. Alcorta</span><span><b>2</b>V. de la Plaza y F. Alcorta</span><span><b>3</b>Monroe 1077</span><span><b>4</b>Libertador y Monroe</span><span><b>5</b>Libertador 6783</span><span><b>6</b>Udaondo 1365</span></div>
+      <div class="fr" style="width:728px;height:360px"><img src="assets/f2-sem-r.webp" alt="Pantalla vehicular colgada del semáforo: render" loading="lazy"></div>
+      <div class="fd" style="width:640px;height:365px"><img src="assets/f2-sem-d.webp" alt="Pantalla vehicular colgada del semáforo: dibujo técnico con medidas" loading="lazy"></div>
+      <div class="ff" style="width:700px;height:267px"><img src="assets/f2-sem-f.webp" alt="Pantalla vehicular colgada del semáforo: fotomontaje en el lugar" loading="lazy"></div>
+      <div class="fn">Pantalla <b>vehicular</b><small>Semáforo</small></div>
+      <ul class="fb"><li><i></i>Cortes</li><li><i></i>Congestión</li><li><i></i>Restricciones</li><li><i></i>Desvíos</li><li><i></i>Horarios de corte</li></ul>
+      <div class="fl"><span><b>A</b>Puente Ángel Labruna</span><span><b>B</b>Juramento y F. Alcorta</span><span><b>C</b>Juramento y Libertador</span></div>
+      <div class="fr" style="width:439px;height:520px"><img src="assets/f2-fil-r.webp" alt="Pantalla de filas sobre la valla de un acceso: render" loading="lazy"></div>
+      <div class="fd" style="width:640px;height:533px"><img src="assets/f2-fil-d.webp" alt="Pantalla de filas sobre la valla de un acceso: dibujo técnico con medidas" loading="lazy"></div>
+      <div class="ff" style="width:700px;height:267px"><img src="assets/f2-fil-f.webp" alt="Pantalla de filas sobre la valla de un acceso: fotomontaje en el lugar" loading="lazy"></div>
+      <div class="fn">Pantalla <b>FILAS</b><small>Valla</small></div>
+      <ul class="fb"><li><i></i>Identificación del acceso</li><li><i></i>Tiempo hasta la apertura</li><li><i></i>Tiempo de espera estimado</li><li><i></i>Cambios de acceso</li></ul>
+      <div class="fl"><p><b>En los 14 accesos al estadio.</b> La información de los accesos y los tiempos de espera también puede consultarse en tiempo real desde la app de Event On.</p></div>
+      <div id="fCount" aria-hidden="true">01 / 04</div>
     </section>
     <section id="s8" class="abs" aria-label="Las piezas en el barrio">
       <div id="mpw"><img id="mpz" src="assets/mapa-piezas.webp" alt="Mapa 3D de Núñez y Belgrano con el Monumental en azul" loading="lazy"></div>
@@ -383,21 +387,23 @@ const LEDS = parse("82,53,18.4;177,84,16.5;177,21,15.9;114,116,15.2;146,53,12.9;
 const CX = 960, CY = 1870;      // centro del círculo en el lienzo
 const BLUE_TOP = 1401;          // donde empieza el azul
 const MAP_TOP = 3376, MAP_H = 1081;
-const CONTENT = 20051;           // alto total del lienzo
+const CONTENT = 21131;           // alto total del lienzo
 const MORPH = 1100;             // scroll que dura la transformación en partículas
 const SPIN = 1000;              // scroll que dura el giro (media vuelta)
 const SPIN_DEG = 180;           // grados que gira con el scroll
 const IDLE_DEG = 3;             // giro lento automático, grados por segundo
 const GLASS = 1400;             // scroll que dura el vidrio + tarjetas
-const VID_TOP = 10331, VID = 4000, VID_PLAY = 2800; // recorrido del 130: arranque y scroll que dura
-const V2_TOP = 11411, V2 = 6500;     // video de actores: arranque y scroll que dura
-const COL_TOP = 12491, COL = 4200;    // un día normal / un día de recital
-const S5_TOP = 13571, S5 = 7000;     // el sistema desktop: arranque y scroll que dura
-const S6_TOP = 14651, S6 = 1800;     // afiche: arranque y scroll que dura
-const S7_TOP = 15731, S7 = 9000;
-const S8_TOP = 16811, S8 = 3800;     // mapa con las piezas: arranque y scroll que dura
-const S9_TOP = 17891, S9 = 900;      // cierre azul con la O
-const S10_TOP = 18971;               // cierre con el logo y la frase     // sistema físico: arranque y scroll que dura
+const VID_TOP = 11411, VID = 4000, VID_PLAY = 2800; // recorrido del 130: arranque y scroll que dura
+const V2_TOP = 13571, V2 = 6500;     // video de actores: arranque y scroll que dura
+const COL_TOP = 10331, COL = 5600, COL0 = 4200;
+const HER = 1500;                  // hacia una herramienta digital
+const SIS_TOP = 12491, SIS = 5600;    // sistema integrado: textos que cruzan sus fotos    // un día normal / un día de recital
+const S5_TOP = 14651, S5 = 6200;     // el sistema desktop: arranque y scroll que dura
+const S6_TOP = 15731, S6 = 1800;     // afiche: arranque y scroll que dura
+const S7_TOP = 16811, S7 = 10000;
+const S8_TOP = 17891, S8 = 3800;     // mapa con las piezas: arranque y scroll que dura
+const S9_TOP = 18971, S9 = 900;      // cierre azul con la O
+const S10_TOP = 20051;               // cierre con el logo y la frase
 const PLACE_A = 3151, PLACE_B = 4231, PLACE_TOP = 855, PLACE_H = 150;
 const T_TOP = 2096, B_TOP = 9251, SUB_TOP = 6350, SUB = 2000;   // territorio (puntos), bloque negro, subte
 const TDOT = parse("1596,174,16.1;1622,174,15.8;1648,174,16.1;1676,174,15.0;1702,174,14.4;1728,174,13.8;1755,174,16.6;1781,174,16.6;1807,174,15.0;1888,174,16.6;1466,176,11.4;1492,176,12.1;1520,176,13.8;1546,176,13.1;1572,176,14.1;1834,174,11.4;1860,174,11.7;1914,174,11.0;1912,202,15.8;1282,202,11.7;1309,202,13.1;1335,202,13.1;1361,202,12.8;1439,203,14.7;1492,202,12.5;1520,203,13.4;1546,203,13.8;1572,203,14.4;1596,203,15.2;1624,203,14.4;1650,203,14.4;1676,202,13.4;1702,202,13.4;1728,202,13.8;1755,202,14.4;1781,203,15.2;1808,203,16.3;1836,203,15.2;1860,202,12.8;1888,200,11.4;1256,228,17.4;1179,228,12.5;1205,228,12.8;1231,228,13.4;1282,229,16.3;1309,229,16.6;1335,229,15.5;1387,228,12.5;1413,229,16.6;1492,230,16.6;1598,229,14.7;1624,229,13.8;1650,229,14.4;1676,229,13.8;1702,229,13.8;1728,229,13.4;1756,228,12.8;1782,228,13.4;1808,228,14.4;1836,229,15.0;1860,228,13.4;1361,229,12.1;1466,229,11.7;1520,230,13.1;1546,230,13.4;1572,230,13.8;1888,229,11.0;1178,256,17.1;1492,256,16.3;1624,255,14.1;1650,255,14.1;1702,255,14.1;1782,255,14.4;1807,255,15.2;1836,255,16.1;1862,255,15.2;1888,255,16.6;1126,256,11.4;1283,255,12.1;1335,256,12.5;1361,256,12.8;1387,256,13.4;1413,256,13.4;1439,256,13.4;1465,256,12.5;1518,256,14.7;1544,256,14.7;1572,256,14.1;1596,256,14.4;1676,256,13.4;1728,256,13.1;1755,256,13.4;1914,255,11.7;1862,281,15.5;1888,282,16.8;1912,282,15.8;1101,282,13.8;1126,282,11.7;1152,282,12.1;1361,282,13.4;1387,282,13.4;1413,282,13.4;1439,282,13.8;1465,282,13.8;1492,284,16.1;1518,284,15.0;1544,284,15.0;1572,284,14.4;1596,284,15.0;1622,284,15.0;1650,284,14.4;1676,282,14.1;1702,282,13.8;1728,282,13.8;1755,282,14.1;1782,282,13.8;1808,282,14.1;1834,282,14.4;1912,308,16.1;1075,310,15.0;1335,311,17.8;1413,310,13.4;1439,310,13.4;1465,310,14.7;1492,310,15.8;1518,310,14.4;1546,310,14.1;1572,310,14.7;1596,310,15.2;1622,310,15.2;1648,310,15.2;1676,310,15.0;1702,310,15.0;1728,310,13.8;1755,310,14.4;1782,310,14.1;1808,310,14.7;1834,310,13.8;1860,310,14.4;1888,310,16.6;1126,310,11.7;1361,310,12.1;1387,311,12.8;1309,337,18.1;1492,336,15.0;1518,336,14.7;1570,336,15.5;1596,336,15.8;1622,336,16.3;1650,337,17.1;1676,337,17.1;1703,337,16.3;1728,336,14.4;1756,336,13.4;1782,336,13.8;1808,336,14.4;1860,336,13.8;1888,336,16.8;1912,336,15.5;1049,337,13.4;1074,337,11.7;1100,337,11.4;1126,337,11.7;1152,336,10.2;1335,337,10.6;1361,337,12.1;1387,337,12.8;1413,337,13.4;1439,337,13.4;1465,337,14.1;1544,337,14.7;1834,337,13.8;1256,363,18.1;1283,363,17.8;1466,363,16.1;1570,363,16.3;1596,363,16.6;1624,363,17.4;1650,363,17.4;1676,363,17.4;1703,363,17.1;1729,363,16.8;1755,363,16.6;1862,362,15.5;1888,363,16.8;1912,363,15.0;1049,363,11.7;1074,363,11.7;1361,363,11.7;1387,363,12.8;1413,363,13.8;1439,364,15.5;1492,364,15.8;1518,364,15.2;1544,364,15.8;1782,363,14.1;1808,363,14.7;1834,363,14.1;998,364,11.0;1100,364,11.4;1152,364,10.6;1676,389,17.6;1808,389,17.6;890,389,13.1;1205,390,17.8;1230,390,15.5;1361,390,14.7;1387,390,17.1;1413,390,17.6;1439,390,16.8;1466,390,16.6;1492,390,16.6;1518,390,16.6;1544,390,16.8;1572,390,16.8;1596,390,17.1;1624,390,17.4;1650,390,17.4;1703,390,16.8;1729,390,16.6;1755,390,16.8;1781,390,16.6;1836,390,15.2;1860,389,13.8;1886,389,13.4;1912,389,13.1;918,390,11.4;1048,390,11.4;1075,390,11.7;1100,390,11.4;1126,390,11.7;1152,390,11.4;1178,390,11.7;1309,390,11.7;1335,390,12.1;1152,418,16.6;1361,418,17.1;1387,418,17.4;1413,418,17.8;1439,418,17.4;1466,418,17.1;1492,418,17.4;1518,418,17.1;1544,418,17.6;1570,418,17.4;1598,418,17.4;1624,418,17.4;1650,418,17.6;1676,418,17.8;1703,418,16.8;1729,418,17.1;1755,418,17.4;1781,418,17.1;1807,416,15.5;866,418,11.4;892,418,11.7;918,418,11.7;944,418,11.4;971,418,12.1;997,418,10.6;1023,418,10.6;1049,418,12.1;1074,418,11.7;1100,418,11.7;1126,418,12.5;1179,418,14.1;1283,418,13.1;1309,418,13.8;1335,418,14.7;1834,418,13.4;1860,418,12.8;1888,416,11.4;1256,419,11.0;1126,444,17.1;1361,444,16.8;1387,444,17.6;1413,444,17.1;1439,444,17.4;1466,444,17.1;1492,444,17.1;1518,444,17.4;1544,444,17.4;1570,444,17.4;1596,444,17.1;1624,444,17.6;1650,444,17.4;1676,444,17.6;1703,444,16.6;1729,444,17.4;1755,444,17.4;1781,444,17.4;1049,444,12.1;1231,444,12.5;1257,445,14.1;1283,445,15.2;1309,445,16.8;1335,445,16.8;1808,444,13.1;1862,444,11.7;918,445,11.7;944,445,11.7;971,445,12.5;997,445,12.1;1023,445,12.1;1075,445,12.5;1101,445,12.1;1204,445,11.0;1836,445,11.4;1888,445,11.0;1100,472,16.6;1230,471,15.2;1256,472,16.8;1282,472,17.4;1309,472,17.6;1335,472,18.1;1361,471,17.6;1387,471,17.4;1413,472,18.1;1439,472,17.8;1466,472,17.4;1492,472,17.4;1518,472,17.1;1546,472,17.6;1572,471,17.1;1598,471,17.1;1624,472,17.4;1650,471,17.1;1676,471,17.6;1703,472,16.8;1729,471,16.6;1755,471,15.2;866,472,11.7;892,471,11.0;918,472,11.4;944,472,12.1;971,472,13.4;997,472,14.1;1023,472,14.1;1049,472,13.1;1075,472,13.4;1152,471,11.0;1178,472,11.7;1205,472,13.4;1782,472,13.4;1808,472,12.5;1834,472,12.1;1860,471,11.7;1888,471,11.4;1914,471,11.0;1230,498,16.8;1256,498,17.1;1282,498,17.1;1309,498,17.8;1335,498,17.8;1361,498,17.6;1387,498,18.1;1413,498,18.1;1439,498,17.6;1465,498,17.4;1492,498,17.6;1518,498,17.4;1544,498,17.8;1572,498,17.6;1598,498,17.4;1624,498,18.1;1650,498,17.8;1676,498,17.6;1703,498,16.8;1729,497,16.3;1755,498,17.1;838,498,11.7;866,498,11.7;971,498,12.8;997,500,15.0;1023,498,13.8;1049,498,14.1;1074,498,15.0;1101,498,13.1;1126,498,12.1;1152,498,14.7;1178,498,15.0;1204,498,15.2;1808,498,13.1;1834,498,12.5;1860,498,12.1;1888,498,11.7;1914,498,11.4;1178,524,17.4;1205,524,17.8;1230,524,17.4;1256,524,17.4;1282,524,17.4;1309,524,18.3;1335,524,17.8;1361,524,18.1;1387,524,18.1;1413,524,18.1;1439,524,17.6;1466,524,17.6;1492,524,17.4;1518,524,17.4;1544,524,17.6;1570,524,17.6;1598,524,17.6;1624,524,17.6;1650,524,17.6;1676,524,17.8;1703,524,17.1;1729,524,17.1;1023,526,14.4;1049,524,13.1;1075,524,13.8;1126,526,16.1;1152,526,16.8;1754,524,13.4;1808,524,12.5;1834,524,12.5;1860,524,12.1;1914,524,12.1;838,526,11.7;866,526,11.7;892,526,10.6;1101,526,12.5;1781,526,11.7;1888,526,11.4;1048,552,16.3;1126,552,16.6;1153,552,17.4;1178,552,16.6;1205,553,18.1;1230,552,17.1;1256,552,17.1;1282,552,17.1;1309,553,17.6;1335,552,17.6;1361,552,17.4;1387,552,17.6;1413,553,18.1;1439,552,17.1;1466,553,17.1;1492,553,17.1;1518,552,16.6;1546,553,17.4;1570,553,17.1;1598,553,17.4;1624,553,17.4;1650,552,17.4;1676,553,17.6;1703,552,16.1;1912,552,13.4;838,552,11.7;866,552,11.7;892,552,11.4;1075,553,12.8;1101,553,13.4;1728,553,13.1;1755,552,11.7;1782,553,12.5;1808,553,12.5;1834,553,11.7;1860,552,11.7;1886,552,12.1;1049,579,17.4;1100,579,17.1;1126,579,17.8;1153,579,18.6;1178,579,18.1;1205,579,18.6;1230,579,17.4;1256,579,17.6;1282,579,17.1;1309,579,18.6;1335,579,17.8;1361,579,17.6;1387,579,17.8;1413,579,17.8;1439,579,17.8;1465,579,18.1;1492,579,17.8;1518,579,17.8;1544,579,17.8;1570,579,17.8;1598,579,18.3;1624,579,18.3;1650,579,18.1;1676,579,17.6;1702,579,15.5;838,579,12.5;866,579,11.4;892,579,11.7;1075,579,14.1;1728,579,13.8;1756,579,13.4;1782,579,14.1;1808,579,14.1;1834,579,13.4;1860,579,13.4;1886,579,14.1;1912,579,13.8;814,580,10.2;918,580,11.0;944,579,10.2;1100,605,17.1;1126,605,17.1;1205,605,18.1;1256,605,17.1;1309,605,17.8;1439,605,17.4;1466,605,17.1;1492,605,17.4;1546,605,17.6;1624,605,17.8;1703,605,17.1;1782,605,17.4;1049,606,17.4;1074,606,16.8;1153,606,17.6;1179,606,17.1;1230,606,17.1;1282,606,17.1;1335,606,17.8;1361,606,17.8;1387,606,17.8;1413,606,18.1;1518,606,16.8;1570,606,16.8;1598,606,17.1;1650,606,17.6;1676,606,17.8;1729,606,16.8;1755,606,16.8;1808,606,17.8;1834,606,17.1;1860,606,17.1;1888,606,16.6;1912,606,14.4;814,606,11.4;838,606,11.7;866,606,11.4;892,606,11.4;918,606,11.4;970,606,11.0;1049,633,17.6;1074,633,17.1;1100,633,17.6;1126,633,17.6;1153,633,18.1;1178,633,17.4;1205,633,18.6;1231,633,17.6;1256,633,17.8;1282,633,17.8;1309,633,18.1;1335,633,17.8;1361,633,17.6;1387,633,18.3;1413,633,18.3;1439,633,17.8;1465,633,17.6;1492,633,17.8;1518,633,17.4;1544,633,17.6;1570,633,17.4;1596,633,17.4;1624,633,17.8;1650,633,17.8;1676,633,17.8;1703,633,17.4;1729,633,17.8;1755,633,17.6;1782,633,17.6;1808,633,17.8;1834,633,18.1;1860,633,17.6;1888,633,17.4;1912,632,14.7;814,633,12.1;838,633,12.1;866,633,11.4;892,633,11.7;918,632,11.0;944,632,11.0;970,632,11.0;1048,659,17.1;1074,659,17.1;1100,659,17.6;1126,659,17.8;1153,659,18.6;1178,659,17.6;1205,659,18.3;1230,659,17.6;1256,659,17.6;1282,659,17.4;1309,659,18.1;1335,659,18.3;1361,659,18.3;1387,659,18.1;1413,659,18.1;1439,659,18.1;1466,659,17.6;1492,659,17.8;1518,659,17.6;1546,659,17.8;1572,659,17.8;1598,659,17.8;1624,659,17.8;1650,659,18.3;1676,659,17.8;1703,659,17.4;1729,659,17.6;1755,659,17.8;1782,659,17.8;1808,659,18.3;1834,659,18.1;1860,659,17.8;1888,659,17.8;1912,659,16.1;838,659,12.8;866,659,11.7;892,659,12.1;918,659,11.7;944,659,11.7;970,659,11.7;996,659,11.0;1048,687,16.6;1075,687,15.0;1100,688,17.6;1126,688,17.4;1153,687,17.4;1178,688,17.1;1205,688,17.8;1230,688,17.1;1256,688,17.4;1282,687,17.1;1309,688,17.8;1335,688,18.1;1361,688,17.6;1387,688,17.6;1413,688,18.3;1439,688,17.8;1465,688,17.6;1492,688,17.4;1518,688,17.1;1544,688,17.4;1572,687,17.1;1598,688,17.6;1624,688,17.6;1650,688,17.6;1676,688,18.3;1702,688,18.1;1729,688,17.6;1755,688,17.1;1782,688,17.6;1808,688,17.8;1834,688,18.1;1860,688,17.8;1886,688,17.4;1912,687,15.5;814,687,11.0;838,687,12.1;866,687,11.7;892,687,11.4;918,687,11.7;944,687,11.7;971,687,12.1;996,687,11.4;1049,714,17.4;1100,714,17.1;1126,714,17.4;1153,714,17.6;1178,714,16.6;1205,713,14.7;1230,713,15.5;1256,713,15.5;1283,714,15.8;1308,714,17.1;1335,714,17.8;1361,714,17.6;1387,714,17.8;1413,714,17.8;1439,714,17.4;1465,714,17.4;1492,714,17.6;1518,714,17.6;1546,714,17.4;1572,714,17.6;1598,714,17.6;1624,714,18.3;1650,714,17.8;1676,714,17.6;1703,714,17.1;1729,714,17.4;1755,714,18.1;1782,714,17.8;1808,714,17.6;1834,714,17.6;1860,714,17.6;1888,714,17.6;1912,714,16.1;814,714,12.1;838,714,12.8;864,714,12.1;892,714,11.7;918,714,11.7;944,714,11.7;970,714,12.1;997,714,13.1;1022,714,11.0;1075,714,14.1;1100,740,17.4;1126,740,17.4;1152,740,17.4;1335,740,17.1;1361,740,17.4;1387,740,18.1;1413,740,18.3;1439,740,17.1;1465,740,17.6;1492,740,17.4;1518,740,17.1;1546,740,17.4;1570,740,17.4;1596,740,17.4;1624,740,17.6;1650,740,17.8;1676,740,17.8;1703,740,17.4;1729,740,17.6;1755,740,17.4;1782,740,17.6;1808,740,18.1;1834,740,17.1;1860,740,17.8;1888,740,17.1;1912,740,16.1;838,740,12.8;866,740,12.1;892,740,11.7;971,740,13.4;997,740,13.8;1023,740,13.1;1048,741,16.1;1074,741,16.1;1178,741,15.5;1204,741,15.8;1230,741,15.8;1256,741,15.8;1282,741,15.2;1308,741,15.8;814,741,11.7;918,741,11.7;945,741,12.1;1703,766,17.1;971,767,14.1;997,767,15.0;1023,767,13.4;1048,767,16.1;1074,767,16.1;1100,767,16.8;1126,767,16.8;1153,767,17.1;1178,767,15.8;1204,767,15.2;1230,767,15.2;1256,767,15.8;1282,767,15.5;1309,767,15.0;1335,767,15.0;1361,767,16.6;1387,767,17.4;1413,767,17.4;1439,767,17.1;1465,767,17.1;1492,767,17.1;1518,767,16.6;1544,767,16.6;1570,767,16.6;1596,767,16.6;1624,767,16.8;1650,767,17.6;1676,767,17.6;1729,767,17.1;1755,767,16.6;1782,767,17.1;1808,767,17.6;1834,767,17.1;1860,767,17.1;1888,767,16.6;1912,767,15.5;814,767,11.0;838,767,12.1;864,769,12.8;892,767,11.7;918,767,11.7;944,767,11.7;1023,793,14.1;1049,795,16.6;1074,795,16.8;1100,795,17.1;1126,795,17.6;1152,795,17.6;1178,795,17.6;1204,795,16.6;1230,793,15.8;1256,793,16.1;1283,793,15.2;1308,793,15.8;1335,793,15.2;1360,793,15.5;1387,795,17.1;1413,795,17.6;1439,795,17.8;1465,795,17.6;1492,795,17.4;1518,795,17.4;1544,795,17.4;1570,795,17.4;1598,795,17.6;1624,795,17.8;1650,795,17.8;1676,795,17.6;1702,795,17.4;1729,795,17.4;1755,795,17.6;1782,795,17.8;1808,795,17.4;1834,795,17.8;1860,795,18.1;1888,795,17.4;1912,795,16.1;814,795,11.7;838,795,12.8;866,795,12.5;892,795,12.1;918,795,12.5;945,795,12.5;971,795,13.1;997,795,13.8;1100,821,16.8;1126,821,17.6;1153,821,18.3;1178,821,17.4;1205,821,18.1;1230,821,17.1;1256,821,17.1;1282,821,16.3;1413,821,17.4;1439,821,17.4;1465,821,17.6;1492,821,17.6;1518,821,17.6;1546,821,17.6;1570,821,17.4;1596,821,17.4;1624,821,17.8;1650,821,17.6;1676,821,17.4;1703,821,17.4;1729,821,16.8;1755,821,17.6;1782,821,17.8;1808,821,17.8;1860,821,17.6;1888,821,17.1;1912,821,16.1;814,821,11.7;838,821,13.1;892,821,12.5;918,821,12.5;944,821,12.5;971,821,13.4;997,821,13.4;1023,821,13.4;1049,822,15.2;1074,822,16.8;1308,822,15.8;1335,822,15.0;1360,822,16.1;1387,822,16.6;1834,822,17.1;866,822,11.7;1023,848,12.8;1049,848,14.7;1074,848,16.8;1101,848,14.7;1126,848,16.8;1153,848,17.4;1178,848,16.6;1205,849,18.1;1230,848,16.8;1256,848,17.1;1282,848,16.8;1308,848,16.3;1335,848,15.0;1361,848,15.0;1387,848,15.8;1413,848,16.8;1439,848,16.8;1466,848,16.8;1492,848,17.1;1518,848,16.6;1544,848,16.6;1570,848,16.6;1596,848,16.6;1624,848,17.1;1650,848,17.4;1676,848,17.6;1702,848,16.8;1729,848,16.8;1755,848,16.6;1782,848,17.1;1808,848,17.6;1834,848,17.1;1860,848,17.6;1888,848,16.6;1912,848,15.5;814,848,11.0;838,848,12.5;864,848,12.1;892,848,11.7;918,848,11.7;944,848,11.7;971,848,12.5;997,848,12.8;1074,875,17.1;1101,874,14.7;1126,874,16.1;1153,875,17.4;1178,875,17.4;1205,875,18.1;1230,875,16.8;1256,875,17.1;1282,875,17.4;1309,875,17.6;1334,874,16.1;1360,874,16.1;1387,874,16.3;1413,874,16.6;1439,875,16.8;1466,875,17.4;1492,875,17.4;1518,875,17.1;1546,875,17.6;1570,875,17.1;1596,875,17.4;1624,875,17.4;1650,875,17.8;1676,875,17.8;1703,875,17.4;1729,875,17.4;1755,875,17.4;1782,875,17.6;1808,875,17.8;1834,875,17.6;1860,875,17.6;1888,875,17.1;1912,875,15.8;814,874,11.0;838,874,12.1;866,875,12.1;892,875,11.7;918,874,11.4;944,874,11.4;971,875,12.8;997,875,12.8;1023,875,12.1;1049,875,13.1;1074,901,17.1;1153,901,18.1;1178,901,17.4;1205,901,18.1;1230,901,17.1;1256,901,17.6;1282,901,17.1;1309,901,17.8;1335,901,16.8;1360,900,15.5;1387,900,16.1;1414,901,16.1;1438,901,16.8;1465,901,17.6;1492,901,17.6;1518,901,17.8;1544,901,17.6;1570,901,17.8;1598,901,18.1;1624,901,17.8;1650,901,17.8;1676,901,17.8;1702,901,17.6;1729,901,17.4;1755,901,17.8;1782,901,17.8;1808,901,17.8;1834,901,18.1;1860,901,17.6;1888,901,17.4;1912,901,15.8;814,901,11.0;838,901,12.5;866,901,11.7;892,901,11.4;918,901,11.7;944,901,11.7;971,901,12.8;997,901,12.8;1022,901,12.5;1049,901,13.1;1101,901,14.1;1126,902,15.8;1153,927,17.8;1178,927,17.4;1205,927,18.1;1230,927,17.1;1256,927,17.1;1282,927,16.8;1309,927,17.6;1466,927,17.1;1492,927,17.1;1518,927,17.4;1544,927,17.4;1572,927,17.6;1624,927,17.8;1650,927,17.8;1676,927,18.1;1703,927,17.4;1729,927,17.4;1755,927,17.4;1782,927,17.6;1808,927,18.1;1834,927,17.4;1860,927,17.4;1888,927,17.1;1912,927,16.1;838,927,12.5;944,927,11.7;971,927,12.1;997,927,12.5;1023,927,12.1;1049,927,12.8;1074,928,16.8;1101,927,12.8;1126,928,15.8;1335,928,15.0;1361,928,15.0;1386,928,16.1;1414,928,16.1;1439,928,16.1;1598,928,17.1;814,928,11.4;866,928,11.4;892,928,11.4;918,928,11.4;1075,954,17.4;1126,954,16.6;1152,954,16.8;1178,954,16.6;1205,954,17.6;1230,954,15.5;1256,954,15.8;1283,954,15.2;1309,954,17.4;1334,954,15.2;1361,954,15.0;1387,954,15.0;1414,954,15.2;1440,954,15.5;1466,954,17.1;1492,954,16.6;1518,954,16.6;1546,954,16.8;1570,954,16.8;1596,954,16.8;1624,956,17.4;1650,954,17.4;1676,956,17.8;1703,956,17.1;1729,954,17.1;1755,956,16.8;1782,956,17.4;1808,954,17.6;1834,954,17.6;1860,954,17.1;1888,954,16.6;1912,954,15.5;814,954,11.0;838,954,11.7;866,954,11.7;892,954,11.4;918,954,11.7;944,954,11.7;971,954,12.5;997,954,12.1;1022,954,11.4;1049,954,12.5;1101,954,12.5;1126,982,17.4;1153,982,18.1;1178,982,17.4;1204,980,15.5;1230,980,15.5;1256,980,15.8;1283,980,15.0;1309,982,17.6;1335,980,15.2;1361,980,15.0;1386,980,15.2;1413,980,15.2;1439,980,15.0;1466,982,16.3;1492,982,17.4;1518,982,17.1;1544,982,17.4;1570,982,17.4;1598,982,17.6;1624,982,17.6;1650,982,17.8;1676,982,17.8;1702,982,17.8;1729,982,17.6;1755,982,17.6;1782,982,17.6;1808,982,17.6;1834,982,16.8;1912,982,15.2;814,980,11.0;840,982,11.7;866,982,12.1;892,982,11.7;918,982,12.1;944,982,12.1;970,982,12.5;997,982,12.8;1022,982,12.1;1048,982,11.7;1074,980,11.4;1101,982,13.8;1860,982,14.4;1888,982,14.7;1126,1008,18.1;1152,1008,18.1;1178,1008,18.1;1204,1008,16.3;1256,1008,16.3;1282,1008,15.0;1308,1008,16.3;1335,1008,17.6;1439,1008,16.1;1465,1008,17.4;1492,1008,17.6;1518,1008,17.8;1544,1008,17.6;1570,1008,17.8;1598,1008,17.6;1624,1008,18.3;1650,1008,18.1;1676,1008,17.6;1702,1008,17.1;1729,1008,17.6;1755,1008,17.8;1782,1008,18.3;1808,1008,18.1;1834,1008,17.1;1912,1008,15.5;840,1008,11.7;866,1008,11.7;892,1008,12.1;918,1008,11.7;944,1008,11.7;971,1008,12.8;997,1008,12.8;1023,1008,12.8;1048,1008,11.4;1101,1008,13.8;1230,1009,15.5;1361,1009,15.8;1386,1008,15.2;1413,1009,15.0;1860,1008,13.8;1888,1008,14.7;1100,1034,17.4;1126,1034,17.6;1153,1034,17.8;1178,1034,17.4;1335,1034,17.6;1466,1034,17.1;1492,1034,16.8;1544,1034,17.4;1570,1034,17.4;1596,1034,17.4;1624,1034,17.6;1650,1034,18.3;1676,1034,18.3;1703,1034,17.4;1729,1034,17.4;1755,1034,17.6;1782,1034,17.6;1808,1034,17.8;892,1034,11.7;918,1034,11.7;944,1034,12.1;970,1034,11.7;997,1034,12.5;1022,1034,11.4;1049,1035,14.7;1204,1035,15.8;1230,1035,15.5;1256,1035,15.5;1283,1035,15.0;1309,1035,15.0;1361,1035,14.7;1387,1035,14.7;1413,1035,15.2;1439,1035,15.5;1518,1035,16.6;1836,1035,15.2;1860,1034,13.8;1886,1035,14.4;1912,1035,14.1;840,1035,11.0;866,1035,11.4;1126,1060,17.1;1492,1060,16.8;1049,1061,14.7;1100,1061,16.8;1152,1061,16.6;1178,1061,16.6;1204,1061,15.2;1230,1061,15.8;1256,1061,15.5;1283,1061,15.0;1309,1061,15.0;1335,1061,15.0;1361,1061,16.6;1387,1061,15.0;1413,1061,15.0;1439,1061,15.0;1466,1061,16.6;1518,1061,16.6;1544,1061,16.3;1570,1061,16.6;1596,1061,16.6;1624,1061,17.1;1650,1061,17.4;1676,1061,17.6;1702,1061,17.4;1729,1061,16.8;1755,1061,16.6;1782,1061,17.1;1808,1060,13.1;1834,1061,13.8;1860,1060,12.8;1912,1061,13.8;866,1061,11.0;892,1061,11.0;918,1061,11.4;944,1061,11.7;971,1061,12.5;997,1061,11.7;1023,1061,11.7;1886,1062,13.4;1049,1087,15.0;1100,1088,17.4;1126,1088,17.6;1153,1088,18.1;1178,1088,17.4;1204,1087,16.3;1230,1087,16.3;1257,1087,15.0;1282,1087,15.5;1309,1087,15.0;1335,1087,14.7;1361,1087,15.2;1387,1087,16.8;1414,1087,15.2;1440,1087,15.8;1465,1088,17.1;1492,1088,17.4;1518,1088,17.4;1544,1088,17.1;1570,1088,17.1;1598,1088,17.6;1624,1088,17.4;1650,1088,17.6;1676,1088,17.8;1702,1088,17.4;1729,1088,17.4;1755,1088,17.4;1782,1088,17.4;1912,1087,14.1;944,1088,11.7;971,1088,12.5;996,1088,12.1;1023,1088,13.1;1075,1087,12.1;1808,1088,12.8;1834,1088,13.4;1860,1088,12.8;1886,1088,13.1;1100,1114,17.4;1126,1114,17.6;1153,1114,18.1;1178,1114,17.6;1205,1114,17.4;1230,1113,15.5;1282,1114,15.5;1308,1113,15.2;1387,1114,16.1;1414,1114,15.8;1438,1114,15.8;1466,1114,16.6;1492,1114,16.8;1518,1114,16.8;1544,1114,17.4;1570,1114,17.1;1598,1114,17.4;1624,1114,18.1;1650,1114,17.6;1676,1114,17.8;1702,1114,17.1;1729,1114,17.6;1755,1114,17.6;1782,1114,17.6;1912,1114,14.7;866,1114,11.7;944,1114,11.7;970,1114,11.7;996,1114,11.7;1023,1114,12.8;1048,1114,12.5;1256,1116,15.8;1335,1114,14.4;1361,1114,14.7;1808,1114,13.8;1834,1114,13.4;1860,1114,13.1;1886,1114,13.4;1100,1140,16.8;1126,1140,17.4;1153,1140,17.6;1178,1140,17.4;1570,1140,16.1;1596,1140,16.8;1622,1140,17.4;1648,1140,16.6;1676,1140,17.6;1702,1140,17.6;1729,1140,17.1;1755,1140,17.4;1782,1140,17.6;1048,1140,12.1;1075,1140,12.5;1204,1142,16.6;1230,1142,15.8;1256,1142,15.5;1283,1142,15.0;1308,1142,15.5;1335,1142,14.7;1360,1142,15.0;1387,1142,15.8;1414,1142,15.8;1439,1142,15.2;1466,1142,15.5;1492,1142,16.1;1518,1142,16.1;1544,1142,16.3;1808,1142,14.4;1834,1140,13.8;1860,1140,13.4;1886,1142,13.8;1912,1142,14.4;864,1142,11.7;944,1142,11.0;970,1142,11.0;996,1142,11.0;1022,1142,11.0;864,1168,13.4;1074,1168,16.6;1101,1166,12.5;1126,1168,16.6;1153,1168,16.8;1178,1168,16.6;1204,1168,15.8;1230,1168,15.5;1256,1168,15.2;1283,1168,15.2;1308,1168,15.2;1335,1168,15.0;1361,1168,15.0;1387,1168,15.0;1413,1168,15.0;1439,1168,15.0;1465,1168,15.0;1492,1168,15.8;1518,1168,15.5;1544,1168,15.8;1570,1168,15.8;1596,1168,15.2;1622,1168,15.5;1648,1168,15.0;1676,1168,14.7;1702,1168,15.0;1729,1168,16.6;1755,1168,16.6;1782,1168,16.8;1807,1168,15.2;1860,1168,12.8;1886,1168,14.1;1912,1168,14.1;838,1168,11.4;892,1168,11.0;1022,1168,11.0;1048,1168,11.4;1834,1169,13.1;864,1194,14.1;1074,1194,16.8;1126,1194,16.6;1153,1194,17.4;1178,1194,16.6;1204,1194,15.5;1230,1194,15.2;1256,1194,15.5;1283,1194,15.2;1309,1194,15.0;1334,1194,15.2;1361,1194,15.0;1386,1194,15.2;1413,1194,15.0;1439,1194,15.0;1465,1194,15.2;1492,1194,15.8;1518,1194,15.2;1544,1194,15.5;1572,1194,14.4;1596,1194,14.7;1622,1194,15.2;1650,1194,14.4;1702,1194,14.1;1729,1194,16.8;1755,1195,16.8;1782,1195,17.6;1808,1194,17.1;1886,1194,13.8;1912,1194,13.8;892,1194,11.4;918,1194,11.4;1023,1194,11.4;1048,1194,11.0;1100,1194,11.7;1676,1195,13.4;1834,1194,11.4;1862,1194,11.0;892,1220,16.8;1152,1221,17.4;1178,1221,17.4;1204,1220,16.1;1230,1220,15.2;1256,1220,15.8;1283,1220,15.2;1309,1220,15.0;1335,1220,15.0;1361,1220,15.0;1386,1220,16.1;1414,1220,16.1;1439,1221,15.5;1466,1221,16.3;1492,1220,16.1;1518,1220,15.0;1544,1220,15.2;1596,1220,15.0;1622,1220,14.7;1729,1220,16.6;1755,1221,17.1;1782,1221,17.4;1808,1221,17.4;866,1221,11.4;919,1221,13.8;944,1220,11.0;1074,1221,11.7;1101,1221,13.4;1126,1221,15.2;1572,1221,14.1;1650,1221,13.8;1676,1221,13.4;1702,1221,13.8;1834,1220,11.4;1914,1220,11.0;918,1247,16.3;1100,1247,16.6;1178,1247,16.6;1204,1247,16.8;1361,1247,16.6;1387,1247,16.6;1413,1247,16.6;1439,1247,16.1;1466,1247,16.6;1729,1247,16.3;1755,1247,17.6;1782,1247,18.1;1808,1247,17.6;892,1247,15.0;945,1247,12.8;970,1247,12.1;1074,1246,10.6;1126,1247,11.7;1152,1247,14.1;1230,1248,15.5;1256,1248,16.1;1283,1248,15.2;1309,1247,14.4;1334,1248,15.5;1492,1248,15.0;1518,1247,14.1;1544,1247,14.4;1572,1247,13.8;1596,1247,14.7;1624,1247,14.1;1650,1247,14.1;1676,1247,14.1;1702,1247,14.4;1466,1273,16.8;1808,1273,17.8;919,1273,13.4;945,1273,13.1;971,1274,13.8;997,1273,13.1;1126,1274,15.5;1204,1274,14.7;1230,1274,15.8;1256,1274,16.8;1282,1274,16.1;1308,1274,16.1;1334,1274,16.3;1360,1274,16.1;1386,1274,16.6;1413,1274,17.1;1438,1274,15.8;1492,1274,16.6;1518,1274,15.0;1544,1274,15.0;1570,1274,15.2;1598,1274,14.7;1622,1274,14.1;1650,1274,13.8;1676,1273,13.4;1702,1274,14.4;1728,1274,14.1;1755,1274,15.8;1781,1274,16.8;1834,1273,12.5;1860,1274,17.1;1023,1274,9.3;1179,1274,11.7;971,1300,14.7;997,1300,16.6;1152,1300,16.6;1230,1300,17.1;1256,1300,16.8;1282,1300,16.8;1309,1300,17.1;1335,1300,17.4;1361,1300,17.6;1387,1300,17.4;1413,1300,17.6;1439,1300,16.6;1465,1300,14.7;1808,1300,15.0;1834,1300,17.1;1022,1300,11.0;1048,1300,11.0;1074,1300,11.0;1100,1300,11.0;1126,1300,11.7;1178,1300,11.4;1204,1300,11.4;1492,1300,11.4;1518,1300,11.0;1544,1300,11.7;1570,1300,11.7;1596,1300,11.4;1622,1300,11.0;1648,1300,11.4;1674,1300,11.0;1702,1300,11.7;1729,1300,11.0;1755,1300,11.0;1781,1300,11.4;1860,1300,11.7;1888,1300,11.0;1914,1300,11.0");
@@ -446,7 +452,9 @@ order.forEach((ti, k) => {
 
 /* campo de puntos: umbral de aparición de izquierda a derecha + titileo */
 const TD = TDOT.map(([x, y, d]) => ({ x, y, r: d / 2, th: (1920 - x) / 1150 * .6 + rand() * .3, g: 1 }));
-const BD = BDOT.map(([x, y, d]) => ({ x, y, r: d / 2, th: (x - 800) / 1120 * .45 + rand() * .25, ph: rand() * 6.28 }));
+const HDOT = parse("1.1,18.7,0.85;28.2,18.7,0.87;55.3,18.7,0.86;82.3,18.7,0.88;109.4,18.7,0.88;136.5,18.7,0.87;163.6,18.7,0.88;190.7,18.7,0.84;217.8,18.7,0.65;244.8,18.7,0.7;271.9,18.7,0.64;299.0,18.7,0.85;326.1,18.7,0.87;353.2,18.7,0.86;380.2,18.7,0.88;407.3,18.7,0.88;434.4,18.7,0.87;461.5,18.7,0.88;488.6,18.7,0.84;515.7,18.7,0.65;542.7,18.7,0.7;569.8,18.7,0.64;596.9,18.7,0.59;624.0,18.7,0.57;651.1,18.7,0.54;678.2,18.7,0.57;705.2,18.7,0.7;1.1,44.6,0.8;28.2,44.6,0.7;55.3,44.6,0.71;82.3,44.6,0.83;109.4,44.6,0.82;136.5,44.6,0.82;163.6,44.6,0.68;190.7,44.6,0.57;217.8,44.6,0.66;244.8,44.6,0.74;271.9,44.6,0.61;299.0,44.6,0.8;326.1,44.6,0.7;353.2,44.6,0.71;380.2,44.6,0.83;407.3,44.6,0.82;434.4,44.6,0.82;461.5,44.6,0.68;488.6,44.6,0.57;515.7,44.6,0.66;542.7,44.6,0.74;569.8,44.6,0.61;596.9,44.6,0.57;624.0,44.6,0.52;651.1,44.6,0.52;678.2,44.6,0.49;705.2,44.6,0.51;732.3,44.6,0.65;1.1,70.5,0.86;28.2,70.5,0.85;55.3,70.5,0.87;82.3,70.5,0.86;109.4,70.5,0.86;136.5,70.5,0.86;163.6,70.5,0.86;190.7,70.5,0.67;217.8,70.5,0.61;244.8,70.5,0.61;271.9,70.5,0.85;299.0,70.5,0.86;326.1,70.5,0.85;353.2,70.5,0.87;380.2,70.5,0.86;407.3,70.5,0.86;434.4,70.5,0.86;461.5,70.5,0.86;488.6,70.5,0.67;515.7,70.5,0.61;542.7,70.5,0.61;569.8,70.5,0.85;596.9,70.5,0.57;624.0,70.5,0.55;651.1,70.5,0.53;678.2,70.5,0.51;705.2,70.5,0.54;759.4,70.5,0.64;1.1,96.4,0.81;28.2,96.4,0.79;55.3,96.4,0.81;82.3,96.4,0.81;109.4,96.4,0.8;136.5,96.4,0.81;163.6,96.4,0.83;190.7,96.4,0.8;217.8,96.4,0.73;244.8,96.4,0.55;299.0,96.4,0.81;326.1,96.4,0.79;353.2,96.4,0.81;380.2,96.4,0.81;407.3,96.4,0.8;434.4,96.4,0.81;461.5,96.4,0.83;488.6,96.4,0.8;515.7,96.4,0.73;542.7,96.4,0.55;596.9,96.4,0.82;624.0,96.4,0.56;651.1,96.4,0.5;705.2,96.4,0.45;732.3,96.4,0.5;759.4,96.4,0.46;786.5,96.4,0.47;1.1,122.3,0.88;28.2,122.3,0.88;55.3,122.3,0.88;82.3,122.3,0.9;109.4,122.3,0.88;136.5,122.3,0.89;163.6,122.3,0.9;190.7,122.3,0.89;217.8,122.3,0.87;244.8,122.3,0.72;271.9,122.3,0.5;299.0,122.3,0.88;326.1,122.3,0.88;353.2,122.3,0.88;380.2,122.3,0.9;407.3,122.3,0.88;434.4,122.3,0.89;461.5,122.3,0.9;488.6,122.3,0.89;515.7,122.3,0.87;542.7,122.3,0.72;569.8,122.3,0.5;624.0,122.3,0.83;651.1,122.3,0.52;678.2,122.3,0.48;705.2,122.3,0.48;759.4,122.3,0.52;1.1,148.2,0.74;28.2,148.2,0.77;55.3,148.2,0.85;82.3,148.2,0.85;109.4,148.2,0.84;136.5,148.2,0.85;163.6,148.2,0.87;190.7,148.2,0.85;217.8,148.2,0.86;244.8,148.2,0.71;271.9,148.2,0.54;299.0,148.2,0.74;326.1,148.2,0.77;353.2,148.2,0.85;380.2,148.2,0.85;407.3,148.2,0.84;434.4,148.2,0.85;461.5,148.2,0.87;488.6,148.2,0.85;515.7,148.2,0.86;542.7,148.2,0.71;569.8,148.2,0.54;624.0,148.2,0.66;651.1,148.2,0.52;786.5,148.2,0.78;813.6,148.2,0.54;1.1,174.1,0.84;28.2,174.1,0.79;55.3,174.1,0.92;82.3,174.1,0.9;109.4,174.1,0.9;136.5,174.1,0.91;163.6,174.1,0.94;190.7,174.1,0.92;217.8,174.1,0.92;244.8,174.1,0.8;271.9,174.1,0.68;299.0,174.1,0.84;326.1,174.1,0.79;353.2,174.1,0.92;380.2,174.1,0.9;407.3,174.1,0.9;434.4,174.1,0.91;461.5,174.1,0.94;488.6,174.1,0.92;515.7,174.1,0.92;542.7,174.1,0.8;569.8,174.1,0.68;596.9,174.1,0.54;651.1,174.1,0.92;813.6,174.1,0.6;1.1,200.0,0.78;28.2,200.0,0.8;55.3,200.0,0.86;82.3,200.0,0.87;109.4,200.0,0.86;136.5,200.0,0.86;163.6,200.0,0.88;190.7,200.0,0.86;217.8,200.0,0.86;244.8,200.0,0.83;271.9,200.0,0.78;299.0,200.0,0.78;326.1,200.0,0.8;353.2,200.0,0.86;380.2,200.0,0.87;407.3,200.0,0.86;434.4,200.0,0.86;461.5,200.0,0.88;488.6,200.0,0.86;515.7,200.0,0.86;542.7,200.0,0.83;569.8,200.0,0.78;596.9,200.0,0.58;651.1,200.0,0.81;813.6,200.0,0.59;1.1,225.9,0.82;28.2,225.9,0.8;55.3,225.9,0.9;82.3,225.9,0.9;109.4,225.9,0.89;136.5,225.9,0.89;163.6,225.9,0.91;190.7,225.9,0.89;217.8,225.9,0.9;244.8,225.9,0.89;271.9,225.9,0.89;299.0,225.9,0.82;326.1,225.9,0.8;353.2,225.9,0.9;380.2,225.9,0.9;407.3,225.9,0.89;434.4,225.9,0.89;461.5,225.9,0.91;488.6,225.9,0.89;515.7,225.9,0.9;542.7,225.9,0.89;569.8,225.9,0.89;596.9,225.9,0.69;624.0,225.9,0.54;678.2,225.9,0.89;813.6,225.9,0.8;1.1,251.8,0.78;28.2,251.8,0.81;55.3,251.8,0.86;82.3,251.8,0.87;109.4,251.8,0.87;136.5,251.8,0.86;163.6,251.8,0.88;190.7,251.8,0.86;217.8,251.8,0.87;244.8,251.8,0.85;271.9,251.8,0.87;299.0,251.8,0.78;326.1,251.8,0.81;353.2,251.8,0.86;380.2,251.8,0.87;407.3,251.8,0.87;434.4,251.8,0.86;461.5,251.8,0.88;488.6,251.8,0.86;515.7,251.8,0.87;542.7,251.8,0.85;569.8,251.8,0.87;596.9,251.8,0.76;624.0,251.8,0.6;678.2,251.8,0.87;786.5,251.8,0.53;813.6,251.8,0.74;840.6,251.8,0.51;1.1,277.8,0.8;28.2,277.8,0.88;55.3,277.8,0.91;82.3,277.8,0.91;109.4,277.8,0.92;136.5,277.8,0.92;163.6,277.8,0.93;190.7,277.8,0.9;217.8,277.8,0.92;244.8,277.8,0.91;271.9,277.8,0.93;299.0,277.8,0.8;326.1,277.8,0.88;353.2,277.8,0.91;380.2,277.8,0.91;407.3,277.8,0.92;434.4,277.8,0.92;461.5,277.8,0.93;488.6,277.8,0.9;515.7,277.8,0.92;542.7,277.8,0.91;569.8,277.8,0.93;596.9,277.8,0.88;624.0,277.8,0.71;651.1,277.8,0.55;705.2,277.8,0.91;813.6,277.8,0.78;840.6,277.8,0.62;1.1,303.7,0.87;28.2,303.7,0.9;55.3,303.7,0.91;82.3,303.7,0.89;109.4,303.7,0.89;136.5,303.7,0.9;163.6,303.7,0.92;190.7,303.7,0.9;217.8,303.7,0.9;244.8,303.7,0.89;271.9,303.7,0.9;299.0,303.7,0.87;326.1,303.7,0.9;353.2,303.7,0.91;380.2,303.7,0.89;407.3,303.7,0.89;434.4,303.7,0.9;461.5,303.7,0.92;488.6,303.7,0.9;515.7,303.7,0.9;542.7,303.7,0.89;569.8,303.7,0.9;596.9,303.7,0.85;624.0,303.7,0.77;651.1,303.7,0.58;705.2,303.7,0.52;732.3,303.7,0.85;786.5,303.7,0.53;813.6,303.7,0.72;840.6,303.7,0.6;1.1,329.6,0.86;28.2,329.6,0.86;55.3,329.6,0.86;82.3,329.6,0.88;109.4,329.6,0.86;136.5,329.6,0.86;163.6,329.6,0.88;190.7,329.6,0.86;217.8,329.6,0.86;244.8,329.6,0.84;271.9,329.6,0.87;299.0,329.6,0.86;326.1,329.6,0.86;353.2,329.6,0.86;380.2,329.6,0.88;407.3,329.6,0.86;434.4,329.6,0.86;461.5,329.6,0.88;488.6,329.6,0.86;515.7,329.6,0.86;542.7,329.6,0.84;569.8,329.6,0.87;596.9,329.6,0.83;624.0,329.6,0.83;651.1,329.6,0.72;678.2,329.6,0.52;705.2,329.6,0.51;732.3,329.6,0.51;759.4,329.6,0.57;786.5,329.6,0.55;813.6,329.6,0.51;840.6,329.6,0.54;1.1,355.5,0.9;28.2,355.5,0.9;55.3,355.5,0.92;82.3,355.5,0.91;109.4,355.5,0.91;136.5,355.5,0.9;163.6,355.5,0.91;190.7,355.5,0.92;217.8,355.5,0.9;244.8,355.5,0.89;271.9,355.5,0.9;299.0,355.5,0.9;326.1,355.5,0.9;353.2,355.5,0.92;380.2,355.5,0.91;407.3,355.5,0.91;434.4,355.5,0.9;461.5,355.5,0.91;488.6,355.5,0.92;515.7,355.5,0.9;542.7,355.5,0.89;569.8,355.5,0.9;596.9,355.5,0.89;624.0,355.5,0.89;651.1,355.5,0.85;678.2,355.5,0.6;705.2,355.5,0.59;732.3,355.5,0.6;759.4,355.5,0.6;786.5,355.5,0.61;813.6,355.5,0.56;1.1,381.4,0.9;28.2,381.4,0.9;55.3,381.4,0.91;82.3,381.4,0.91;109.4,381.4,0.9;136.5,381.4,0.91;163.6,381.4,0.92;190.7,381.4,0.9;217.8,381.4,0.91;244.8,381.4,0.9;271.9,381.4,0.91;299.0,381.4,0.9;326.1,381.4,0.9;353.2,381.4,0.91;380.2,381.4,0.91;407.3,381.4,0.9;434.4,381.4,0.91;461.5,381.4,0.92;488.6,381.4,0.9;515.7,381.4,0.91;542.7,381.4,0.9;569.8,381.4,0.91;596.9,381.4,0.89;624.0,381.4,0.89;651.1,381.4,0.87;678.2,381.4,0.67;705.2,381.4,0.62;732.3,381.4,0.63;759.4,381.4,0.61;786.5,381.4,0.61;813.6,381.4,0.8;1.1,407.3,0.91;28.2,407.3,0.91;55.3,407.3,0.93;82.3,407.3,0.93;109.4,407.3,0.92;136.5,407.3,0.92;163.6,407.3,0.93;190.7,407.3,0.91;217.8,407.3,0.92;244.8,407.3,0.91;271.9,407.3,0.91;299.0,407.3,0.91;326.1,407.3,0.91;353.2,407.3,0.93;380.2,407.3,0.93;407.3,407.3,0.92;434.4,407.3,0.92;461.5,407.3,0.93;488.6,407.3,0.91;515.7,407.3,0.92;542.7,407.3,0.91;569.8,407.3,0.91;596.9,407.3,0.89;624.0,407.3,0.9;651.1,407.3,0.88;678.2,407.3,0.81;705.2,407.3,0.69;732.3,407.3,0.67;759.4,407.3,0.66;786.5,407.3,0.61;840.6,407.3,0.7;1.1,433.2,0.91;28.2,433.2,0.9;55.3,433.2,0.92;82.3,433.2,0.92;109.4,433.2,0.9;136.5,433.2,0.9;163.6,433.2,0.94;190.7,433.2,0.91;217.8,433.2,0.94;244.8,433.2,0.91;271.9,433.2,0.91;299.0,433.2,0.91;326.1,433.2,0.9;353.2,433.2,0.92;380.2,433.2,0.92;407.3,433.2,0.9;434.4,433.2,0.9;461.5,433.2,0.94;488.6,433.2,0.91;515.7,433.2,0.94;542.7,433.2,0.91;569.8,433.2,0.91;596.9,433.2,0.9;624.0,433.2,0.9;651.1,433.2,0.88;678.2,433.2,0.82;705.2,433.2,0.74;732.3,433.2,0.71;759.4,433.2,0.67;786.5,433.2,0.61;813.6,433.2,0.53;867.7,433.2,0.48;1.1,459.1,0.97;28.2,459.1,0.95;55.3,459.1,0.96;82.3,459.1,0.97;109.4,459.1,0.96;136.5,459.1,0.95;163.6,459.1,0.97;190.7,459.1,0.96;217.8,459.1,0.97;244.8,459.1,0.96;271.9,459.1,0.97;299.0,459.1,0.97;326.1,459.1,0.95;353.2,459.1,0.96;380.2,459.1,0.97;407.3,459.1,0.96;434.4,459.1,0.95;461.5,459.1,0.97;488.6,459.1,0.96;515.7,459.1,0.97;542.7,459.1,0.96;569.8,459.1,0.97;596.9,459.1,0.95;624.0,459.1,0.95;651.1,459.1,0.94;678.2,459.1,0.85;705.2,459.1,0.8;732.3,459.1,0.77;759.4,459.1,0.81;786.5,459.1,0.85;813.6,459.1,0.76;840.6,459.1,0.6;867.7,459.1,0.56;894.8,459.1,0.52;1.1,485.0,0.94;28.2,485.0,0.93;55.3,485.0,0.96;82.3,485.0,0.96;109.4,485.0,0.96;136.5,485.0,0.96;163.6,485.0,0.97;190.7,485.0,0.95;217.8,485.0,0.96;244.8,485.0,0.95;271.9,485.0,0.95;299.0,485.0,0.94;326.1,485.0,0.93;353.2,485.0,0.96;380.2,485.0,0.96;407.3,485.0,0.96;434.4,485.0,0.96;461.5,485.0,0.97;488.6,485.0,0.95;515.7,485.0,0.96;542.7,485.0,0.95;569.8,485.0,0.95;596.9,485.0,0.94;624.0,485.0,0.95;651.1,485.0,0.93;678.2,485.0,0.84;705.2,485.0,0.79;732.3,485.0,0.75;759.4,485.0,0.71;786.5,485.0,0.74;813.6,485.0,0.61;840.6,485.0,0.66;867.7,485.0,0.6;894.8,485.0,0.52;921.9,485.0,0.47;1.1,510.9,0.98;28.2,510.9,0.97;55.3,510.9,0.97;82.3,510.9,0.99;109.4,510.9,0.99;136.5,510.9,0.98;163.6,510.9,1.0;190.7,510.9,0.99;217.8,510.9,0.99;244.8,510.9,0.97;271.9,510.9,0.99;299.0,510.9,0.98;326.1,510.9,0.97;353.2,510.9,0.97;380.2,510.9,0.99;407.3,510.9,0.99;434.4,510.9,0.98;461.5,510.9,1.0;488.6,510.9,0.99;515.7,510.9,0.99;542.7,510.9,0.97;569.8,510.9,0.99;596.9,510.9,0.97;624.0,510.9,0.98;651.1,510.9,0.97;678.2,510.9,0.89;705.2,510.9,0.84;732.3,510.9,0.78;759.4,510.9,0.76;786.5,510.9,0.77;813.6,510.9,0.68;840.6,510.9,0.68;867.7,510.9,0.63;894.8,510.9,0.51;1.1,536.8,0.96;28.2,536.8,0.96;55.3,536.8,0.97;82.3,536.8,0.98;109.4,536.8,0.97;136.5,536.8,0.97;163.6,536.8,0.99;190.7,536.8,0.97;217.8,536.8,0.98;244.8,536.8,0.97;271.9,536.8,0.98;299.0,536.8,0.96;326.1,536.8,0.96;353.2,536.8,0.97;380.2,536.8,0.98;407.3,536.8,0.97;434.4,536.8,0.97;461.5,536.8,0.99;488.6,536.8,0.97;515.7,536.8,0.98;542.7,536.8,0.97;569.8,536.8,0.98;596.9,536.8,0.94;624.0,536.8,0.97;651.1,536.8,0.96;678.2,536.8,0.89;705.2,536.8,0.86;732.3,536.8,0.78;759.4,536.8,0.73;786.5,536.8,0.75;813.6,536.8,0.65;840.6,536.8,0.72;867.7,536.8,0.7;894.8,536.8,0.55;921.9,536.8,0.51;949.0,536.8,0.47;1.1,562.7,0.96;28.2,562.7,0.95;55.3,562.7,0.96;82.3,562.7,0.97;109.4,562.7,0.95;136.5,562.7,0.96;163.6,562.7,0.98;190.7,562.7,0.96;217.8,562.7,0.97;244.8,562.7,0.94;271.9,562.7,0.96;299.0,562.7,0.96;326.1,562.7,0.95;353.2,562.7,0.96;380.2,562.7,0.97;407.3,562.7,0.95;434.4,562.7,0.96;461.5,562.7,0.98;488.6,562.7,0.96;515.7,562.7,0.97;542.7,562.7,0.94;569.8,562.7,0.96;596.9,562.7,0.94;624.0,562.7,0.97;651.1,562.7,0.95;678.2,562.7,0.91;705.2,562.7,0.88;732.3,562.7,0.79;759.4,562.7,0.75;786.5,562.7,0.73;813.6,562.7,0.69;840.6,562.7,0.75;867.7,562.7,0.79;894.8,562.7,0.62;921.9,562.7,0.52;949.0,562.7,0.49;1.1,588.6,0.99;28.2,588.6,0.97;55.3,588.6,0.98;82.3,588.6,0.99;109.4,588.6,0.98;136.5,588.6,0.97;163.6,588.6,1.0;190.7,588.6,0.97;217.8,588.6,0.99;244.8,588.6,0.97;271.9,588.6,0.98;299.0,588.6,0.99;326.1,588.6,0.97;353.2,588.6,0.98;380.2,588.6,0.99;407.3,588.6,0.98;434.4,588.6,0.97;461.5,588.6,1.0;488.6,588.6,0.97;515.7,588.6,0.99;542.7,588.6,0.97;569.8,588.6,0.98;596.9,588.6,0.96;624.0,588.6,0.97;651.1,588.6,0.97;678.2,588.6,0.95;705.2,588.6,0.93;732.3,588.6,0.82;759.4,588.6,0.77;786.5,588.6,0.78;813.6,588.6,0.68;840.6,588.6,0.77;867.7,588.6,0.83;894.8,588.6,0.79;921.9,588.6,0.53;949.0,588.6,0.42;1.1,614.5,0.98;28.2,614.5,0.97;55.3,614.5,0.97;82.3,614.5,0.98;109.4,614.5,0.97;136.5,614.5,0.98;163.6,614.5,0.98;190.7,614.5,0.98;217.8,614.5,0.98;244.8,614.5,0.97;271.9,614.5,0.98;299.0,614.5,0.98;326.1,614.5,0.97;353.2,614.5,0.97;380.2,614.5,0.98;407.3,614.5,0.97;434.4,614.5,0.98;461.5,614.5,0.98;488.6,614.5,0.98;515.7,614.5,0.98;542.7,614.5,0.97;569.8,614.5,0.98;596.9,614.5,0.96;624.0,614.5,0.97;651.1,614.5,0.96;678.2,614.5,0.94;705.2,614.5,0.93;732.3,614.5,0.83;759.4,614.5,0.78;786.5,614.5,0.77;813.6,614.5,0.68;840.6,614.5,0.77;867.7,614.5,0.82;894.8,614.5,0.8;921.9,614.5,0.55;949.0,614.5,0.56;1.1,640.4,0.99;28.2,640.4,0.99;55.3,640.4,1.0;82.3,640.4,1.0;109.4,640.4,0.99;136.5,640.4,0.99;163.6,640.4,0.98;190.7,640.4,0.98;217.8,640.4,0.99;244.8,640.4,0.99;271.9,640.4,0.99;299.0,640.4,0.99;326.1,640.4,0.99;353.2,640.4,1.0;380.2,640.4,1.0;407.3,640.4,0.99;434.4,640.4,0.99;461.5,640.4,0.98;488.6,640.4,0.98;515.7,640.4,0.99;542.7,640.4,0.99;569.8,640.4,0.99;596.9,640.4,0.97;624.0,640.4,0.97;651.1,640.4,0.98;678.2,640.4,0.95;705.2,640.4,0.95;732.3,640.4,0.81;759.4,640.4,0.76;786.5,640.4,0.75;813.6,640.4,0.68;840.6,640.4,0.74;867.7,640.4,0.79;894.8,640.4,0.83;921.9,640.4,0.55;949.0,640.4,0.72;1.1,666.3,0.98;28.2,666.3,0.97;55.3,666.3,0.97;82.3,666.3,0.99;109.4,666.3,0.98;136.5,666.3,0.97;163.6,666.3,0.9;190.7,666.3,0.95;217.8,666.3,0.97;244.8,666.3,0.94;271.9,666.3,0.98;299.0,666.3,0.98;326.1,666.3,0.97;353.2,666.3,0.97;380.2,666.3,0.99;407.3,666.3,0.98;434.4,666.3,0.97;461.5,666.3,0.9;488.6,666.3,0.95;515.7,666.3,0.97;542.7,666.3,0.94;569.8,666.3,0.98;596.9,666.3,0.96;624.0,666.3,0.96;651.1,666.3,0.96;678.2,666.3,0.94;705.2,666.3,0.91;732.3,666.3,0.77;759.4,666.3,0.73;786.5,666.3,0.76;813.6,666.3,0.69;840.6,666.3,0.75;867.7,666.3,0.74;894.8,666.3,0.79;921.9,666.3,0.62;949.0,666.3,0.69;1.1,692.2,0.99;28.2,692.2,0.98;55.3,692.2,0.99;82.3,692.2,1.0;109.4,692.2,0.99;136.5,692.2,0.98;163.6,692.2,0.81;190.7,692.2,0.75;217.8,692.2,0.98;244.8,692.2,0.93;271.9,692.2,0.98;299.0,692.2,0.99;326.1,692.2,0.98;353.2,692.2,0.99;380.2,692.2,1.0;407.3,692.2,0.99;434.4,692.2,0.98;461.5,692.2,0.81;488.6,692.2,0.75;515.7,692.2,0.98;542.7,692.2,0.93;569.8,692.2,0.98;596.9,692.2,0.97;624.0,692.2,0.98;651.1,692.2,0.98;678.2,692.2,0.94;705.2,692.2,0.84;732.3,692.2,0.78;759.4,692.2,0.74;786.5,692.2,0.74;813.6,692.2,0.69;840.6,692.2,0.76;867.7,692.2,0.77;894.8,692.2,0.81;921.9,692.2,0.58;949.0,692.2,0.57;1.1,718.1,1.0;28.2,718.1,1.0;55.3,718.1,0.99;82.3,718.1,1.0;109.4,718.1,1.0;136.5,718.1,1.0;163.6,718.1,0.81;190.7,718.1,0.71;217.8,718.1,0.8;244.8,718.1,0.96;271.9,718.1,0.86;299.0,718.1,1.0;326.1,718.1,1.0;353.2,718.1,0.99;380.2,718.1,1.0;407.3,718.1,1.0;434.4,718.1,1.0;461.5,718.1,0.81;488.6,718.1,0.71;515.7,718.1,0.8;542.7,718.1,0.96;569.8,718.1,0.86;596.9,718.1,0.97;624.0,718.1,0.99;651.1,718.1,0.98;678.2,718.1,0.92;705.2,718.1,0.79;732.3,718.1,0.79;759.4,718.1,0.75;786.5,718.1,0.74;813.6,718.1,0.71;840.6,718.1,0.82;867.7,718.1,0.9;894.8,718.1,0.7;921.9,718.1,0.6;949.0,718.1,0.53;1.1,744.0,0.98;28.2,744.0,0.97;55.3,744.0,0.98;82.3,744.0,0.98;109.4,744.0,0.97;136.5,744.0,0.97;163.6,744.0,0.82;190.7,744.0,0.74;217.8,744.0,0.69;271.9,744.0,0.76;299.0,744.0,0.98;326.1,744.0,0.97;353.2,744.0,0.98;380.2,744.0,0.98;407.3,744.0,0.97;434.4,744.0,0.97;461.5,744.0,0.82;488.6,744.0,0.74;515.7,744.0,0.69;569.8,744.0,0.76;596.9,744.0,0.95;624.0,744.0,0.96;651.1,744.0,0.92;678.2,744.0,0.82;705.2,744.0,0.8;732.3,744.0,0.76;759.4,744.0,0.76;786.5,744.0,0.77;813.6,744.0,0.72;840.6,744.0,0.84;867.7,744.0,0.9;894.8,744.0,0.54;921.9,744.0,0.81;949.0,744.0,0.46;1.1,769.9,0.98;28.2,769.9,0.97;55.3,769.9,0.98;82.3,769.9,0.99;109.4,769.9,0.98;136.5,769.9,0.96;163.6,769.9,0.83;190.7,769.9,0.73;217.8,769.9,0.7;244.8,769.9,0.71;271.9,769.9,0.7;299.0,769.9,0.98;326.1,769.9,0.97;353.2,769.9,0.98;380.2,769.9,0.99;407.3,769.9,0.98;434.4,769.9,0.96;461.5,769.9,0.83;488.6,769.9,0.73;515.7,769.9,0.7;542.7,769.9,0.71;569.8,769.9,0.7;596.9,769.9,0.74;624.0,769.9,0.9;651.1,769.9,0.95;678.2,769.9,0.83;705.2,769.9,0.8;732.3,769.9,0.78;759.4,769.9,0.79;786.5,769.9,0.81;813.6,769.9,0.81;840.6,769.9,0.91;867.7,769.9,0.79;921.9,769.9,0.82;1.1,795.8,0.94;28.2,795.8,0.93;55.3,795.8,0.94;82.3,795.8,0.94;109.4,795.8,0.94;136.5,795.8,0.93;163.6,795.8,0.78;190.7,795.8,0.66;217.8,795.8,0.67;244.8,795.8,0.64;271.9,795.8,0.66;299.0,795.8,0.94;326.1,795.8,0.93;353.2,795.8,0.94;380.2,795.8,0.94;407.3,795.8,0.94;434.4,795.8,0.93;461.5,795.8,0.78;488.6,795.8,0.66;515.7,795.8,0.67;542.7,795.8,0.64;569.8,795.8,0.66;596.9,795.8,0.62;624.0,795.8,0.71;651.1,795.8,0.83;678.2,795.8,0.76;705.2,795.8,0.75;732.3,795.8,0.72;759.4,795.8,0.77;786.5,795.8,0.84;813.6,795.8,0.74;840.6,795.8,0.84;867.7,795.8,0.55;894.8,795.8,0.75;921.9,795.8,0.46;1.1,821.8,0.96;28.2,821.8,0.94;55.3,821.8,0.95;82.3,821.8,0.96;109.4,821.8,0.94;136.5,821.8,0.94;163.6,821.8,0.77;190.7,821.8,0.66;217.8,821.8,0.66;244.8,821.8,0.63;271.9,821.8,0.63;299.0,821.8,0.96;326.1,821.8,0.94;353.2,821.8,0.95;380.2,821.8,0.96;407.3,821.8,0.94;434.4,821.8,0.94;461.5,821.8,0.77;488.6,821.8,0.66;515.7,821.8,0.66;542.7,821.8,0.63;569.8,821.8,0.63;596.9,821.8,0.63;624.0,821.8,0.69;651.1,821.8,0.76;678.2,821.8,0.86;705.2,821.8,0.72;732.3,821.8,0.76;759.4,821.8,0.81;786.5,821.8,0.83;813.6,821.8,0.68;840.6,821.8,0.66;867.7,821.8,0.59;894.8,821.8,0.56;1.1,847.7,0.93;28.2,847.7,0.95;55.3,847.7,0.95;82.3,847.7,0.96;109.4,847.7,0.94;136.5,847.7,0.94;163.6,847.7,0.79;190.7,847.7,0.69;217.8,847.7,0.66;244.8,847.7,0.63;271.9,847.7,0.62;299.0,847.7,0.93;326.1,847.7,0.95;353.2,847.7,0.95;380.2,847.7,0.96;407.3,847.7,0.94;434.4,847.7,0.94;461.5,847.7,0.79;488.6,847.7,0.69;515.7,847.7,0.66;542.7,847.7,0.63;569.8,847.7,0.62;596.9,847.7,0.61;624.0,847.7,0.64;651.1,847.7,0.78;678.2,847.7,0.92;705.2,847.7,0.93;732.3,847.7,0.89;759.4,847.7,0.88;786.5,847.7,0.85;813.6,847.7,0.55;840.6,847.7,0.62;867.7,847.7,0.87;1.1,873.6,0.86;28.2,873.6,0.87;55.3,873.6,0.87;82.3,873.6,0.88;109.4,873.6,0.76;136.5,873.6,0.76;163.6,873.6,0.77;190.7,873.6,0.71;217.8,873.6,0.63;244.8,873.6,0.6;271.9,873.6,0.57;299.0,873.6,0.86;326.1,873.6,0.87;353.2,873.6,0.87;380.2,873.6,0.88;407.3,873.6,0.76;434.4,873.6,0.76;461.5,873.6,0.77;488.6,873.6,0.71;515.7,873.6,0.63;542.7,873.6,0.6;569.8,873.6,0.57;651.1,873.6,0.69;678.2,873.6,0.83;705.2,873.6,0.87;732.3,873.6,0.84;759.4,873.6,0.82;786.5,873.6,0.58;840.6,873.6,0.82;867.7,873.6,0.49;1.1,899.5,0.87;28.2,899.5,0.87;55.3,899.5,0.86;82.3,899.5,0.85;109.4,899.5,0.76;136.5,899.5,0.77;163.6,899.5,0.78;190.7,899.5,0.74;217.8,899.5,0.68;244.8,899.5,0.63;271.9,899.5,0.61;299.0,899.5,0.87;326.1,899.5,0.87;353.2,899.5,0.86;380.2,899.5,0.85;407.3,899.5,0.76;434.4,899.5,0.77;461.5,899.5,0.78;488.6,899.5,0.74;515.7,899.5,0.68;542.7,899.5,0.63;569.8,899.5,0.61;596.9,899.5,0.56;624.0,899.5,0.67;651.1,899.5,0.61;678.2,899.5,0.73;705.2,899.5,0.88;732.3,899.5,0.86;759.4,899.5,0.85;786.5,899.5,0.54;813.6,899.5,0.82;840.6,899.5,0.61;867.7,899.5,0.49;1.1,925.4,0.77;28.2,925.4,0.77;55.3,925.4,0.71;82.3,925.4,0.72;109.4,925.4,0.69;136.5,925.4,0.76;163.6,925.4,0.69;190.7,925.4,0.76;217.8,925.4,0.64;244.8,925.4,0.56;271.9,925.4,0.5;299.0,925.4,0.77;326.1,925.4,0.77;353.2,925.4,0.71;380.2,925.4,0.72;407.3,925.4,0.69;434.4,925.4,0.76;461.5,925.4,0.69;488.6,925.4,0.76;515.7,925.4,0.64;542.7,925.4,0.56;569.8,925.4,0.5;624.0,925.4,0.55;651.1,925.4,0.56;678.2,925.4,0.57;705.2,925.4,0.78;732.3,925.4,0.77;759.4,925.4,0.75;813.6,925.4,0.73;840.6,925.4,0.57;1.1,951.3,0.69;28.2,951.3,0.67;55.3,951.3,0.67;82.3,951.3,0.69;109.4,951.3,0.68;136.5,951.3,0.71;163.6,951.3,0.69;190.7,951.3,0.72;217.8,951.3,0.7;244.8,951.3,0.59;271.9,951.3,0.5;299.0,951.3,0.69;326.1,951.3,0.67;353.2,951.3,0.67;380.2,951.3,0.69;407.3,951.3,0.68;434.4,951.3,0.71;461.5,951.3,0.69;488.6,951.3,0.72;515.7,951.3,0.7;542.7,951.3,0.59;569.8,951.3,0.5;624.0,951.3,0.55;651.1,951.3,0.56;678.2,951.3,0.57;705.2,951.3,0.77;732.3,951.3,0.78;759.4,951.3,0.63;786.5,951.3,0.74;813.6,951.3,0.63;840.6,951.3,0.58;867.7,951.3,0.47;894.8,951.3,0.41;1.1,977.2,0.59;28.2,977.2,0.56;55.3,977.2,0.54;82.3,977.2,0.55;109.4,977.2,0.54;136.5,977.2,0.55;163.6,977.2,0.55;190.7,977.2,0.57;217.8,977.2,0.72;244.8,977.2,0.51;299.0,977.2,0.59;326.1,977.2,0.56;353.2,977.2,0.54;380.2,977.2,0.55;407.3,977.2,0.54;434.4,977.2,0.55;461.5,977.2,0.55;488.6,977.2,0.57;515.7,977.2,0.72;542.7,977.2,0.51;624.0,977.2,0.45;651.1,977.2,0.49;678.2,977.2,0.54;705.2,977.2,0.7;732.3,977.2,0.67;759.4,977.2,0.53;786.5,977.2,0.54;813.6,977.2,0.48;840.6,977.2,0.51;867.7,977.2,0.4;894.8,977.2,0.34;1.1,1003.1,0.54;28.2,1003.1,0.53;55.3,1003.1,0.5;82.3,1003.1,0.51;109.4,1003.1,0.5;136.5,1003.1,0.5;163.6,1003.1,0.53;190.7,1003.1,0.56;217.8,1003.1,0.72;244.8,1003.1,0.48;299.0,1003.1,0.54;326.1,1003.1,0.53;353.2,1003.1,0.5;380.2,1003.1,0.51;407.3,1003.1,0.5;434.4,1003.1,0.5;461.5,1003.1,0.53;488.6,1003.1,0.56;515.7,1003.1,0.72;542.7,1003.1,0.48;624.0,1003.1,0.55;651.1,1003.1,0.57;678.2,1003.1,0.54;705.2,1003.1,0.65;732.3,1003.1,0.61;759.4,1003.1,0.55;786.5,1003.1,0.51;813.6,1003.1,0.47;840.6,1003.1,0.42;1.1,1029.0,0.41;28.2,1029.0,0.42;55.3,1029.0,0.41;82.3,1029.0,0.38;109.4,1029.0,0.4;136.5,1029.0,0.38;163.6,1029.0,0.41;190.7,1029.0,0.47;217.8,1029.0,0.62;244.8,1029.0,0.34;299.0,1029.0,0.41;326.1,1029.0,0.42;353.2,1029.0,0.41;380.2,1029.0,0.38;407.3,1029.0,0.4;434.4,1029.0,0.38;461.5,1029.0,0.41;488.6,1029.0,0.47;515.7,1029.0,0.62;542.7,1029.0,0.34;624.0,1029.0,0.6;651.1,1029.0,0.6;678.2,1029.0,0.55;705.2,1029.0,0.49;732.3,1029.0,0.46;759.4,1029.0,0.45;786.5,1029.0,0.42;813.6,1029.0,0.33;840.6,1029.0,0.32;1.1,1054.9,0.37;28.2,1054.9,0.38;55.3,1054.9,0.37;82.3,1054.9,0.36;109.4,1054.9,0.36;136.5,1054.9,0.37;163.6,1054.9,0.39;190.7,1054.9,0.61;217.8,1054.9,0.63;244.8,1054.9,0.35;299.0,1054.9,0.37;326.1,1054.9,0.38;353.2,1054.9,0.37;380.2,1054.9,0.36;407.3,1054.9,0.36;434.4,1054.9,0.37;461.5,1054.9,0.39;488.6,1054.9,0.61;515.7,1054.9,0.63;542.7,1054.9,0.35;624.0,1054.9,0.64;651.1,1054.9,0.65;678.2,1054.9,0.63;705.2,1054.9,0.6;732.3,1054.9,0.44;759.4,1054.9,0.43;786.5,1054.9,0.35;840.6,1054.9,0.31;867.7,1054.9,0.27");
+const BD = HDOT.map(([x, y, v]) => ({ x, y, v, th: x / 950 * .5 + rand() * .12, ph: rand() * 6.28, sp: .5 + rand() * .7 }));
+const hT = [...document.querySelectorAll('#hT span')], BK = [...document.querySelectorAll('.bk')];
 /* el mouse en coordenadas de diseño (los puntos de Territorio testigo cambian de tamaño cerca) */
 let mX = -1e4, mY = -1e4, mIn = false;
 addEventListener('pointermove', e => { mX = e.clientX; mY = e.clientY; mIn = true; }, { passive: true });
@@ -501,28 +509,51 @@ let ringOn = false, ringT = 0;
 const c45 = $('c45'), cGlowR = $('cGlowR'), cCap = [...document.querySelectorAll('#cCap span')];
 const CL = ['l1', 'l2', 'l3', 'r1', 'r2'].map(k => $('cl' + k)), clph = $('clph'), clphB = clph.querySelector('img.b');
 const PHC = { x: 957.0, y: 561.0 };
+const cGl = $('cGl'), cGt = [...document.querySelectorAll('#cGt span')];
 CL.forEach(el => { el._a = el.querySelector('img.a'); el._b = el.querySelector('img.b'); });
 const CLP = CL.map(el => ({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }));
 
-/* ---- 07 · el sistema desktop ---- */
-const s5t = [...document.querySelectorAll('.s5t')], WC = [...document.querySelectorAll('.wc')], WT = [...document.querySelectorAll('.wt')], WL = [...document.querySelectorAll('.wl')];
-const WS = [{ x: 965, y: 120, k: .333 }, { x: 1162, y: 222, k: .333 }, { x: 1358, y: 326, k: .333 }];   // chicas, arriba a la derecha
-const WB = [{ x: 264, y: 330, k: .489 }, { x: 552, y: 475, k: .489 }, { x: 842, y: 620, k: .489 }];   // grandes, escalonadas
-const WI = { x: 305, y: 214, k: .78 };                                                           // cada una sola
-const OUT = [[.20, .40], [.48, .68], [.76, 2]];
-const outOf = (i, P) => clamp((P - OUT[i][0]) / .08) * (1 - clamp((P - OUT[i][1]) / .06));
-const outMax = P => Math.max(outOf(0, P), outOf(1, P), outOf(2, P));
-WL.forEach((l, i) => { l.style.left = (WB[i].x + 1680 * WB[i].k - 50) + 'px'; l.style.top = (WB[i].y - 46) + 'px'; });
+/* ---- 06b · sistema integrado ---- */
+const SP = ['sp1', 'sp2', 'sp3'].map($);
+const STX = [...document.querySelectorAll('#sis .tx:not(.w)')], STW = [...document.querySelectorAll('#sis .tx.w')];
+let STS = [];
+/* la copia blanca solo se ve donde el texto pasa por encima de la foto */
+const crossClip = (w, tx, ty, tw, th, r) => {
+  if (!r || r.o <= .02 || r.x >= tx + tw || r.x + r.w <= tx || r.y >= ty + th || r.y + r.h <= ty) { w.style.clipPath = 'inset(0 100% 0 0)'; return; }
+  const L = Math.max(0, r.x - tx), R = Math.max(0, tx + tw - (r.x + r.w)), T = Math.max(0, r.y - ty), B = Math.max(0, ty + th - (r.y + r.h));
+  w.style.clipPath = `inset(${T}px ${R}px ${B}px ${L}px)`;
+};
+const putTx = (i, x, y, o, r) => {
+  const tf = `translate(${x}px, ${y}px)`;
+  STX[i].style.transform = STW[i].style.transform = tf;
+  STX[i].style.opacity = STW[i].style.opacity = o;
+  const sz = STS[i] || { w: 0, h: 0 };
+  crossClip(STW[i], x, y, sz.w, sz.h, r);
+};
+const putPh = (el, x, y, w, h, o) => { el.style.transform = `translate(${x}px, ${y}px)`; el.style.opacity = o; return { x, y, w, h, o }; };
+
+/* ---- 07 · las webs: fila en 3D; el scroll la corre y se detiene en cada una; el mouse la saca un poco de la fila ---- */
+const WC = [...document.querySelectorAll('.wc')], WL = [...document.querySelectorAll('.wl')], WT = [...document.querySelectorAll('.wt')], wCount = $('wCount');
+const WH = WC.map(() => ({ want: 0, v: 0 }));
+WC.forEach((c, i) => {
+  c.addEventListener('pointerenter', () => { WH[i].want = 1; });
+  c.addEventListener('pointerleave', () => { WH[i].want = 0; });
+});
+/* foco a lo largo del scroll: entra corriendo, se detiene en 3, 4 y 5, y sigue */
+const WKEY = [[0, -.6], [.14, 3], [.3, 3], [.44, 4], [.6, 4], [.74, 5], [.9, 5], [1, 7.2]];
+const wFocus = P => { for (let i = 1; i < WKEY.length; i++) if (P <= WKEY[i][0]) { const [a, fa] = WKEY[i - 1], [b, fb] = WKEY[i]; return lerp(fa, fb, eio((P - a) / (b - a))); } return 7.2; };
+let wAct = -1;
 
 /* ---- 08 · afiche ---- */
 const afiche = $('afiche'), afTxt = $('afTxt');
 const AF_A = { x: 1380, y: 90, w: 400 }, AF_B = { x: 190, y: 62, w: 690 };
 const AT_A = { x: 98, y: 110 }, AT_B = { x: 1060, y: 380 };
 
-/* ---- 09 · sistema físico ---- */
-const fWord = $('fWord'), fCount = $('fCount'), FP = [...document.querySelectorAll('.fp')], FN = [...document.querySelectorAll('.fn')], FSM = [...document.querySelectorAll('.fsm')], FCOL = [...document.querySelectorAll('.fcol')];
-const FDOT = [...document.querySelectorAll('#fDots i')], FTH = [...document.querySelectorAll('#fThumbs img')], FLN = [...document.querySelectorAll('#fLines line')], FCI = [...document.querySelectorAll('#fLines circle')], FCL = [...document.querySelectorAll('.fcl')];
-const FPC = [{"w": 291, "h": 640, "cx": 800, "cy": 480, "k": 1.25, "call": [{"fx": 0.5, "fy": 0.33, "side": "r", "lx": 1080}, {"fx": 0.1, "fy": 0.6, "side": "l", "lx": 540}, {"fx": 0.5, "fy": 0.97, "side": "r", "lx": 1080}]}, {"w": 700, "h": 563, "cx": 800, "cy": 480, "k": 1.25, "call": [{"fx": 0.3, "fy": 0.06, "side": "l", "lx": 540}, {"fx": 0.02, "fy": 0.72, "side": "l", "lx": 300}, {"fx": 0.68, "fy": 0.4, "side": "r", "lx": 1290}]}, {"w": 900, "h": 602, "cx": 840, "cy": 480, "k": 1.12, "call": [{"fx": 0.06, "fy": 0.35, "side": "l", "lx": 300}, {"fx": 0.11, "fy": 0.62, "side": "l", "lx": 300}]}, {"w": 581, "h": 660, "cx": 800, "cy": 480, "k": 1.25, "call": [{"fx": 0.2, "fy": 0.42, "side": "l", "lx": 470}, {"fx": 0.6, "fy": 0.47, "side": "r", "lx": 1220}, {"fx": 0.15, "fy": 0.97, "side": "l", "lx": 380}]}];
+/* ---- 09 · sistema físico: render que gira y flota, su dibujo técnico y la foto en el lugar ---- */
+const FR = [...document.querySelectorAll('#s7 .fr')], FD = [...document.querySelectorAll('#s7 .fd')], FF = [...document.querySelectorAll('#s7 .ff')];
+const FN = [...document.querySelectorAll('.fn')], FB = [...document.querySelectorAll('.fb')], FL = [...document.querySelectorAll('.fl')], fCount = $('fCount');
+const FLI = FL.map(el => [...el.children]), FBI = FB.map(el => [...el.children]);
+const FSZ = [{"rw": 291, "rh": 640, "dw": 293, "dh": 560, "fw": 374, "fh": 560}, {"rw": 351, "rh": 560, "dw": 312, "dh": 560, "fw": 384, "fh": 560}, {"rw": 728, "rh": 360, "dw": 640, "dh": 365, "fw": 700, "fh": 267}, {"rw": 439, "rh": 520, "dw": 640, "dh": 533, "fw": 700, "fh": 267}];
 let fActive = -1;
 const lerp = (a, b, t) => a + (b - a) * t;
 const eback = t => { const c = 1.35; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };   // un pequeño rebote al llegar
@@ -547,7 +578,7 @@ const r2st = { on: false, t: 0 }, l3st = { on: false, t: 0 };
 logo3.innerHTML = logo2.innerHTML;
 
 /* costados: si la ventana es más baja que 16:9, la página se achica para entrar entera y los costados toman el color del borde */
-const BANDS = [[0, '#ffffff'], [1401, '#1135fd'], [3376, '#e8e8ea'], [4457, '#ebebe8'], [5435, '#ffffff'], [B_TOP, '#000000'], [B_TOP + 1080, '#eeeef1'], [VID_TOP + 1080, '#3333fb'], [COL_TOP, '#000000'], [S5_TOP, '#ffffff'], [S7_TOP, '#ffffff'], [S8_TOP, '#e6e6e8'], [S9_TOP, '#1135fd'], [S10_TOP, '#ffffff']];
+const BANDS = [[0, '#ffffff'], [1401, '#1135fd'], [3376, '#e8e8ea'], [4457, '#ebebe8'], [5435, '#ffffff'], [B_TOP, '#000000'], [VID_TOP, '#eeeef1'], [SIS_TOP, '#ffffff'], [V2_TOP, '#3333fb'], [S5_TOP, '#000000'], [S6_TOP, '#ffffff'], [S8_TOP, '#e6e6e8'], [S9_TOP, '#1135fd'], [S10_TOP, '#ffffff']];
 let ox = 0, gutKey = '';
 /* yc que corresponde a un scroll dado (las pausas de cada sección) */
 const ycAt = v => {
@@ -588,9 +619,11 @@ function layout() {
     { at: y1, len: MORPH + SPIN },
     { at: Math.min(MAP_TOP, CONTENT - H), len: GLASS },
     { at: Math.min(SUB_TOP, CONTENT - H), len: SUB },
-    { at: Math.min(VID_TOP, CONTENT - H), len: VID },
-    { at: Math.min(V2_TOP, CONTENT - H), len: V2 },
+    { at: Math.min(B_TOP, CONTENT - H), len: HER },
     { at: Math.min(COL_TOP, CONTENT - H), len: COL },
+    { at: Math.min(VID_TOP, CONTENT - H), len: VID },
+    { at: Math.min(SIS_TOP, CONTENT - H), len: SIS },
+    { at: Math.min(V2_TOP, CONTENT - H), len: V2 },
     { at: Math.min(S5_TOP, CONTENT - H), len: S5 },
     { at: Math.min(S6_TOP, CONTENT - H), len: S6 },
     { at: Math.min(S7_TOP, CONTENT - H), len: S7 },
@@ -604,6 +637,7 @@ function layout() {
   half.width = Math.round(1920 * s); half.height = Math.round(1968 * s); half._k = half.width / 1920;
   ruta.width = Math.round(1920 * Math.min(s * dpr, 1.5)); ruta.height = Math.round(ruta.width * 1080 / 1920); lastF = -1;
   whyH = why.offsetHeight;
+  STS = STX.map(el => ({ w: el.offsetWidth, h: el.offsetHeight }));
   const o = overlay.getBoundingClientRect();
   cr = chars.map(c => { const r = c.getBoundingClientRect(); return { x: (r.left - o.left) / s, y: (r.top - o.top) / s, w: r.width / s, h: r.height / s }; });
 }
@@ -629,19 +663,24 @@ function drawTerr(yc, now) {
 }
 function drawBlack(yc, now) {
   if (B_TOP - yc > H || B_TOP + 1080 - yc < 0) return;
-  const q = clamp((yc + H - B_TOP) / (H * .95));
+  const q = clamp((yc + H - B_TOP) / (H * .85)) + prog3 * .4;
   const c = bdots.getContext('2d'), k = bdots._k;
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, bdots.width, bdots.height);
   c.setTransform(k, 0, 0, k, 0, 0);
-  c.fillStyle = '#3a3a3a';
-  const tw = reduce ? 0 : now * .0012;
+  const t = reduce ? 0 : now / 1000;
   for (const p of BD) {
-    const a = clamp((q - .1 - p.th) / .2);
+    const a = clamp((q - p.th) / .25);
     if (a <= 0) continue;
-    const w = 1 + .1 * Math.sin(tw + p.x * .006 + p.y * .004);
-    c.beginPath(); c.arc(p.x, p.y, p.r * eout(a) * w, 0, 6.2832); c.fill();
+    /* una ola lenta recorre el campo y cada punto respira apenas a su ritmo */
+    const w = .5 + .5 * Math.sin(t * .9 - p.x * .006 + p.y * .0035);
+    const b = p.v * (.72 + .2 * w + .08 * Math.sin(t * p.sp * 2 + p.ph));
+    c.globalAlpha = clamp(b * 1.15) * eout(a);
+    c.fillStyle = b > .62 ? '#fff23a' : '#e6dc00';
+    c.beginPath(); c.arc(p.x, p.y, (3.2 + 5.8 * b) * (.6 + .4 * eout(a)), 0, 6.2832); c.fill();
   }
+  c.globalAlpha = 1;
 }
+let prog3 = 0;
 
 let ys = scrollY / s, idle = 0, last = performance.now();
 const prevOp = new Float32Array(nC).fill(1);
@@ -725,7 +764,18 @@ function frame(now) {
 
   /* 01 · Territorio testigo */
   drawTerr(yc, now);
+  prog3 = prog[3];
   drawBlack(yc, now);
+  /* hacia una herramienta digital: el título y los párrafos entran de a uno con el scroll */
+  if (B_TOP - yc < H && B_TOP + 1080 - yc > 0) {
+    const enter = clamp((yc + H - B_TOP) / H), P = prog[3];
+    hT.forEach((el, i) => { const e = eout(clamp((enter - .45 - i * .09) / .35)); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 46}px)`; });
+    BK.forEach((el, i) => {
+      const a = clamp((P - .04 - i * .24) / .18), e = eout(a);
+      el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 70}px)`;
+      el.style.filter = a < 1 ? `blur(${(1 - e) * 8}px)` : 'none';
+    });
+  }
 
   /* "Belgrano y Núñez" queda pegado arriba; el mapa pasa por debajo y lo vuelve negro */
   const pl = clamp(yc + PLACE_TOP, PLACE_A, PLACE_B);
@@ -807,9 +857,9 @@ function frame(now) {
   }
 
   /* recorrido: el colectivo avanza con el scroll y el texto se va leyendo */
-  if (yc > 8031) askFrames();
+  if (yc > VID_TOP - 2400) askFrames();
   if (VID_TOP - yc < H * 1.2 && framesAsked) {
-    const r = clamp(prog[3] * VID / VID_PLAY);
+    const r = clamp(prog[5] * VID / VID_PLAY);
     const want = Math.round(clamp(r / .9) * (NF - 1));
     let i = want; while (i > 0 && !(frames[i] && frames[i].ok)) i--;
     if (i !== lastF && frames[i] && frames[i].ok) {
@@ -827,15 +877,15 @@ function frame(now) {
   }
 
   /* actores: el video avanza con el scroll */
-  if (yc > 9731) askAct();
+  if (yc > V2_TOP - 1800) askAct();
   if (actReady && V2_TOP - yc < H * 1.2) {
-    actWant = clamp(prog[4] / .95) * Math.max(0, (actV.duration || 23.5) - .05);
+    actWant = clamp(prog[7] / .95) * Math.max(0, (actV.duration || 23.5) - .05);
     if (!actV.seeking && Math.abs(actV.currentTime - actWant) > .03) actV.currentTime = actWant;
   }
 
   /* el vidrio sube sobre el mapa y el logo late como un radar */
   {
-    const gp = clamp((prog[3] * VID - VID_PLAY - 100) / 650);
+    const gp = clamp((prog[5] * VID - VID_PLAY - 100) / 650);
     rGlassG.style.transform = `translateY(${(1 - eio(gp)) * 100}%)`;
     const on = gp > .75;
     if (on !== ringOn) {
@@ -846,7 +896,7 @@ function frame(now) {
 
   /* un día normal → un día de recital */
   if (COL_TOP - yc < H && COL_TOP + 1080 - yc > 0) {
-    const P = prog[5], enter = clamp((yc + H - COL_TOP) / H);
+    const PR = prog[4], P = clamp(PR * COL / COL0), enter = clamp((yc + H - COL_TOP) / H);
     const t45 = eout(clamp((enter - .2) / .8)), out45 = eio(clamp((P - .2) / .12));
     c45.style.opacity = clamp(t45 * 1.4) * (1 - out45);
     c45.style.transform = `perspective(1800px) translateY(${(1 - t45) * 240 - P * 120}px) rotateX(${(1 - t45) * 24}deg) scale(${(.84 + .16 * t45) * (1 + .06 * clamp(P / .2) + .25 * out45)})`;
@@ -868,33 +918,73 @@ function frame(now) {
     cGlowR.style.opacity = red;
     cCap[0].style.opacity = clamp((P - .36) / .08) * (1 - clamp((P - .6) / .06));
     cCap[1].style.opacity = clamp((P - .68) / .08);
+    /* sube un vidrio, como en el territorio testigo, con la frase */
+    const gq = eio(clamp((PR * COL - COL0 - 80) / 650));
+    cGl.style.transform = `translateY(${(1 - gq) * 100}%)`;
+    cGt.forEach((el, i) => { const e = eout(clamp((PR * COL - COL0 - 560 - i * 120) / 380)); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 34}px)`; });
   }
 
-  /* el sistema desktop: las webs chicas se agrandan y cada una sale de la foto */
+  /* sistema integrado: cada texto entra de un costado y cruza su foto (se vuelve blanco encima); los bloques aparecen de a uno */
+  if (SIS_TOP - yc < H && SIS_TOP + 1080 - yc > 0) {
+    const P = prog[6], enter = clamp((yc + H - SIS_TOP) / H);
+    const cs = t => (1 - Math.cos(Math.PI * clamp(t))) / 2;
+    /* 1 · la parada: la foto viene de la derecha, el texto de la izquierda, se cruzan */
+    {
+      const t = cs((P + (enter - 1) * .25) / .26), out = eio(clamp((P - .3) / .07));
+      const r = putPh(SP[0], lerp(1930, 170, t), 322 - out * 120, 780, 437, 1 - out);
+      putTx(0, lerp(-700, 1110, t), 410 - out * 120, 1 - out, r);
+    }
+    /* 2 · la senda peatonal: la foto viene de la izquierda, el texto de la derecha */
+    {
+      const t = cs((P - .33) / .26), inn = clamp((P - .31) / .04), out = eio(clamp((P - .64) / .07));
+      const r = putPh(SP[1], lerp(-680, 1090, t), 292 - out * 120, 660, 496, inn * (1 - out));
+      putTx(1, lerp(1930, 170, t), 430 - out * 120, inn * (1 - out), r);
+    }
+    /* 3 · la lógica: tres columnas que entran de a una desde la izquierda; la avenida pasa por debajo */
+    {
+      const ft = eio(clamp((P - .7) / .24)), fin = clamp((P - .68) / .03);
+      const r = putPh(SP[2], lerp(1930, 210, ft), 560, 1500, 500, fin);
+      [[2, 210], [3, 760], [4, 1310]].forEach(([k, x], n) => {
+        const a = eout(clamp((P - .69 - n * .07) / .12));
+        putTx(k, x - (1 - a) * 260, 120, a, r);
+      });
+    }
+  }
+
+  /* las webs: la fila corre con el scroll; la del centro queda de frente y las demás giran de costado */
   if (S5_TOP - yc < H && S5_TOP + 1080 - yc > 0) {
-    const P = prog[6], enter = clamp((yc + H - S5_TOP) / (H * .9));
-    s5t.forEach((el, j) => { const t = eout(clamp((enter - .35 - j * .12) / .4)); el.style.opacity = t * (1 - clamp(outMax(P) * 2.5)); el.style.transform = `translateY(${(1 - t) * 40}px)`; });
-    const tb = eio(clamp((P - .06) / .12));
-    const om = outMax(P);
+    const P = prog[8], enter = clamp((yc + H - S5_TOP) / H), t = reduce ? 0 : now / 1000;
+    const f = wFocus(P) - (1 - eout(enter)) * 2.2;
+    const SP5 = 245;
     WC.forEach((c, i) => {
-      const S = WS[i], B = WB[i], o = eio(outOf(i, P));
-      const bx = S.x + (B.x - S.x) * tb, by = S.y + (B.y - S.y) * tb, bk = S.k + (B.k - S.k) * tb;
-      const x = bx + (WI.x - bx) * o, y = by + (WI.y - by) * o, k = bk + (WI.k - bk) * o;
-      const inT = eout(clamp((enter - .5 - i * .12) / .4));
-      c.style.transform = `translate(${x}px, ${y + (1 - inT) * 60}px) scale(${k})`;
-      const others = Math.max(0, ...WC.map((_, j) => j === i ? 0 : eio(outOf(j, P))));
-      c.style.opacity = inT * (1 - others);
-      c.style.zIndex = o > 0 ? 5 : 1 + i;
-      const it = clamp((o - .55) / .45);
-      WT[i].style.opacity = it;
-      WT[i].style.transform = `translateY(${(1 - eout(it)) * 30}px)`;
-      WL[i].style.opacity = tb * (1 - om);
+      const d = i - f, ad = Math.abs(d), sg = Math.sign(d);
+      const flat = clamp(1 - ad);                       // 1 = de frente en el centro
+      const x = 960 + (ad < 1 ? d * 680 : sg * (680 + (ad - 1) * SP5)) + Math.sin(t * .35) * 6;
+      const ry = -sg * 74 * clamp(ad) + Math.sin(t * .6 + i) * 1.2 * (1 - flat);
+      const hv = WH[i]; hv.v += (hv.want - hv.v) * .14;
+      const z = -260 * clamp(ad) + flat * 60 + hv.v * 150;
+      const y = 470 - hv.v * 46;
+      c.style.transform = `translate3d(${x - 500}px, ${y - 250}px, ${z}px) rotateY(${ry}deg)`;
+      c.style.zIndex = 100 - Math.round(ad * 10);
+      const vis = clamp(1.4 - (ad - 4));
+      c.style.opacity = vis * eout(clamp((enter - .2) / .6));
+      c.firstElementChild.nextElementSibling.style.opacity = clamp(ad * .14 + (1 - flat) * .3 - hv.v * .3, 0, .6);
+      const lx = x - lerp(120, 500, flat);
+      WL[i].style.transform = `translate(${lx}px, ${96 - hv.v * 10}px)`;
+      WL[i].style.opacity = clamp(1 - (ad - 3.2) / 1) * (.45 + .55 * flat) * clamp((enter - .4) / .4);
     });
+    const act = Math.round(clamp(f, 3, 5)) - 3;
+    WT.forEach((el, i) => {
+      const a = clamp(1 - Math.abs(f - 3 - i) * 2.4) * clamp((enter - .6) / .4);
+      el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * 24}px)`;
+    });
+    wCount.style.opacity = clamp((enter - .6) / .4) * clamp(1 - (f - 5.6));
+    if (act !== wAct) { wAct = act; wCount.textContent = `0${act + 1} / 03`; }
   }
 
   /* afiche: chico arriba a la derecha → grande a la izquierda; el texto cambia de lado */
   if (S6_TOP - yc < H && S6_TOP + 1080 - yc > 0) {
-    const P = prog[7], enter = clamp((yc + H - S6_TOP) / (H * .9));
+    const P = prog[9], enter = clamp((yc + H - S6_TOP) / (H * .9));
     const t = eio(clamp((P - .12) / .66)), inA = eout(clamp((enter - .35) / .5));
     const w = lerp(AF_A.w, AF_B.w, t);
     place(afiche, lerp(AF_A.x, AF_B.x, t), lerp(AF_A.y, AF_B.y, t) + (1 - inA) * 50, w / 800, inA);
@@ -903,46 +993,52 @@ function frame(now) {
     else { afTxt.style.opacity = eout(back); afTxt.style.transform = `translate(${AT_B.x + (1 - eout(back)) * 60}px, ${AT_B.y}px)`; }
   }
 
-  /* sistema físico: una pieza por vez; se acerca, aparecen sus anotaciones y pasa a la siguiente de costado */
+  /* sistema físico: cada pieza entra girando, flota, se corre a la izquierda; a su derecha se dibuja el plano y después aparece la foto */
   if (S7_TOP - yc < H && S7_TOP + 1080 - yc > 0) {
-    const P = prog[8], enter = clamp((yc + H - S7_TOP) / H), t = now / 1000;
-    let sv = 0; for (const b of [.25, .5, .75]) sv += eio(clamp((P - b + .045) / .09));
-    let wz = 0, li = 0;
-    FPC.forEach((c, j) => {
-      const u = (P - j * .25) / .25;
-      const z = eio(clamp((u - .16) / .17)) * (1 - eio(clamp((u - .7) / .15)));
-      wz = Math.max(wz, z);
-      const d = j - sv, vis = Math.abs(d) < 1;
-      const sc = lerp(1, c.k, z), cx = lerp(960, c.cx, z) + d * 1500, cy = lerp(440, c.cy, z) + (1 - eout(enter)) * 160 + Math.sin(t * 1.1 + j) * 4;
-      const bx = cx - c.w * sc / 2, by = cy - c.h * sc / 2;
-      FP[j].style.opacity = vis ? 1 : 0;
-      if (vis) FP[j].style.transform = `translate(${bx}px, ${by}px) scale(${sc}) perspective(1800px) rotateY(${d * -28 - z * 5}deg)`;
-      const nO = clamp(1 - Math.abs(d) * 2);
-      FN[j].style.opacity = nO * clamp(enter * 1.5); FN[j].style.transform = `translateX(${d * -60}px)`;
-      FSM[j].style.opacity = nO * (1 - z) * clamp((enter - .4) * 2);
-      const co = eout(clamp((u - .3) / .12)) * (1 - clamp((u - .66) / .08));
-      FCOL[j].style.opacity = co; FCOL[j].style.transform = `translateX(${(1 - co) * 50}px)`;
-      c.call.forEach((q, n) => {
-        const k = li++, a = clamp((u - .34 - n * .045) / .1) * (1 - clamp((u - .64) / .06));
-        const ax = bx + q.fx * c.w * sc, ay = by + q.fy * c.h * sc, ex = lerp(ax, q.lx, eio(a));
-        FLN[k].setAttribute('x1', ax); FLN[k].setAttribute('y1', ay); FLN[k].setAttribute('x2', ex); FLN[k].setAttribute('y2', ay);
-        FLN[k].setAttribute('opacity', a > 0 ? 1 : 0);
-        FCI[k].setAttribute('cx', ax); FCI[k].setAttribute('cy', ay); FCI[k].setAttribute('opacity', clamp(a * 4));
-        const lo = clamp((a - .6) / .4);
-        FCL[k].style.opacity = lo;
-        FCL[k].style.transform = q.side === 'l' ? `translate(${q.lx - 12 - 230 - (1 - lo) * 10}px, ${ay - 12}px)` : `translate(${q.lx + 12 + (1 - lo) * 10}px, ${ay - 12}px)`;
-      });
+    const P = prog[10], enter = clamp((yc + H - S7_TOP) / H), t = reduce ? 0 : now / 1000;
+    let act = 0;
+    FSZ.forEach((c, j) => {
+      const u = (P - j * .25) / .25 + (j === 0 ? (1 - enter) * -.35 : 0);
+      if (u > .5) act = j;
+      const vis = u > -.05 && u < 1.05;
+      const inn = eout(clamp(u / .14)), side = eio(clamp((u - .2) / .12)), out = eio(clamp((u - .86) / .14));
+      /* render: llega girando desde la derecha, flota y se balancea */
+      const cx = lerp(1380, 960, inn) + lerp(0, -440, side) - out * 900, cy = 520 + Math.sin(t * 1.1 + j) * 7;
+      const spin = (1 - inn) * -120 + out * 75 + Math.sin(t * .7 + j * 1.3) * 9 * inn * (1 - out);
+      FR[j].style.opacity = vis ? clamp(inn * 1.3) * (1 - out) : 0;
+      if (vis) {
+        FR[j].style.transform = `translate(${cx - c.rw / 2}px, ${cy - c.rh / 2}px)`;
+        FR[j].firstElementChild.style.transform = `rotateY(${spin}deg) rotateZ(${Math.sin(t * .9 + j) * 1.2}deg) scale(${.82 + .18 * inn})`;
+      }
+      /* dibujo técnico: se traza de izquierda a derecha */
+      const dIn = eio(clamp((u - .3) / .12)), dOut = eio(clamp((u - .56) / .08));
+      FD[j].style.opacity = vis ? 1 - dOut : 0;
+      FD[j].style.clipPath = `inset(0 ${(1 - dIn) * 100}% 0 0)`;
+      FD[j].style.transform = `translate(${1340 - c.dw / 2 - dOut * 60}px, ${470 - c.dh / 2 + Math.sin(t * .8 + j) * 3}px)`;
+      /* foto en el lugar: se abre desde el centro */
+      const fIn = eio(clamp((u - .6) / .12));
+      FF[j].style.opacity = vis ? clamp(fIn * 2) * (1 - out) : 0;
+      FF[j].style.clipPath = `inset(${(1 - fIn) * 50}% 0 ${(1 - fIn) * 50}% 0 round 4px)`;
+      FF[j].style.transform = `translate(${1340 - c.fw / 2 - out * 300}px, ${460 - c.fh / 2}px) scale(${1.08 - .08 * fIn})`;
+      /* nombre arriba a la izquierda */
+      const nO = clamp(inn * 2) * (1 - clamp((u - .9) / .08));
+      FN[j].style.opacity = vis ? nO : 0; FN[j].style.transform = `translateY(${(1 - inn) * 24}px)`;
+      /* lo que muestra: debajo del plano, una línea por vez */
+      const bA = clamp((u - .38) / .1) * (1 - clamp((u - .56) / .06));
+      FB[j].style.opacity = vis ? (bA > 0 ? 1 : 0) : 0;
+      FB[j].style.transform = `translateY(${470 + c.dh / 2 + 34}px)`;
+      FBI[j].forEach((li, n) => { const a = eout(clamp((u - .38 - n * .025) / .08)) * (1 - clamp((u - .56) / .06)); li.style.opacity = a; li.style.transform = `translateX(${(1 - a) * 30}px)`; });
+      /* dónde están: abajo, junto con la foto */
+      FL[j].style.opacity = vis ? 1 : 0;
+      FLI[j].forEach((el, n) => { const a = eout(clamp((u - .64 - n * .02) / .08)) * (1 - out); el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * 20}px)`; });
     });
-    fWord.style.transform = `translateY(${wz * 190 + (1 - eout(clamp((enter - .2) / .8))) * 200}px)`;
-    fWord.style.filter = wz > .01 ? `blur(${wz * 9}px)` : 'none';
-    fWord.style.opacity = 1 - wz * .3;
-    const act = Math.round(sv);
-    if (act !== fActive) { fActive = act; fCount.textContent = `0${act + 1} / 04`; FDOT.forEach((d, i) => d.style.opacity = i === act ? 1 : .18); FTH.forEach((d, i) => d.style.opacity = i === act ? 1 : .28); }
+    fCount.style.opacity = clamp((enter - .5) * 2);
+    if (act !== fActive) { fActive = act; fCount.textContent = `0${act + 1} / 04`; }
   }
 
   /* mapa con las piezas: los pines caen en orden; después sube el vidrio, como en el territorio testigo, con las tres referencias */
   if (S8_TOP - yc < H && S8_TOP + 1080 - yc > 0) {
-    const P = prog[9], enter = clamp((yc + H - S8_TOP) / H);
+    const P = prog[11], enter = clamp((yc + H - S8_TOP) / H);
     mpw.style.transform = $('pins').style.transform = `scale(${1.08 - .08 * eout(clamp(enter * .6 + P * 1.6))})`;
     const g = eio(clamp((P - .52) / .2));
     s8g.style.transform = `translateY(${(1 - g) * 100}%)`;
