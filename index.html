@@ -347,13 +347,13 @@ p.s5i{top:190px;width:760px;font-weight:300;font-size:23px;line-height:1.45;lett
       <h2 id="f7h" class="f7i">Sistema<b>físico</b></h2>
       <p id="f7p" class="f7i">Pantallas distribuidas estratégicamente para brindar información relevante en cada punto del recorrido.</p>
       <div class="fc" aria-hidden="true"><div class="gl"></div><h4>Pantalla<br>informativa</h4><div class="pc" style="left:225px;top:106px;width:145px;height:319px"><img src="assets/fis-kiosco.webp" alt="" loading="lazy"></div></div><div class="fc" aria-hidden="true"><div class="gl"></div><h4>Pantalla<br>de vallas</h4><div class="pc" style="left:10px;top:188px;width:350px;height:282px"><img src="assets/fis-vallas-n.webp" alt="" loading="lazy"></div></div><div class="fc" aria-hidden="true"><div class="gl"></div><h4>Pantalla<br>informativa</h4><div class="pc" style="left:170px;top:128px;width:161px;height:290px"><img src="assets/fis-poste.webp" alt="" loading="lazy"></div></div><div class="fc" aria-hidden="true"><div class="gl"></div><h4>Pantalla<br>vehicular</h4><div class="pc" style="left:40px;top:196px;width:330px;height:161px"><img src="assets/fis-vehic.webp" alt="" loading="lazy"></div></div>
-      <div class="fx" style="width:326px;height:560px"><img src="assets/scr-kio-1.webp" alt="Contenido de la pantalla informativa: mañana habrá calles cortadas" loading="lazy"><img src="assets/scr-kio-2.webp" alt="Contenido de la pantalla informativa: mañana hay recital en el Monumental" loading="lazy"></div>
+      <div class="fx" style="width:326px;height:560px"><img src="assets/scr-kio-1.webp" alt="Contenido de la pantalla informativa: mañana habrá calles cortadas" loading="lazy"></div>
       <div class="fr" style="width:291px;height:640px"><img src="assets/f2-kio-r.webp" alt="Pantalla informativa para instituciones: render" loading="lazy"></div>
       <div class="ff" style="width:374px;height:560px"><img src="assets/f2-kio-f.webp" alt="Pantalla informativa para instituciones: fotomontaje en el lugar" loading="lazy"></div>
       <div class="fn">Pantalla <b>informativa</b><small>Instituciones</small></div>
       <ul class="fb"><li><i></i>Aviso del evento</li><li><i></i>Cortes de calles</li><li><i></i>Recorridos alternativos</li></ul>
       <div class="fl"><span><b>I</b>Di Tella</span><span><b>II</b>Cristóforo Colombo</span><span><b>III</b>Liceo Francés</span><span><b>IV</b>Escuela ORT</span></div>
-      <div class="fx"></div>
+      <div class="fx" style="width:326px;height:560px"><img src="assets/scr-kio-2.webp" alt="Contenido de la pantalla de la parada: mañana hay recital en el Monumental" loading="lazy"></div>
       <div class="fr" style="width:351px;height:560px"><img src="assets/f2-par-r.webp" alt="Pantalla informativa en la parada de colectivos: render" loading="lazy"></div>
       <div class="ff" style="width:384px;height:560px"><img src="assets/f2-par-f.webp" alt="Pantalla informativa en la parada de colectivos: fotomontaje en el lugar" loading="lazy"></div>
       <div class="fn">Pantalla <b>informativa</b><small>Paradas de colectivos</small></div>
@@ -586,7 +586,7 @@ const AT_A = { x: 66, y: 150 }, AT_B = { x: 1084, y: 420 };
 const FX = [...document.querySelectorAll('#s7 .fx')], FR = [...document.querySelectorAll('#s7 .fr')], FF = [...document.querySelectorAll('#s7 .ff')];
 const FN = [...document.querySelectorAll('.fn')], FB = [...document.querySelectorAll('.fb')], FL = [...document.querySelectorAll('.fl')], fCount = $('fCount');
 const FLI = FL.map(el => [...el.children]), FBI = FB.map(el => [...el.children]);
-const FSZ = [{"rw": 291, "rh": 640, "dw": 293, "dh": 560, "fw": 374, "fh": 560, "cw": 326, "ch": 560}, {"rw": 351, "rh": 560, "dw": 312, "dh": 560, "fw": 384, "fh": 560}, {"rw": 600, "rh": 297, "dw": 640, "dh": 365, "fw": 600, "fh": 229, "cw": 440, "ch": 110}, {"rw": 596, "rh": 480, "dw": 640, "dh": 533, "fw": 700, "fh": 267}];
+const FSZ = [{"rw": 291, "rh": 640, "dw": 293, "dh": 560, "fw": 374, "fh": 560, "cw": 326, "ch": 560}, {"rw": 351, "rh": 560, "dw": 312, "dh": 560, "fw": 384, "fh": 560, "cw": 326, "ch": 560}, {"rw": 600, "rh": 297, "dw": 640, "dh": 365, "fw": 600, "fh": 229, "cw": 440, "ch": 110}, {"rw": 596, "rh": 480, "dw": 640, "dh": 533, "fw": 700, "fh": 267}];
 let fActive = -1;
 const fHalf = $('fHalf'), F7I = [...document.querySelectorAll('.f7i')], FC = [...document.querySelectorAll('.fc')], FCP = FC.map(c => c.querySelector('.pc img'));
 const lerp = (a, b, t) => a + (b - a) * t;
